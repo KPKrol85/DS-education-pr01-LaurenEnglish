@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { DEFAULT_GOALS, STORAGE_KEY } from "../../js/data/progress.js";
+import { PROJECT_DISCLOSURE_COPY } from "../../scripts/shared-shell.mjs";
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
@@ -200,6 +201,14 @@ test("remains usable with blocked local storage and uses the in-memory fallback"
   });
   const diagnostics = collectRuntimeDiagnostics(page);
   await openJournal(page);
+
+  const dialog = page.getByRole("dialog", {
+    name: PROJECT_DISCLOSURE_COPY.title,
+  });
+  await dialog
+    .getByRole("button", { name: PROJECT_DISCLOSURE_COPY.dismissLabel })
+    .click();
+  await expect(dialog).toBeHidden();
 
   const goal = page.getByLabel("Cel na ten tydzień").first();
   await goal.selectOption("4");
