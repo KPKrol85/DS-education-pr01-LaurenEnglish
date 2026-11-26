@@ -422,6 +422,7 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
 });
 
 test("accordion preserves state and interactive corner geometry", async ({
+  hasTouch,
   page,
 }) => {
   const diagnostics = collectRuntimeDiagnostics(page);
@@ -470,6 +471,14 @@ test("accordion preserves state and interactive corner geometry", async ({
   const trigger = triggers.first();
   const panelId = await trigger.getAttribute("aria-controls");
   const panel = page.locator(`#${panelId}`);
+  const supportsHover = await page.evaluate(() =>
+    matchMedia("(any-hover: hover)").matches,
+  );
+
+  const expectHoverBackground = async () => {
+    await trigger.hover();
+    await expect(trigger).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  };
 
   const readGeometry = () =>
     trigger.evaluate((element) => {
@@ -483,7 +492,6 @@ test("accordion preserves state and interactive corner geometry", async ({
 
       return {
         focusVisible: element.matches(":focus-visible"),
-        hoverBackground: triggerStyle.backgroundColor,
         itemRadii: [
           itemStyle.borderTopLeftRadius,
           itemStyle.borderTopRightRadius,
@@ -511,13 +519,12 @@ test("accordion preserves state and interactive corner geometry", async ({
 
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await expect(panel).toBeHidden();
-    await trigger.hover();
+    if (supportsHover) await expectHoverBackground();
 
     const closedGeometry = await readGeometry();
     expect(closedGeometry).not.toBeNull();
     expect(closedGeometry.triggerInsideItem).toBe(true);
     expect(closedGeometry.triggerRadii).toEqual(closedGeometry.itemRadii);
-    expect(closedGeometry.hoverBackground).not.toBe("rgba(0, 0, 0, 0)");
 
     await trigger.focus();
     await page.keyboard.press("Shift+Tab");
@@ -532,7 +539,7 @@ test("accordion preserves state and interactive corner geometry", async ({
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute("aria-hidden", "false");
-    await trigger.hover();
+    if (supportsHover) await expectHoverBackground();
 
     const openGeometry = await readGeometry();
     expect(openGeometry).not.toBeNull();
@@ -545,7 +552,6 @@ test("accordion preserves state and interactive corner geometry", async ({
     ]);
     expect(openGeometry.itemRadii[2]).not.toBe("0px");
     expect(openGeometry.itemRadii[3]).not.toBe("0px");
-    expect(openGeometry.hoverBackground).not.toBe("rgba(0, 0, 0, 0)");
 
     await trigger.focus();
     await page.keyboard.press("Shift+Tab");
@@ -558,6 +564,18 @@ test("accordion preserves state and interactive corner geometry", async ({
 
     await page.keyboard.press("Enter");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    if (hasTouch) {
+      await trigger.tap();
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await expect(panel).toBeVisible();
+      await expect(panel).toHaveAttribute("aria-hidden", "false");
+
+      await trigger.tap();
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await expect(panel).toBeHidden();
+      await expect(panel).toHaveAttribute("aria-hidden", "true");
+    }
   }
 
   expectCleanDiagnostics(diagnostics);
