@@ -51,6 +51,9 @@ jobs:
       - name: Run static release gate
         run: npm run check:release
 
+      - name: Run image pipeline tests
+        run: npm run test:images
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 

@@ -31,13 +31,9 @@ The remaining opportunities concern friction and drift rather than missing tooli
 
 ### IMP-WORKFLOW-03 — Run the image-pipeline test in CI
 
-- **Affected workflow:** Verification workflow and CI.
-- **Evidence:** `package.json:20,42-43`; `tests/image-pipeline.test.mjs:1-80`; `.github/workflows/ci.yml:48-71`; `README.md:106-124,163-169,343-361,400-406`; `docs/archive/audits/AUDIT-2026-08-08.md` (section 3).
-- **Current workflow:** `npm run test:images` runs a Node.js test that exercises canonical-source preflight, output generation, and read-only parity behavior of `scripts/optimize-images.mjs` in an OS temporary directory. It is the only automated test outside Playwright, yet it is not part of `check:release`, not run by the CI `verify` job, and absent from both README script lists; the archived audit records it only as a manually executed check. `check:images` validates the current outputs but not the pipeline's failure behavior.
-- **Proposed improvement:** Run `npm run test:images` as a dedicated step of the existing CI job and document the command in the README script and CI descriptions.
-- **Expected practical value:** Regressions in image preflight or parity behavior are detected on every push and pull request instead of depending on an undocumented manual command.
-- **Implementation scope:** Add one CI step after the static release gate and before the Playwright installation, plus matching Polish and English README updates. Keep the `check:release` composition and its non-writing definition unchanged; add no tests or dependencies.
-- **Acceptance criteria:** The CI job runs `npm run test:images` and fails when the test fails; both README language sections list the command and name it in the CI description; the command leaves the working tree unchanged; `check:release` is unchanged.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The CI `verify` job runs `npm run test:images` in a dedicated `Run image pipeline tests` step between the static release gate and the Playwright Chromium installation, with default failure propagation that fails the job and skips the browser steps. Both README languages list the command, describe the actual CI step order, and keep it separate from `check:release`.
+- **Verification:** The parsed workflow matched the previous version except for the new step in the required position, and `npm run test:images` passed 2 of 2 tests without changing the working tree, `assets/img/`, or leaving temporary directories; a scratch copy with a broken preflight message exited with code 1 under `bash -eo pipefail`. `npm run check:release` passed without changing the tree, and its composition, `package.json`, tests, and scripts are unchanged. Verification ran locally on Windows; the step has not yet run in GitHub Actions on Ubuntu.
 - **Impact:** Medium
 - **Effort:** Small
 

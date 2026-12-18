@@ -120,6 +120,7 @@ Polecenie składa HTML, przygotowuje staging `.vite-public/` i uruchamia develop
 - `npm run build:pwa-screenshots` — odtwarza screenshoty zadeklarowane w manifeście;
 - `npm run images` — generuje z kanonicznych oryginałów deterministyczne fallbacki JPEG oraz warianty AVIF i WebP dla skonfigurowanych obrazów treści;
 - `npm run check:images` — bez zapisu sprawdza zgodność wszystkich skonfigurowanych outputów obrazów z kanonicznymi oryginałami;
+- `npm run test:images` — uruchamia testy Node.js pipeline'u obrazów w tymczasowym katalogu systemowym, obejmujące preflight kanonicznych źródeł, generowanie outputów, niezapisującą kontrolę zgodności i niezależność kodowania AVIF od liczby wątków libvips, bez zmian w plikach repozytorium;
 - `npm run format` — formatuje obsługiwane źródła przez Prettier.
 
 ### Build produkcyjny
@@ -152,7 +153,7 @@ npm run check:release
 
 Polecenie uruchamia kolejno `check:data`, `check:content`, `check:html`, `check:css`, `check:seo`, `check:images`, `check:pwa` i `lint:js`. Każdy krok tylko odczytuje źródła, konfigurację lub śledzone outputy albo wykonuje lint; polecenie nie generuje, nie formatuje, nie uruchamia serwera i nie zmienia plików.
 
-`npm run images`, `npm run build`, walidacja wygenerowanego `dist/` przez `check:vite` i `check:pwa:vite`, Playwright, kontrole wizualne oraz deployment pozostają osobnymi workflow.
+`npm run images`, testy pipeline'u obrazów `npm run test:images`, `npm run build`, walidacja wygenerowanego `dist/` przez `check:vite` i `check:pwa:vite`, Playwright, kontrole wizualne oraz deployment pozostają osobnymi workflow.
 
 
 Główna konfiguracja Playwrighta automatycznie uruchamia `npm run build`, a następnie serwuje wyłącznie `dist/` przez Vite preview na porcie `4173`. Chromium działa w projektach `1440 × 900` oraz `390 × 844`, z jednym workerem i Service Workerami domyślnie zablokowanymi. Zestawy PWA włączają je jawnie; izolowany kontrakt Vite PWA używa osobnej konfiguracji na porcie `4274`.
@@ -163,7 +164,7 @@ Dostępne pozostają pełny entrypoint oraz skupione zestawy smoke, interactions
 
 Workflow GitHub Actions `.github/workflows/ci.yml` uruchamia się dla pushy i pull requestów do `main` oraz ręcznie przez `workflow_dispatch`. Działa na `ubuntu-latest` z uprawnieniem `contents: read`, a nowszy run dla tej samej gałęzi lub pull requesta anuluje poprzedni.
 
-Workflow używa Node.js z `.nvmrc`, sprawdza zgodność npm z `packageManager`, instaluje zależności przez `npm ci` z cache opartym na `package-lock.json` oraz Chromium z zależnościami systemowymi przez lokalny Playwright. Następnie uruchamia kolejno `npm run check:release`, `npm run test:e2e`, `npm run check:vite` i `npm run check:pwa:vite`. Build produkcyjny wykonuje web server Playwrighta, więc walidatory `dist/` sprawdzają dokładnie output testowany w przeglądarce, bez drugiego buildu; działają także po niepowodzeniu testów przeglądarkowych, a każdy nieudany krok kończy job błędem.
+Workflow używa Node.js z `.nvmrc`, sprawdza zgodność npm z `packageManager` i instaluje zależności przez `npm ci` z cache opartym na `package-lock.json`. Następnie uruchamia niezapisującą kontrolę `npm run check:release` oraz testy pipeline'u obrazów `npm run test:images`, po czym instaluje Chromium z zależnościami systemowymi przez lokalny Playwright i uruchamia kolejno `npm run test:e2e`, `npm run check:vite` i `npm run check:pwa:vite`. Build produkcyjny wykonuje web server Playwrighta, więc walidatory `dist/` sprawdzają dokładnie output testowany w przeglądarce, bez drugiego buildu, i działają także po niepowodzeniu testów przeglądarkowych. Każdy nieudany krok kończy job błędem; niepowodzenie kontroli statycznej lub testów obrazów zatrzymuje workflow przed instalacją Chromium.
 
 Raport HTML Playwrighta jest zapisywany jako artefakt po każdym uruchomieniu testów przeglądarkowych, a `test-results/` ze śladami i screenshotami — po ich niepowodzeniu; oba są przechowywane przez 14 dni. Workflow nie publikuje `dist/` ani nie używa sekretów; deployment na Netlify pozostaje manualny.
 
@@ -356,6 +357,7 @@ The command assembles HTML, prepares the `.vite-public/` staging directory, and 
 - `npm run build:pwa-screenshots` — recreates the screenshots declared by the manifest;
 - `npm run images` — generates deterministic JPEG fallbacks and AVIF and WebP variants for configured content images from canonical originals;
 - `npm run check:images` — read-only checks every configured image output against its canonical original;
+- `npm run test:images` — runs the Node.js image-pipeline tests in an OS temporary directory, covering canonical-source preflight, output generation, read-only parity checking, and AVIF encoding independence from libvips concurrency, without changing repository files;
 - `npm run format` — formats supported source files with Prettier.
 
 ### Production Build
@@ -388,7 +390,7 @@ npm run check:release
 
 The command runs `check:data`, `check:content`, `check:html`, `check:css`, `check:seo`, `check:images`, `check:pwa`, and `lint:js` in order. Every step only reads source, configuration, or tracked output, or lints it; the command does not generate, format, start a server, or change files.
 
-`npm run images`, `npm run build`, generated `dist/` validation through `check:vite` and `check:pwa:vite`, Playwright, visual checks, and deployment remain separate workflows.
+`npm run images`, the `npm run test:images` image-pipeline tests, `npm run build`, generated `dist/` validation through `check:vite` and `check:pwa:vite`, Playwright, visual checks, and deployment remain separate workflows.
 
 
 The main Playwright configuration automatically runs `npm run build` and then serves only `dist/` through Vite preview on port `4173`. Chromium runs projects at `1440 × 900` and `390 × 844`, with one worker and Service Workers blocked by default. PWA suites enable them explicitly; the isolated Vite PWA contract uses a separate configuration on port `4274`.
@@ -399,7 +401,7 @@ The complete entrypoint and focused smoke, interactions, theme, responsive, SEO,
 
 The GitHub Actions workflow `.github/workflows/ci.yml` runs on pushes and pull requests targeting `main` and manually through `workflow_dispatch`. It runs on `ubuntu-latest` with the `contents: read` permission, and a newer run for the same branch or pull request cancels the previous one.
 
-The workflow uses Node.js from `.nvmrc`, verifies that npm matches `packageManager`, installs dependencies with `npm ci` using a cache keyed to `package-lock.json`, and installs Chromium with its system dependencies through the project-local Playwright. It then runs `npm run check:release`, `npm run test:e2e`, `npm run check:vite`, and `npm run check:pwa:vite` in order. The Playwright web server performs the production build, so the `dist/` validators check exactly the output tested in the browser without a second build; they also run after a browser-test failure, and every failed step fails the job.
+The workflow uses Node.js from `.nvmrc`, verifies that npm matches `packageManager`, and installs dependencies with `npm ci` using a cache keyed to `package-lock.json`. It then runs the non-writing `npm run check:release` gate and the `npm run test:images` image-pipeline tests, installs Chromium with its system dependencies through the project-local Playwright, and runs `npm run test:e2e`, `npm run check:vite`, and `npm run check:pwa:vite` in order. The Playwright web server performs the production build, so the `dist/` validators check exactly the output tested in the browser without a second build, and they also run after a browser-test failure. Every failed step fails the job; a static-gate or image-test failure stops the workflow before the Chromium installation.
 
 The Playwright HTML report is uploaded as an artifact after every browser-test run, and `test-results/` with traces and screenshots after a failure; both are retained for 14 days. The workflow neither publishes `dist/` nor uses secrets; Netlify deployment remains manual.
 
