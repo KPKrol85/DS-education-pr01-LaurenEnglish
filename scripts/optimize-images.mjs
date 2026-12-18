@@ -16,6 +16,11 @@ const JPEG_EXTENSION = /\.jpe?g$/i;
 const PNG_EXTENSION = /\.png$/i;
 const AVIF_EXTENSION = /\.avif$/i;
 
+// AVIF encoder output depends on the libvips thread count, which sharp derives
+// from the host (CPU cores, or 1 on glibc Linux). Pin the value used to
+// generate the committed AVIF assets so generation and parity are portable.
+export const IMAGE_ENCODER_CONCURRENCY = 12;
+
 const assert = (condition, message) => {
   if (!condition) throw new Error(message);
 };
@@ -240,7 +245,14 @@ export const runImagePipeline = async ({
   // This complete preflight, followed by in-memory encoding, must finish before
   // generation is allowed to make its first output write.
   const sources = await preflightSources(root, assets);
-  const expected = await createExpectedOutputs(sources);
+  const hostConcurrency = sharp.concurrency();
+  sharp.concurrency(IMAGE_ENCODER_CONCURRENCY);
+  let expected;
+  try {
+    expected = await createExpectedOutputs(sources);
+  } finally {
+    sharp.concurrency(hostConcurrency);
+  }
 
   if (check) {
     await checkParity(root, expected);

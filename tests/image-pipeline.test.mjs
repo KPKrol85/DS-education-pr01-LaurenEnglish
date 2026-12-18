@@ -78,3 +78,54 @@ test("canonical preflight, generation, and read-only parity contract", async (t)
     staleBefore.mtimeMs,
   );
 });
+
+test("AVIF parity is independent of host libvips concurrency", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "lauren-images-"));
+  const hostConcurrency = sharp.concurrency();
+  t.after(async () => {
+    sharp.concurrency(hostConcurrency);
+    await rm(root, { force: true, recursive: true });
+  });
+
+  // Detailed content makes the AVIF encoder output thread-count sensitive.
+  const width = 192;
+  const height = 144;
+  const pixels = Buffer.alloc(width * height * 3);
+  let seed = 7;
+  for (let index = 0; index < pixels.length; index += 1) {
+    seed = (seed * 1103515245 + 12345) >>> 0;
+    pixels[index] = ((index % (width * 3)) + (seed >>> 24)) & 255;
+  }
+  const canonical = await sharp(pixels, { raw: { channels: 3, height, width } })
+    .jpeg({ quality: 95 })
+    .toBuffer();
+  const detailed = { ...asset("detailed"), height, width };
+  const avifPath = "/assets/img/detailed.avif";
+  await put(root, detailed.sourcePath, canonical);
+
+  sharp.concurrency(1);
+  await runImagePipeline({ assets: [detailed], log: () => {}, root });
+  assert.equal(sharp.concurrency(), 1);
+  const generated = await readFile(diskPath(root, avifPath));
+
+  sharp.concurrency(3);
+  await runImagePipeline({
+    assets: [detailed],
+    check: true,
+    log: () => {},
+    root,
+  });
+  assert.equal(sharp.concurrency(), 3);
+  await runImagePipeline({ assets: [detailed], log: () => {}, root });
+  assert.ok((await readFile(diskPath(root, avifPath))).equals(generated));
+
+  const incorrect = await sharp(canonical)
+    .negate()
+    .avif({ quality: 60, effort: 4 })
+    .toBuffer();
+  await writeFile(diskPath(root, avifPath), incorrect);
+  await assert.rejects(
+    runImagePipeline({ assets: [detailed], check: true, root }),
+    /Image output parity check failed:[\s\S]*detailed\.avif: content mismatch/u,
+  );
+});

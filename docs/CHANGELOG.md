@@ -28,6 +28,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Reduced homepage and contact hero-image transfers with measured 540w, 720w, and 1080w AVIF, WebP, and JPEG candidates selected by viewport density.
 - Prevented oversized reveal targets from leaving the materials catalogue hidden on narrow viewports.
 - Enforced canonical image-source preflight and added read-only generated-output parity checking without public-fallback promotion or codec-driven binary churn.
+- Made AVIF generation and parity checking independent of host thread count, restoring the image gate on Ubuntu CI.
 - Regenerated the tracked auxiliary JavaScript bundle from the current canonical source graph.
 - Defined the canonical relaxed line-height contract and added unresolved custom-property validation with focused light and dark theme coverage.
 - Retained exactly fourteen valid local progress-journal days and rejected impossible or future stored dates.
