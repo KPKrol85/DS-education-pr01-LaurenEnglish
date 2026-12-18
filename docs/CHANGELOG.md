@@ -58,6 +58,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Defined the Node.js 22 and npm 10.9.2 toolchain contract with a non-writing static release gate.
 - Added a GitHub Actions CI workflow that runs the static release gate, the Playwright suite against the production build, and Vite build and PWA contract validation on Ubuntu for pushes and pull requests targeting `main`.
 - Retired the unpublished root Service Worker output and the `build:sw` script, validating the source-level PWA contract against an in-memory worker build so that `dist/service-worker.js` is the only generated worker.
+- Restricted ESLint and Prettier traversal to canonical sources, excluding generated build output, Vite staging, local agent worktrees, and fully generated tracked files.
 
 ## [1.0.0] - 2026-07-26
 

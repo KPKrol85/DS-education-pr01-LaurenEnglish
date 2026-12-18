@@ -1,0 +1,10 @@
+# Generated build output and local Vite staging
+/dist/
+/.vite-public/
+
+# Local agent worktrees
+/.claude/worktrees/
+
+# Fully generated tracked files
+/sitemap.xml
+/package-lock.json

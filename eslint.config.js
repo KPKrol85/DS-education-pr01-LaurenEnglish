@@ -8,6 +8,9 @@ export default [
   {
     ignores: [
       "node_modules/**",
+      "dist/**",
+      ".vite-public/**",
+      ".claude/worktrees/**",
       "assets/build/**",
       "playwright-report/**",
       "test-results/**",
