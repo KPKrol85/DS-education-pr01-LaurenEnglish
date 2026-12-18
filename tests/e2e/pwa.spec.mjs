@@ -362,8 +362,14 @@ test("keeps online routing real and never stores failed or partial responses", a
   const origin = new URL(page.url()).origin;
 
   for (const path of currentBuild.primaryDocumentPaths) {
-    const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(path, { waitUntil: "load" });
     expect(response?.status(), path).toBe(200);
+    // Layout requests unicode-range font subsets after the document lifecycle
+    // events, so settle them before the next navigation can abort them.
+    await page.evaluate(async () => {
+      document.body.getBoundingClientRect();
+      await document.fonts.ready;
+    });
   }
 
   const unknownPath = "/pwa-online-unknown-route";
