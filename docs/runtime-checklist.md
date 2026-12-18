@@ -16,7 +16,7 @@
   - dokładnie jeden haszowany bundle CSS i jeden JavaScript w `dist/build/`;
   - wygenerowany `dist/service-worker.js`;
   - `site.webmanifest`, `sitemap.xml`, `robots.txt`, `_redirects` i wymagane katalogi `dist/assets/`;
-  - screenshoty manifestu `dist/assets/pwa/screenshots/home-desktop-1280x720.png` i `dist/assets/pwa/screenshots/home-mobile-720x1280.png`.
+  - screenshoty manifestu ze ścieżek `MANIFEST_SCREENSHOT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs).
 - Sprawdź, czy `dist/service-worker.js` nie zawiera placeholderów, a rewizja cache ma postać `<version z package.json>-<12 znaków fingerprintu>`.
 - Potwierdź, że `dist/` nie zawiera kanonicznych `css/`, `js/`, `scripts/`, `.vite-public/`, `assets/image-sources/`, lokalnej `.netlify/` ani raportów testowych.
 - `npm run check:pwa` sprawdza źródłowy kontrakt PWA na workerze generowanym w pamięci i nie zapisuje plików; jedynym fizycznie generowanym workerem jest `dist/service-worker.js`, sprawdzany przez `npm run check:pwa:vite`.
@@ -26,8 +26,8 @@
 - Otwórz każdy opublikowany dokument z `ALL_PAGES` w `scripts/site-config.mjs` (`index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html`, `contact.html`, `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html`, `cookies.html`) z serwera obsługującego `dist/` i w DevTools → Network upewnij się, że:
   - dokument ładuje dokładnie jeden haszowany CSS i jeden moduł JavaScript z `/build/`; aktualne ścieżki należy odkrywać z outputu Vite, bez hardkodowania hashy;
   - nie ma requestów do kanonicznych `/css/`, `/js/` ani wycofanego `/assets/build/`;
-  - `/assets/img/logo/logo.svg` zwraca HTTP 200 z MIME `image/svg+xml` i jest pobierane tylko raz mimo użycia w headerze i footerze;
-  - fonty Inter 400/600/700 i Literata 700 ładują się z `/assets/fonts/` jako `font/woff2`, bez odpowiedzi 404, duplikatów i zewnętrznych requestów; Inter 500 nie jest requestowany, a jedyny preload wskazuje Literata 700;
+  - współdzielone logo z `SITE.brandLogo.path` w [`scripts/site-config.mjs`](../scripts/site-config.mjs) zwraca HTTP 200 z MIME `image/svg+xml` i jest pobierane tylko raz mimo użycia w headerze i footerze;
+  - fonty z `FONT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs) ładują się jako `font/woff2`, bez odpowiedzi 404, duplikatów i zewnętrznych requestów; żaden plik z `/assets/fonts/` spoza `FONT_PATHS` nie jest requestowany, a jedyny preload wskazuje `SITE.headingFont.path` z [`scripts/site-config.mjs`](../scripts/site-config.mjs);
   - manifest, obrazy, ikony i pozostałe zasoby z finalnego grafu zwracają właściwe statusy i MIME;
   - konsola nie zawiera błędów modułów ani błędów ładowania zasobów.
 
@@ -74,21 +74,22 @@
 - Instalacja jest atomowa z perspektywy aktywnego workera: `skipWaiting` następuje dopiero po pełnym precache, a błąd usuwa niekompletny nowy cache. Aktywacja przejmuje klientów i usuwa wyłącznie starsze cache zaczynające się od `lauren-english-v`; inne cache originu muszą pozostać.
 - Online wszystkie trasy z `PUBLISHED_DOCUMENT_PATHS`, wyprowadzone z `ALL_PAGES`, działają network-first. Tylko pełna, nieprzekierowana odpowiedź HTML `200` znanej trasy może odświeżyć jej wpis. Nieznana trasa online pozostaje realnym `404` i nie jest zapisywana.
 - Offline każdy znany opublikowany dokument korzysta ze swojej kopii precache. Inna nawigacja pokazuje `offline.html`; nie używaj homepage jako fallbacku.
-- Statyczne cache-first dotyczy jawnych assetów finalnego precache, w tym haszowanych bundli Vite, ikon instalacyjnych i trzech ikon skrótów, współdzielonego logo, lokalnych fontów oraz wymaganych fallbacków JPEG i wariantów AVIF/WebP. Screenshoty manifestu, kanoniczne `/css/` i `/js/`, `.vite-public/`, `assets/image-sources/` i wycofane `assets/build/` nie są precachowane. Zapisywane są tylko same-origin żądania `GET` HTTP(S) z pełną odpowiedzią `200`; query string jest normalizowany do jednej ścieżki. Nie zapisuj `206`, 4xx/5xx, redirectów, opaque, cross-origin ani innych metod.
+- Statyczne cache-first dotyczy jawnych assetów finalnego precache: haszowanych bundli Vite oraz `STATIC_PRECACHE_PATHS` z [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs), obejmujących m.in. lokalne fonty, ikony instalacyjne i skrótów, współdzielone logo oraz wszystkich kandydatów obrazów treści z `CONTENT_IMAGE_PATHS` w [`scripts/image-config.mjs`](../scripts/image-config.mjs). Screenshoty manifestu, kanoniczne `/css/` i `/js/`, `.vite-public/`, `assets/image-sources/` i wycofane `assets/build/` nie są precachowane. Zapisywane są tylko same-origin żądania `GET` HTTP(S) z pełną odpowiedzią `200`; query string jest normalizowany do jednej ścieżki. Nie zapisuj `206`, 4xx/5xx, redirectów, opaque, cross-origin ani innych metod.
 
 ## Manifest i krytyczne zasoby
 
-- `/site.webmanifest` musi zwrócić `application/manifest+json`, zawierać komplet wymaganych pól, dokładnie trzy unikalne skróty do `/packages.html`, `/materials.html` i `/progress.html`, instalacyjne PNG `192 × 192` i `512 × 512` oraz screenshoty `1280 × 720` (`wide`) i `720 × 1280` (`narrow`). Wszystkie trasy i assety muszą zwracać `200`, a rozmiary i MIME muszą odpowiadać deklaracjom.
+- `/site.webmanifest` musi zwrócić `application/manifest+json` i odpowiadać źródłowemu [`site.webmanifest`](../site.webmanifest). Wymagane pola, skróty, ikony instalacyjne i screenshoty definiują ten plik oraz `MANIFEST_ICON_PATHS`, `SHORTCUT_ICON_PATHS` i `MANIFEST_SCREENSHOT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs); ich zgodność sprawdzają `npm run check:pwa` dla źródeł i `npm run check:pwa:vite` dla `dist/`. Wszystkie trasy skrótów i assety manifestu muszą zwracać `200`, a rozmiary i MIME muszą odpowiadać deklaracjom.
 - Nie deklaruj `maskable`, dopóki osobna ikona nie ma zweryfikowanej strefy bezpiecznej.
-- Hero ma używać `<picture>` z kolejnością AVIF, WebP i fallbackiem JPEG `/assets/img/hero/hero-01.jpg`; przeglądarka ma pobrać dokładnie jeden obsługiwany wariant o wymiarach `1600 × 1200`, z `loading="eager"`, `fetchpriority="high"` i bez przesunięcia layoutu.
-- Budżety fontów i obrazu hero muszą odpowiadać `CRITICAL_ASSET_BUDGET` w `scripts/pwa-config.mjs`. Produkcyjny request graph musi zawierać jeden haszowany CSS i jeden JavaScript z `/build/`, bez requestów do `/css/`, `/js/`, `assets/build/`, zewnętrznych fontów lub duplikatów.
+- Kontrakt hero strony głównej definiuje wpis `homepage-hero` w `CONTENT_IMAGE_ASSETS` ([`scripts/image-config.mjs`](../scripts/image-config.mjs)): fallback JPEG, szerokości kandydatów, `sizes` i proporcje. `npm run check:pwa` bez zapisu sprawdza zgodność markupu `<picture>` z rejestrem (kolejność źródeł z `MODERN_IMAGE_FORMATS`, `srcset`, `sizes`, wymiary, `loading="eager"`, `fetchpriority="high"`) oraz pliki i budżety obrazów; workflow obrazów opisuje README w sekcji [Obrazy](../README.md#obrazy).
+- Na serwerze obsługującym `dist/` sprawdź hero przy szerokości desktopowej i mobilnej w DevTools → Network: przeglądarka pobiera dokładnie jeden kandydat z zestawu `homepage-hero` (por. `currentSrc` obrazu), w pierwszym obsługiwanym formacie z `<picture>` i w szerokości dopasowanej do viewportu, bez pobierania pozostałych kandydatów. Request ma wysoki priorytet i nie jest odroczony, a załadowanie obrazu nie powoduje przesunięcia layoutu.
+- Liczba requestów oraz rozmiary transferu fontów i wybranego kandydata hero muszą mieścić się w `CRITICAL_ASSET_BUDGET` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs). Produkcyjny request graph musi zawierać jeden haszowany CSS i jeden JavaScript z `/build/`, bez requestów do `/css/`, `/js/`, `assets/build/`, zewnętrznych fontów lub duplikatów.
 
 ## Netlify
 
-- Rootowy `netlify.toml` musi definiować `[build]`, `command = "npm run build"` oraz `publish = "dist"` bez duplikowania reguł z `_redirects`.
-- Deployment produkcyjny pozostaje manualną czynnością terminalową wobec istniejącego projektu i adresu. Commity ani pushe nie uruchamiają deploymentu, a repozytorium nie konfiguruje GitHub continuous deployment, branch deployów ani workflow GitHub Actions.
+- Potwierdź, że rootowy [`netlify.toml`](../netlify.toml) definiuje komendę buildu i katalog publikacji zgodnie z sekcją [Wdrożenie](../README.md#wdrożenie) w README i nie duplikuje reguł z `_redirects`.
+- Publikuj wyłącznie zgodnie z modelem wdrożenia z sekcji [Wdrożenie](../README.md#wdrożenie) w README. Zakres automatycznej weryfikacji opisuje sekcja [Ciągła integracja](../README.md#ciągła-integracja), a jej kroki definiuje [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 - `.netlify/` pozostaje lokalne i ignorowane; nie zapisuj w śledzonej konfiguracji identyfikatorów witryny, tokenów, credentials ani metadanych linkowania.
-- Potwierdź, że `dist/` zawiera wszystkie dwanaście dokumentów z `ALL_PAGES`, haszowane `build/`, wymagane `assets/`, `dist/service-worker.js`, manifest, sitemapę, robots i `_redirects`.
+- Przed publikacją potwierdź kompletność `dist/` według sekcji [Build](#build), w tym pozytywne wyniki `npm run check:vite` i `npm run check:pwa:vite`.
 - Potwierdź, że `dist/contact.html` zachowuje `data-netlify="true"`, honeypot `bot-field`, ukryte `form-name` i action `/thank-you.html`.
 - Nie publikuj rootowych źródeł, `.vite-public/`, `assets/image-sources/`, lokalnej konfiguracji, testów ani raportów przeglądarkowych.
 
@@ -97,5 +98,5 @@
 - W bezpiecznym kontekście HTTPS otwórz DevTools → Application → Service Workers i potwierdź aktywny `/service-worker.js`, właściwy scope `/` oraz kontrolę strony po odświeżeniu.
 - Kliknij **Update**, odśwież i potwierdź, że po aktywacji pozostaje jeden cache `lauren-english-v*`; cache o innej nazwie testowej nie może zostać usunięty.
 - Przy połączeniu online potwierdź `200` wszystkich tras z `PUBLISHED_DOCUMENT_PATHS` i prawdziwy `404` dla nieznanej trasy. Sprawdź siedem przekierowań HTTP 301 i rewrite HTTP 200 dla `/thank-you`. Następnie włącz Offline i sprawdź opublikowane dokumenty oraz osobny fallback nieznanej trasy.
-- W Network potwierdź jeden haszowany CSS i JavaScript z `/build/`, budżety z `CRITICAL_ASSET_BUDGET`, brak `inter-500.woff2`, brak requestów `/css/`, `/js/` i `/assets/build/` oraz brak błędów konsoli, strony i zasobów.
+- W Network potwierdź jeden haszowany CSS i JavaScript z `/build/`, budżety z `CRITICAL_ASSET_BUDGET`, fonty wyłącznie z `FONT_PATHS`, brak requestów `/css/`, `/js/` i `/assets/build/` oraz brak błędów konsoli, strony i zasobów.
 - Nie deklaruj zweryfikowanego browser install prompt na podstawie samych testów localhost; lokalnie potwierdzane są manifest, ikony, bezpieczny kontekst, rejestracja, aktywacja, kontrola i cache.
