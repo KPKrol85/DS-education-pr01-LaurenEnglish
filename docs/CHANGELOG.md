@@ -55,6 +55,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Migrated the twelve-page production workflow to Vite-generated `dist/` output with hashed CSS and JavaScript, a Service Worker generated and validated from the final asset graph, Playwright verification against `dist/`, and the explicit `npm run build`/`dist` contract for manual terminal deployment to Netlify.
 - Consolidated the developer interface on `npm run dev` for the Vite development server and `npm run build` for the production pipeline, pinning the development origin to port `5173` and reassembling shared HTML when an assembler source changes.
 - Defined the Node.js 22 and npm 10.9.2 toolchain contract with a non-writing static release gate.
+- Added a GitHub Actions CI workflow that runs the static release gate, the Playwright suite against the production build, and Vite build and PWA contract validation on Ubuntu for pushes and pull requests targeting `main`.
 
 ## [1.0.0] - 2026-07-26
 
