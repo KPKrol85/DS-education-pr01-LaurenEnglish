@@ -5,7 +5,6 @@ import { extname, resolve } from "node:path";
 import {
   DIST_OUTPUT_PATH,
   DIST_ROOT,
-  OUTPUT_PATH,
   ROOT,
   TEMPLATE_PATH,
   createCacheRevision,
@@ -57,6 +56,8 @@ assert(
 );
 
 const isViteMode = argumentsList[0] === VITE_MODE_ARGUMENT;
+// Only the production worker is written to disk. Source-level validation checks
+// the in-memory build, so it never depends on or recreates a root worker file.
 const validationTarget = Object.freeze(
   isViteMode
     ? {
@@ -69,9 +70,9 @@ const validationTarget = Object.freeze(
     : {
         label: "PWA",
         publishRoot: ROOT,
-        outputPath: OUTPUT_PATH,
+        outputPath: null,
         createBuild: createServiceWorkerBuild,
-        rebuildCommand: "npm run build:sw",
+        rebuildCommand: null,
       },
 );
 
@@ -461,27 +462,31 @@ const verifyRuntimeAssetGraphs = async () => {
 };
 
 const verifyServiceWorker = async () => {
-  const [firstBuild, secondBuild, generatedSource, template, packageJson] =
-    await Promise.all([
-      validationTarget.createBuild(),
-      validationTarget.createBuild(),
-      readText(validationTarget.outputPath),
-      readText(TEMPLATE_PATH),
-      readText(resolve(ROOT, "package.json")).then(JSON.parse),
-    ]);
+  const [firstBuild, secondBuild, template, packageJson] = await Promise.all([
+    validationTarget.createBuild(),
+    validationTarget.createBuild(),
+    readText(TEMPLATE_PATH),
+    readText(resolve(ROOT, "package.json")).then(JSON.parse),
+  ]);
 
   assert(
     firstBuild.revision === secondBuild.revision &&
       firstBuild.source === secondBuild.source,
     "Identical PWA inputs must produce an identical cache revision and worker",
   );
+
+  // The production worker must exist on disk and match the in-memory build.
+  let validatedSource = firstBuild.source;
+  if (isViteMode) {
+    validatedSource = await readText(validationTarget.outputPath);
+    assert(
+      validatedSource === firstBuild.source,
+      `Generated ${validationTarget.label} service-worker.js is stale; run ${validationTarget.rebuildCommand}`,
+    );
+  }
   assert(
-    generatedSource === firstBuild.source,
-    `Generated ${validationTarget.label} service-worker.js is stale; run ${validationTarget.rebuildCommand}`,
-  );
-  assert(
-    !/__[A-Z0-9_]+__/.test(generatedSource),
-    "Generated service-worker.js contains an unresolved placeholder",
+    !/__[A-Z0-9_]+__/.test(validatedSource),
+    `${validationTarget.label} service-worker source contains an unresolved placeholder`,
   );
   assert(
     CACHE_PREFIX === "lauren-english-v",

@@ -56,6 +56,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Consolidated the developer interface on `npm run dev` for the Vite development server and `npm run build` for the production pipeline, pinning the development origin to port `5173` and reassembling shared HTML when an assembler source changes.
 - Defined the Node.js 22 and npm 10.9.2 toolchain contract with a non-writing static release gate.
 - Added a GitHub Actions CI workflow that runs the static release gate, the Playwright suite against the production build, and Vite build and PWA contract validation on Ubuntu for pushes and pull requests targeting `main`.
+- Retired the unpublished root Service Worker output and the `build:sw` script, validating the source-level PWA contract against an in-memory worker build so that `dist/service-worker.js` is the only generated worker.
 
 ## [1.0.0] - 2026-07-26
 

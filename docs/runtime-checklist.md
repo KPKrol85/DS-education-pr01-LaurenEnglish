@@ -19,7 +19,7 @@
   - screenshoty manifestu `dist/assets/pwa/screenshots/home-desktop-1280x720.png` i `dist/assets/pwa/screenshots/home-mobile-720x1280.png`.
 - Sprawdź, czy `dist/service-worker.js` nie zawiera placeholderów, a rewizja cache ma postać `<version z package.json>-<12 znaków fingerprintu>`.
 - Potwierdź, że `dist/` nie zawiera kanonicznych `css/`, `js/`, `scripts/`, `.vite-public/`, `assets/image-sources/`, lokalnej `.netlify/` ani raportów testowych.
-- Rootowe `npm run build:sw` i `npm run check:pwa` pozostają kontraktem źródłowym; rootowy `service-worker.js` nie jest publikowany.
+- `npm run check:pwa` sprawdza źródłowy kontrakt PWA na workerze generowanym w pamięci i nie zapisuje plików; jedynym fizycznie generowanym workerem jest `dist/service-worker.js`, sprawdzany przez `npm run check:pwa:vite`.
 
 ## Runtime assets
 

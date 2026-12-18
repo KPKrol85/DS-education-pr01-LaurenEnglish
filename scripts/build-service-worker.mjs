@@ -19,7 +19,6 @@ import {
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DIST_ROOT = resolve(ROOT, "dist");
 export const TEMPLATE_PATH = resolve(ROOT, "service-worker.template.js");
-export const OUTPUT_PATH = resolve(ROOT, "service-worker.js");
 export const DIST_OUTPUT_PATH = resolve(DIST_ROOT, "service-worker.js");
 
 const PACKAGE_PATH = resolve(ROOT, "package.json");
@@ -296,22 +295,19 @@ export const createViteServiceWorkerBuild = async (publishRoot = DIST_ROOT) => {
 
 const VITE_BUILD_ARGUMENT = "--vite";
 
+// The production worker in dist/ is the only physically generated worker.
+// Source-level validation uses createServiceWorkerBuild() in memory.
 const run = async () => {
   const argumentsList = process.argv.slice(2);
   assert(
-    argumentsList.length === 0 ||
-      (argumentsList.length === 1 && argumentsList[0] === VITE_BUILD_ARGUMENT),
-    `Usage: node scripts/build-service-worker.mjs [${VITE_BUILD_ARGUMENT}]`,
+    argumentsList.length === 1 && argumentsList[0] === VITE_BUILD_ARGUMENT,
+    `Usage: node scripts/build-service-worker.mjs ${VITE_BUILD_ARGUMENT}`,
   );
 
-  const isViteBuild = argumentsList[0] === VITE_BUILD_ARGUMENT;
-  const build = isViteBuild
-    ? await createViteServiceWorkerBuild()
-    : await createServiceWorkerBuild();
-  const outputPath = isViteBuild ? DIST_OUTPUT_PATH : OUTPUT_PATH;
-  await writeFile(outputPath, build.source, "utf8");
+  const build = await createViteServiceWorkerBuild();
+  await writeFile(DIST_OUTPUT_PATH, build.source, "utf8");
 
-  const outputLabel = relative(ROOT, outputPath).split("\\").join("/");
+  const outputLabel = relative(ROOT, DIST_OUTPUT_PATH).split("\\").join("/");
   console.log(
     `Generated ${outputLabel} with cache ${build.cacheName} and ${build.precacheFiles.length} validated precache entries.`,
   );

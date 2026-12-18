@@ -9,7 +9,6 @@ export default [
     ignores: [
       "node_modules/**",
       "assets/build/**",
-      "service-worker.js",
       "playwright-report/**",
       "test-results/**",
       "coverage/**",
