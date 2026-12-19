@@ -54,7 +54,9 @@ const run = async () => {
           `Homepage returned ${response?.status() ?? "no response"}`,
         );
       }
-      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await page.evaluate(() =>
+        globalThis.document.fonts.ready.then(() => true),
+      );
       await page.locator("main").waitFor({ state: "visible" });
       await page.screenshot({
         animations: "disabled",

@@ -381,6 +381,7 @@ const verifyFontLicenseCoverage = async () => {
       if (error.code === "ENOENT") {
         throw new Error(
           `${licenseFile} is required by font-license mapping for ${coveredFontFiles.join(", ")}`,
+          { cause: error },
         );
       }
       throw error;

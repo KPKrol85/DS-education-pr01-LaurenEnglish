@@ -169,7 +169,9 @@ for (const page of INDEXABLE_PAGES) {
   try {
     structuredData = JSON.parse(scripts[0]);
   } catch (error) {
-    throw new Error(`${page.file}: invalid JSON-LD (${error.message})`);
+    throw new Error(`${page.file}: invalid JSON-LD (${error.message})`, {
+      cause: error,
+    });
   }
 
   assert(

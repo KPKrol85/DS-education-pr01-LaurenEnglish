@@ -67,6 +67,7 @@ const preflightSources = async (root, assets) => {
       } catch (error) {
         throw new Error(
           `Canonical image source is missing or unreadable: ${asset.sourcePath} (${error.message})`,
+          { cause: error },
         );
       }
 
@@ -76,6 +77,7 @@ const preflightSources = async (root, assets) => {
       } catch (error) {
         throw new Error(
           `Canonical image source is invalid: ${asset.sourcePath} (${error.message})`,
+          { cause: error },
         );
       }
       assert(
@@ -88,9 +90,13 @@ const preflightSources = async (root, assets) => {
 
   const errors = results
     .filter(({ status }) => status === "rejected")
-    .map(({ reason }) => reason.message);
+    .map(({ reason }) => reason);
   if (errors.length > 0) {
-    throw new Error(`Image source preflight failed:\n- ${errors.join("\n- ")}`);
+    const messages = errors.map(({ message }) => message);
+    throw new Error(
+      `Image source preflight failed:\n- ${messages.join("\n- ")}`,
+      { cause: new AggregateError(errors) },
+    );
   }
   return results.map(({ value }) => value);
 };

@@ -194,8 +194,8 @@ const expectTypographyContract = async (page) => {
 };
 
 test.describe("responsive production contracts", () => {
-  test.beforeEach(({}, testInfo) => {
-    test.skip(testInfo.project.name !== "chromium-desktop");
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== "chromium-desktop");
   });
 
   for (const viewport of VIEWPORTS) {

@@ -2,7 +2,14 @@ import js from "@eslint/js";
 import globals from "globals";
 
 const sourceFiles = ["**/*.{js,mjs,cjs}"];
-const nodeFiles = ["scripts/**/*.{js,mjs}", "playwright.config.mjs"];
+const nodeFiles = [
+  "scripts/**/*.{js,mjs}",
+  "playwright.config.mjs",
+  "playwright.server.mjs",
+  "playwright.vite-pwa.config.mjs",
+  "tests/image-pipeline.test.mjs",
+  "vite.config.mjs",
+];
 
 export default [
   {
@@ -25,6 +32,7 @@ export default [
       sourceType: "module",
     },
     rules: {
+      ...js.configs.recommended.rules,
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
   },
