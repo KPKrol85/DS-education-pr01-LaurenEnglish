@@ -216,13 +216,14 @@ Sekcja opisuje zastosowane mechanizmy; repozytorium nie przechowuje wyniku Light
 
 ### Kontekst projektu
 
-Lauren English jest projektem portfolio KP_Code Digital Studio. Informacje o pochodzeniu projektu i jego kontekście portfolio pozostają w dokumentacji repozytorium oraz w portfolio KP_Code; publiczny interfejs koncentruje się na treściach edukacyjnych i nie wyświetla komunikatu przy pierwszej wizycie.
+Lauren English jest projektem demonstracyjnym KP_Code Digital Studio. Modalny dialog „Informacja o projekcie” otwiera się na sześciu trasach indeksowanych (w tym na stronie głównej pod `/` i `/index.html`), jeśli bieżąca wersja informacji nie została potwierdzona. Zawiera odnośniki do polityki prywatności, regulaminu i kontaktu. Przycisk „Przejdź do strony” zamyka dialog i zapisuje potwierdzenie.
 
 ### Dane i trwałość stanu
 
 - `js/data/packages.js` przechowuje trzy pakiety `start`, `regular` i `intensive`. Strona główna i `packages.html` korzystają z tych samych rekordów.
 - `js/data/materials.js` zawiera statyczny katalog, a `materialAccess.js` i `materialFilters.js` centralizują stany dostępu, powiązania z pakietami i filtrowanie.
 - dziennik postępów zapisuje cele i maksymalnie czternaście dni check-inów w `localStorage` pod kluczem `lauren_progress_v1`; dane można zresetować lub pobrać jako JSON.
+- dialog zapisuje bieżącą wersję potwierdzenia (`2`) w `localStorage` pod kluczem `laurenEnglishProjectDisclosure`. Brak wpisu lub inna wersja powodują wyświetlenie dialogu przy wejściu na objętą nim trasę. Jeśli zapis się nie powiedzie, przycisk nadal zamyka dialog, który może ponownie pojawić się po odświeżeniu.
 - wybrany motyw jest również zapisywany lokalnie, z bezpiecznym fallbackiem pamięciowym, gdy Web Storage jest niedostępny.
 
 Stan dziennika nie jest synchronizowany z kontem, bazą danych ani zdalną kopią zapasową. Formularz kontaktowy jest niezależną integracją Netlify Forms.
@@ -455,13 +456,14 @@ This section describes implemented mechanisms; the repository does not store a L
 
 ### Project Provenance
 
-Lauren English is a KP_Code Digital Studio portfolio project. Project provenance and portfolio context remain in repository documentation and the KP_Code portfolio; the public interface focuses on educational content and does not display a first-visit notice.
+Lauren English is a demonstration project by KP_Code Digital Studio. The “Informacja o projekcie” (Project Disclosure) modal opens on the six indexable routes (including the homepage at `/` and `/index.html`) if the current disclosure version has not been acknowledged. It links to the privacy policy, terms, and contact page. The “Przejdź do strony” (Continue to site) button closes the dialog and saves the acknowledgment.
 
 ### Data and State Persistence
 
 - `js/data/packages.js` stores the three `start`, `regular`, and `intensive` packages. The homepage and `packages.html` use the same records.
 - `js/data/materials.js` contains the static catalogue, while `materialAccess.js` and `materialFilters.js` centralize access states, package relationships, and filtering.
 - the progress journal stores goals and up to fourteen days of check-ins in `localStorage` under `lauren_progress_v1`; users can reset the data or download it as JSON.
+- the dialog stores the acknowledged version (`2`) in `localStorage` under `laurenEnglishProjectDisclosure`. A missing or different version causes the dialog to open on an eligible route. If the write fails, the button still closes the dialog, which may reappear after a reload.
 - the selected theme is also stored locally, with an in-memory fallback when Web Storage is unavailable.
 
 Journal state is not synchronized with an account, database, or remote backup. The contact form is a separate Netlify Forms integration.

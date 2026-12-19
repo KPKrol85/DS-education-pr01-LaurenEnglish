@@ -41,7 +41,6 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 ### Removed
 
 - Retired the transitional Python development server, its Windows launcher, and its dedicated workflow validator, leaving Vite as the single local development architecture.
-- Removed the customer-facing Project Disclosure dialog and its obsolete runtime, storage, PWA, and shared-shell contracts.
 - Removed retired contact-form and progress-tracker branches from canonical JavaScript and the PWA precache graph.
 
 ### Documentation

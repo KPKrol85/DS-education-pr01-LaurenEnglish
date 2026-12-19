@@ -44,7 +44,13 @@
 
 - Sprawdź wszystkie opublikowane dokumenty z `ALL_PAGES` przy szerokości desktopowej i mobilnej.
 - Potwierdź, że przy szerokościach 320, 390, 768, 1024 i 1440 px nagłówki Literata z polskimi znakami nie powodują nowych przesunięć, nakładania treści ani poziomego overflow.
-- Na pierwszej wizycie strony indeksowanej potwierdź bezpośredni dostęp do treści bez blokującego dialogu oraz bez portfolio, koncepcyjnych, demonstracyjnych lub symulacyjnych komunikatów.
+
+## Project Disclosure
+
+- W świeżym kontekście przeglądarki potwierdź otwarcie dialogu „Informacja o projekcie” na trasach z `PROJECT_DISCLOSURE.eligiblePaths` w [`scripts/site-config.mjs`](../scripts/site-config.mjs), także pod `/` jako aliasem `/index.html`. Na trasach z `UTILITY_PAGES` dialog ma pozostać zamknięty również bez zapisanego potwierdzenia.
+- Na desktopie i urządzeniu mobilnym potwierdź, że modal ma dostępną nazwę i opis oraz odnośniki do polityki prywatności, regulaminu i kontaktu. Po otwarciu fokus ma trafić na „Przejdź do strony”, a `Tab` i `Shift+Tab` mają pozostawać w obrębie dialogu. Sprawdź blokadę przewijania strony w tle oraz to, że `Escape` i kliknięcie tła nie zamykają dialogu.
+- Wybierz „Przejdź do strony” i potwierdź zamknięcie dialogu, odblokowanie przewijania oraz zapis wartości `2` pod kluczem `laurenEnglishProjectDisclosure` w `localStorage`. Sprawdź, że dialog pozostaje zamknięty po odświeżeniu i po przejściu na inną objętą nim trasę w tym samym originie. Usuń wpis lub ustaw starszą wersję i potwierdź ponowne otwarcie dialogu na objętej nim trasie.
+- W świeżym kontekście z niedostępnym `localStorage` sprawdź, czy dialog nadal się otwiera, a przycisk go zamyka i przywraca przewijanie strony. Po odświeżeniu dialog może pojawić się ponownie, ponieważ potwierdzenie nie zostało zapisane trwale.
 
 ## Playwright E2E
 
@@ -53,6 +59,7 @@
 - Uruchom pełny zestaw przez `npm run test:e2e`; współdzielony serwer Playwrighta wykona `npm run build` i poda wyłącznie `dist/` przez Vite preview na porcie `4173`.
 - W razie potrzeby uruchom osobno `npm run test:e2e:smoke`, `npm run test:e2e:interactions`, `npm run test:e2e:theme` lub `npm run test:e2e:responsive`; mapowania muszą pozostać zgodne z `package.json`.
 - Routing i metadane uruchom przez `npm run test:e2e:seo`; trasy z `INDEXABLE_PAGES` i wymagane zasoby muszą zwracać `200`, a nieznane ścieżki prawdziwy HTTP `404` bez fallbacku SPA.
+- Testy dialogu uruchom przez `npm run test:e2e -- tests/e2e/project-disclosure.spec.mjs`. Ten zestaw zaczyna z pustym stanem, a domyślna konfiguracja Playwright zapisuje potwierdzenie bieżącej wersji przed uruchomieniem testu.
 - Lifecycle i offline uruchom przez `npm run test:e2e:pwa`; izolowany kontrakt Vite PWA pozostaje dostępny jako `npm run test:e2e:pwa:vite` na porcie `4274`. Oba zestawy jawnie włączają Service Workery.
 - Widoki bazowe to Chromium desktop `1440 × 900` oraz mobile `390 × 844`; responsive suite dodatkowo sprawdza szerokości 320, 768 i 1024 px.
 - Raport HTML otwórz przez `npm run test:e2e:report`; lokalne `playwright-report/`, `test-results/` i `blob-report/` pozostają poza Git.
