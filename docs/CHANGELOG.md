@@ -61,6 +61,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added a GitHub Actions CI workflow that runs the static release gate, the Playwright suite against the production build, and Vite build and PWA contract validation on Ubuntu for pushes and pull requests targeting `main`.
 - Retired the unpublished root Service Worker output and the `build:sw` script, validating the source-level PWA contract against an in-memory worker build so that `dist/service-worker.js` is the only generated worker.
 - Restricted ESLint and Prettier traversal to canonical sources, excluding generated build output, Vite staging, local agent worktrees, and fully generated tracked files.
+- Preserved generated HTML regions during Prettier formatting so page-specific markup can be formatted without invalidating HTML assembly checks.
 - Restored all recommended ESLint rules for canonical JavaScript while preserving the unused-variable warning settings.
 - Added the image-pipeline tests to GitHub Actions CI as a dedicated step after the static release gate, failing the job on image preflight or parity regressions.
 

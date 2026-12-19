@@ -44,6 +44,8 @@ Każda trasa jest samodzielnym dokumentem HTML. Wspólny shell, metadane i treś
 
 Pliki HTML w katalogu głównym zawierają kanoniczną treść właściwą danej stronie, ale regionów oznaczonych komentarzami `seo:*`, `shared-shell:*`, `package-*` i `materials-*` nie należy edytować ręcznie. `sitemap.xml`, `robots.txt` i `_redirects` są generowanymi zasobami routingu. `.vite-public/` jest tymczasowym stagingiem, a całe `dist/` — łącznie z HTML, bundle’ami i Service Workerem — jest generowanym outputem publikacyjnym, którego nie należy utrzymywać ręcznie.
 
+`npm run format` formatuje ręcznie utrzymywaną treść HTML i zachowuje regiony assemblera w ich bieżącej postaci. Po zmianie źródła regionu odśwież go przez `npm run build:html`, a jego zgodność sprawdź przez `npm run check:html`.
+
 ### Struktura projektu
 
 ```text
@@ -280,6 +282,8 @@ Each route is a standalone HTML document. The shared shell, metadata, and data-b
 - `service-worker.template.js`, `scripts/pwa-config.mjs`, and the final Vite graph are the sources for the production `dist/service-worker.js`.
 
 Root HTML files contain canonical page-specific content, but regions marked with `seo:*`, `shared-shell:*`, `package-*`, and `materials-*` comments must not be edited manually. `sitemap.xml`, `robots.txt`, and `_redirects` are generated routing assets. `.vite-public/` is temporary staging, while the complete `dist/` directory—including HTML, bundles, and the Service Worker—is generated publish output and must not be maintained manually.
+
+`npm run format` formats manually maintained HTML and preserves assembler regions as they are. After changing a region's source, regenerate it with `npm run build:html` and verify it with `npm run check:html`.
 
 ### Project Structure
 
