@@ -82,6 +82,7 @@ export default defineConfig({
   },
 
   build: {
+    cssMinify: "esbuild",
     outDir: "dist",
     assetsDir: "build",
     emptyOutDir: true,

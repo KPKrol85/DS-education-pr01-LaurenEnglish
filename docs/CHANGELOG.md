@@ -25,6 +25,8 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Resolved npm dependency vulnerabilities by updating affected build tools and moving CSS minification from cssnano to esbuild in Vite.
+
 - Reduced homepage and contact hero-image transfers with measured 540w, 720w, and 1080w AVIF, WebP, and JPEG candidates selected by viewport density.
 - Prevented oversized reveal targets from leaving the materials catalogue hidden on narrow viewports.
 - Enforced canonical image-source preflight and added read-only generated-output parity checking without public-fallback promotion or codec-driven binary churn.

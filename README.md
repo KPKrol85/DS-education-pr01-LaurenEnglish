@@ -25,7 +25,7 @@ Każda trasa jest samodzielnym dokumentem HTML. Wspólny shell, metadane i treś
 ### Stack technologiczny
 
 - **Runtime:** semantyczny HTML5, CSS, Vanilla JavaScript w natywnych modułach ES;
-- **CSS:** design tokens, BEM, układ mobile-first, PostCSS, `postcss-import`, cssnano;
+- **CSS:** design tokens, BEM, układ mobile-first, PostCSS z `postcss-import` i produkcyjna minifikacja przez esbuild w Vite;
 - **Build:** statyczne skrypty Node.js ESM, wielostronicowy Vite z PostCSS oraz Sharp dla obrazów;
 - **Development:** npm z `package-lock.json` oraz developerski serwer Vite z HMR do lokalnego podglądu;
 - **Jakość kodu:** ESLint, Prettier i projektowe walidatory HTML, treści, danych, CSS, SEO, PWA oraz outputu produkcyjnego;
@@ -262,7 +262,7 @@ Each route is a standalone HTML document. The shared shell, metadata, and data-b
 ### Tech Stack
 
 - **Runtime:** semantic HTML5, CSS, and Vanilla JavaScript using native ES modules;
-- **CSS:** design tokens, BEM, mobile-first layouts, PostCSS, `postcss-import`, and cssnano;
+- **CSS:** design tokens, BEM, mobile-first layouts, PostCSS with `postcss-import`, and production minification with esbuild in Vite;
 - **Build:** static Node.js ESM scripts, multi-page Vite with PostCSS, and Sharp for images;
 - **Development:** npm with `package-lock.json` and the Vite development server with HMR for local preview;
 - **Code quality:** ESLint, Prettier, and project validators for HTML, content, data, CSS, SEO, PWA, and the production output;
