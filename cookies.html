@@ -126,9 +126,10 @@
                 płatności.
               </p>
               <p>
-                Operatorem Serwisu jest KP_Code Digital Studio. Opisane
-                mechanizmy odpowiadają technologiom rzeczywiście używanym w
-                obecnej wersji Serwisu.
+                Operatorem Serwisu i administratorem danych osobowych jest Kamil
+                Król, działający pod marką KP_Code Digital Studio. Lauren
+                English to fikcyjna marka edukacyjna prezentowana w projekcie
+                demonstracyjnym.
               </p>
               <p>
                 W sprawach nieuregulowanych w tym dokumencie zastosowanie mają
@@ -183,14 +184,20 @@
                   skorzystaniu z funkcji postępów,
                 </li>
                 <li>
+                  localStorage pod kluczem
+                  <code>laurenEnglishProjectDisclosure</code> – do zapamiętania
+                  numeru bieżącej wersji informacji o projekcie (obecnie
+                  <code>2</code>) po wybraniu „Przejdź do strony”,
+                </li>
+                <li>
                   Cache Storage – do przechowywania lokalnych plików Serwisu
                   potrzebnych do podstawowego działania offline.
                 </li>
               </ul>
               <p>
-                Dane w localStorage pozostają zapisane do czasu ich usunięcia
-                przez Użytkownika lub funkcję Serwisu. Zawartość Cache Storage
-                jest zarządzana przez Service Worker i przeglądarkę. Serwis nie
+                Kod Serwisu nie ustala terminu wygaśnięcia danych w localStorage.
+                Zawartością Cache Storage zarządzają Service Worker i
+                przeglądarka. Serwis nie
                 korzysta z sessionStorage, lokalnych baz danych przeglądarki ani
                 identyfikatorów analitycznych.
               </p>
@@ -212,6 +219,7 @@
                 <li>
                   zachowania danych dziennika postępów w używanej przeglądarce,
                 </li>
+                <li>zapamiętania potwierdzonej wersji informacji o projekcie,</li>
                 <li>
                   zapewnienia podstawowego dostępu offline i sprawnego ładowania
                   lokalnych zasobów Serwisu.
@@ -228,29 +236,14 @@
               aria-labelledby="cookies-legal-title"
             >
               <h2 class="legal-document__heading" id="cookies-legal-title">
-                5. Podstawy prawne stosowania plików cookies i podobnych
-                technologii
+                5. Potwierdzenie informacji o projekcie
               </h2>
               <p>
-                Technologie pamięci przeglądarki są stosowane zgodnie z
-                obowiązującymi przepisami prawa, w szczególności ustawą z dnia
-                12 lipca 2024 r. – Prawo komunikacji elektronicznej oraz RODO w
-                zakresie, w jakim ich używanie wiąże się z przetwarzaniem danych
-                osobowych.
-              </p>
-              <p>
-                Zgoda nie jest wymagana, gdy zapisanie informacji lub uzyskanie
-                do niej dostępu jest konieczne do dostarczenia usługi wyraźnie
-                żądanej przez Użytkownika. W obecnej wersji Serwisu zapis motywu
-                i dziennika wynika z bezpośredniego działania Użytkownika, a
-                Cache Storage wspiera techniczne działanie Serwisu offline.
-              </p>
-              <p>
-                Serwis nie stosuje mechanizmu zgody na cookies, ponieważ nie
-                ustawia plików cookie ani innych technologii analitycznych,
-                reklamowych lub marketingowych wymagających takiej zgody. Gdyby
-                zakres technologii uległ zmianie, dokument i sposób pozyskania
-                zgody zostaną odpowiednio zaktualizowane.
+                Dialog pojawia się na objętych nim stronach, gdy zapisanej
+                wersji brakuje lub różni się ona od bieżącej. Wybranie
+                „Przejdź do strony” potwierdza zapoznanie się z informacją o
+                projekcie. Witryna nie używa tego przycisku do zbierania
+                zgody na cookies ani podobne technologie.
               </p>
             </section>
 
@@ -276,7 +269,9 @@
               <p>
                 Ograniczenie pamięci przeglądarki może spowodować utratę
                 zapisanego motywu lub dziennika oraz ograniczyć działanie
-                Serwisu offline.
+                Serwisu offline. Po usunięciu potwierdzenia lub gdy przeglądarka
+                nie pozwala go zapisać albo odczytać, dialog może ponownie
+                pojawić się na stronach objętych jego działaniem.
               </p>
             </section>
 
@@ -294,15 +289,14 @@
                 Obecna wersja Serwisu nie osadza zewnętrznych narzędzi
                 analitycznych, map, treści ani zdalnych fontów, które
                 ustawiałyby pliki cookie podmiotów trzecich. Hosting i formularz
-                kontaktowy są obsługiwane technicznie przez Netlify, jednak kod
-                projektu nie ładuje skryptów śledzących tego dostawcy.
+                kontaktowy są skonfigurowane do obsługi przez Netlify. Kod projektu
+                nie osadza skryptów śledzących tego dostawcy.
               </p>
               <p>
                 Serwis zawiera odnośniki do zewnętrznych profili
-                społecznościowych. Samo wyświetlenie odnośnika nie przekazuje
-                danych operatorowi zewnętrznej strony. Po wybraniu odnośnika i
-                przejściu na taką stronę zastosowanie mają zasady określone
-                przez jej administratora.
+                społecznościowych, bez osadzania ich treści w Serwisie. Po
+                przejściu na zewnętrzną stronę zastosowanie mają zasady
+                określone przez jej administratora.
               </p>
             </section>
 
@@ -334,15 +328,12 @@
                 przetwarzaniem danych lub realizacją praw Użytkownika można
                 skontaktować się z Operatorem pod adresem
                 <a href="mailto:studio@kpcode.pl">studio@kpcode.pl</a>.
-                Operator udziela odpowiedzi w możliwie najkrótszym terminie, z
-                uwzględnieniem charakteru zgłoszenia i obowiązujących przepisów
-                prawa.
               </p>
             </section>
 
             <p class="legal-document__updated">
               <strong>Data ostatniej aktualizacji:</strong>
-              <time datetime="2026-07-20">20.07.2026</time>
+              <time datetime="2026-12-20">20.12.2026</time>
             </p>
           </article>
 

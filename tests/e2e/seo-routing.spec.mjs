@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 import {
   INDEXABLE_PAGES,
+  LEGAL_PAGES,
+  PROJECT_DISCLOSURE,
   SITE,
   UTILITY_PAGES,
   absoluteUrl,
@@ -9,6 +11,7 @@ import {
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
+  expectNoDocumentOverflow,
 } from "./helpers/runtime.mjs";
 import {
   DIST_ROOT,
@@ -252,6 +255,7 @@ test.describe("SEO metadata and static routing", () => {
         "summary_large_image",
       );
       await expectSingleMeta(page, 'meta[name="twitter:image"]', imageUrl);
+      await expectSingleMeta(page, 'meta[name="twitter:description"]', publicPage.description);
 
       const jsonLd = page.locator('script[type="application/ld+json"]');
       await expect(jsonLd).toHaveCount(1);
@@ -283,6 +287,9 @@ test.describe("SEO metadata and static routing", () => {
       });
       expect(response?.status(), utilityPage.runtimePath).toBe(200);
       await expect(page).toHaveTitle(utilityPage.title);
+      if (utilityPage.key === "thank-you") {
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dziękujemy za wiadomość");
+      }
       await expectSingleMeta(page, 'meta[name="robots"]', "noindex, nofollow");
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
       await expect(page.locator('meta[property^="og:"]')).toHaveCount(0);
@@ -292,6 +299,26 @@ test.describe("SEO metadata and static routing", () => {
       ).toHaveCount(0);
     }
 
+    expectCleanDiagnostics(diagnostics);
+  });
+
+  test("legal pages identify the operator and document disclosure storage", async ({ page }) => {
+    const diagnostics = collectRuntimeDiagnostics(page);
+    for (const legalPage of LEGAL_PAGES) {
+      await page.goto(legalPage.runtimePath, { waitUntil: "networkidle" });
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const legalDocument = page.getByRole("article");
+      await expect(legalDocument).toContainText("Kamil Król, działający pod marką KP_Code Digital Studio");
+      await expect(legalDocument.getByRole("link", { name: "studio@kpcode.pl" }).first())
+        .toHaveAttribute("href", "mailto:studio@kpcode.pl");
+      await expect(legalDocument.locator("time")).toHaveAttribute("datetime", "2026-12-20");
+      if (legalPage.key !== "terms") {
+        const code = legalDocument.locator("code");
+        await expect(code.filter({ hasText: PROJECT_DISCLOSURE.storageKey })).toHaveText(PROJECT_DISCLOSURE.storageKey);
+        await expect(code.filter({ hasText: /^2$/u })).toHaveText(PROJECT_DISCLOSURE.version);
+      }
+      await expectNoDocumentOverflow(page);
+    }
     expectCleanDiagnostics(diagnostics);
   });
 

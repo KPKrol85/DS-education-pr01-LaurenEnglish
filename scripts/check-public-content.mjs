@@ -2,17 +2,18 @@ import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { ALL_PAGES, SHARED_SHELL_PAGES } from "./site-config.mjs";
+import { ALL_PAGES, LEGAL_PAGES, SHARED_SHELL_PAGES } from "./site-config.mjs";
 import { FOOTER_BRAND_DESCRIPTION, FOOTER_CONTACT, FOOTER_COPYRIGHT, FOOTER_LEGAL_LINKS, FOOTER_SOCIAL_LINKS } from "./shared-shell.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PUBLIC_PAGES = Object.freeze(ALL_PAGES.map(({ file }) => file));
 const APPROVED_CONTACT = FOOTER_CONTACT;
 
-// Only the disclosure dialog and the approved footer paragraph may state the build's provenance.
+// Allow documented disclosure without relaxing the rules for marketing content.
 const PROJECT_DISCLOSURE_REGION = /<!-- project-disclosure:start -->[\s\S]*?<!-- project-disclosure:end -->/giu;
 const FOOTER_REGION = /<footer class="footer">[\s\S]*?<\/footer>/u;
 const FOOTER_DISCLOSURE = `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`;
+const SEO_REGION = /<!-- seo:head:start -->[\s\S]*?<!-- seo:head:end -->/u;
+const LEGAL_DOCUMENT = /<article class="legal-document"[\s\S]*?<\/article>/u;
 
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
@@ -71,13 +72,21 @@ const assert = (condition, message) => {
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const pages = new Map();
-for (const file of PUBLIC_PAGES) {
+for (const { file, description } of ALL_PAGES) {
   const html = await readFile(resolve(ROOT, file), "utf8");
   pages.set(file, html);
 
-  const productHtml = html
+  let productHtml = html
     .replace(PROJECT_DISCLOSURE_REGION, "")
     .replace(FOOTER_REGION, (footer) => footer.replace(FOOTER_DISCLOSURE, ""));
+  if (description) {
+    productHtml = productHtml.replace(SEO_REGION, (head) => head.replaceAll(description, ""));
+  }
+  if (LEGAL_PAGES.some((page) => page.file === file)) {
+    productHtml = productHtml.replace(LEGAL_DOCUMENT, (article) =>
+      article.replace(/\bdemonstracyjn\w*\b/giu, ""),
+    );
+  }
   for (const { label, pattern, outsideProjectDisclosure } of FORBIDDEN_PUBLIC_PATTERNS) {
     assert(!pattern.test(outsideProjectDisclosure ? productHtml : html), `${file}: ${label}`);
   }
@@ -156,5 +165,5 @@ for (const fieldName of ["name", "email", "topic", "message"]) {
 }
 
 console.log(
-  `Verified public-content integrity for ${PUBLIC_PAGES.length} pages: approved contact, legal, social, and form contracts remain factual without unsupported claims, structured-data fields, profiles, or placeholders.`,
+  `Verified public-content integrity for ${ALL_PAGES.length} pages: approved contact, legal, social, and form contracts remain factual without unsupported claims, structured-data fields, profiles, or placeholders.`,
 );

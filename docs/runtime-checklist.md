@@ -72,6 +72,7 @@
 - Potwierdź, że canonical i `og:url` są identyczne na wszystkich sześciu stronach z `INDEXABLE_PAGES`: `index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html` i `contact.html`.
 - Potwierdź kanoniczny raster `assets/og/og.png` (`image/png`, `1200 × 630`) oraz odpowiedź HTTP `200`.
 - Potwierdź `noindex, nofollow` i brak canonical na wszystkich dokumentach z `UTILITY_PAGES`: `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html` i `cookies.html`.
+- Sprawdź spójność opisów z treścią każdej strony, w tym przykładowy charakter oferty, lokalny dziennik i kontakt z autorem. Potwierdź zgodność tytułu dokumentu potwierdzenia z jego głównym nagłówkiem.
 - Potwierdź, że `sitemap.xml` zawiera wyłącznie sześć tras z `INDEXABLE_PAGES`, bez niezweryfikowanych `lastmod`.
 - Potwierdź pojedynczy wpis `Sitemap:` w `robots.txt`. W `dist/_redirects` sprawdź siedem reguł HTTP 301 dla dawnych polskich adresów, rewrite HTTP 200 z `/thank-you` na `/thank-you.html` i brak reguł catch-all.
 

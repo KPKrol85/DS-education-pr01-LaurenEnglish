@@ -43,7 +43,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     currentHref: "/index.html",
     title: "Lauren English | Nauka angielskiego",
     description:
-      "Informacje o indywidualnej nauce angielskiego, konwersacjach, przygotowaniu do egzaminów, pakietach i materiałach.",
+      "Lauren English to demonstracyjna witryna fikcyjnej marki edukacyjnej. Zobacz przykładową ofertę nauki angielskiego i narzędzia projektu.",
     schemaType: "WebSite",
   }),
   freezePage({
@@ -55,7 +55,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/uslugi.html",
     title: "Usługi | Lauren English",
     description:
-      "Usługi języka angielskiego dla osób, które chcą uporządkować naukę: korepetycje 1:1, konwersacje, przygotowanie do egzaminów i English for Business.",
+      "Przykładowe usługi w projekcie Lauren English: lekcje indywidualne, konwersacje, przygotowanie do egzaminów i English for Business.",
     schemaType: "WebPage",
   }),
   freezePage({
@@ -67,7 +67,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/pakiety.html",
     title: "Pakiety | Lauren English",
     description:
-      "Pakiety nauki angielskiego dopasowane do rytmu pracy i celów: Start, Regular i Intensive z jasnym zakresem wsparcia.",
+      "Porównaj przykładowe pakiety Start, Regular i Intensive oraz zakres wsparcia w demonstracyjnej ofercie Lauren English.",
     schemaType: "WebPage",
   }),
   freezePage({
@@ -79,7 +79,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/materialy.html",
     title: "Materiały | Lauren English",
     description:
-      "Materiały do nauki angielskiego: gramatyka, słownictwo, speaking i przygotowanie do egzaminów. Zestawy PDF i notatki do samodzielnej pracy.",
+      "Przeglądaj i filtruj katalog przykładowych materiałów do nauki angielskiego w projekcie Lauren English według kategorii, poziomu i formatu.",
     schemaType: "WebPage",
   }),
   freezePage({
@@ -91,7 +91,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/postepy.html",
     title: "Dziennik postępów | Lauren English",
     description:
-      "Lokalny dziennik postępów w nauce angielskiego z celami tygodnia, check-inami i statystykami bez logowania.",
+      "Korzystaj z dziennika postępów Lauren English bez konta. Cele tygodnia i codzienne wpisy zapisują się w używanej przeglądarce.",
     schemaType: "WebPage",
   }),
   freezePage({
@@ -103,7 +103,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/kontakt.html",
     title: "Kontakt | Lauren English",
     description:
-      "Kontakt w sprawie indywidualnej nauki angielskiego: telefon, e-mail, adres oraz formularz zapytania o cele, poziom i format lekcji.",
+      "Skontaktuj się z KP_Code Digital Studio, autorem projektu Lauren English. Na stronie znajdziesz dane autora i formularz w sprawie projektu.",
     schemaType: "WebPage",
   }),
 ]);
@@ -164,7 +164,7 @@ export const UTILITY_PAGES = Object.freeze([
     path: "/thank-you.html",
     runtimePath: "/thank-you.html",
     aliases: Object.freeze(["/thank-you"]),
-    title: "Dziękuję za wiadomość | Lauren English",
+    title: "Dziękujemy za wiadomość | Lauren English",
   }),
   ...LEGAL_PAGES,
 ]);

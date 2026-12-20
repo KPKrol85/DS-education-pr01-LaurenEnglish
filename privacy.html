@@ -122,8 +122,9 @@
                 1. Administrator danych
               </h2>
               <p>
-                Administratorem danych osobowych jest KP_Code Digital Studio
-                (dalej: „Administrator”).
+                Operatorem Serwisu i administratorem danych osobowych jest Kamil
+                Król, działający pod marką KP_Code Digital Studio (dalej:
+                „Administrator”).
               </p>
               <p>
                 W sprawach związanych z przetwarzaniem danych osobowych można
@@ -144,14 +145,16 @@
                 2. Charakter Serwisu
               </h2>
               <p>
-                Serwis Lauren English udostępnia informacje o nauce języka
-                angielskiego, materiałach oraz narzędziach wspierających naukę.
-                Serwis nie umożliwia obecnie składania zamówień, rezerwacji ani
-                dokonywania płatności.
+                Lauren English to fikcyjna marka edukacyjna w projekcie
+                demonstracyjnym KP_Code Digital Studio. Opisane usługi i
+                pakiety mają charakter przykładowy. Serwis nie umożliwia
+                składania zamówień, rezerwacji ani dokonywania płatności.
               </p>
               <p>
-                Formularz kontaktowy działa technicznie i służy do kontaktu z
-                Administratorem. Jego wysłanie nie prowadzi do zawarcia umowy.
+                Formularz służy do kontaktu z Administratorem w sprawie projektu
+                Lauren English, w tym zgłaszania uwag i zapytań o współpracę.
+                Jego wysłanie nie prowadzi do zawarcia umowy ani zapisu na
+                zajęcia.
                 Użytkownik nie powinien podawać szczególnych kategorii danych
                 osobowych, numerów dokumentów tożsamości, danych finansowych,
                 haseł ani innych informacji poufnych, które nie są potrzebne do
@@ -193,10 +196,9 @@
                 </li>
               </ul>
               <p>
-                Wybór motywu oraz dziennik postępów są zapisywane lokalnie w
-                przeglądarce i nie są przesyłane przez kod projektu do
-                Administratora. Dane nie są wykorzystywane do zautomatyzowanego
-                podejmowania decyzji ani profilowania.
+                Wybór motywu, dane dziennika postępów i potwierdzenie informacji o
+                projekcie są zapisywane lokalnie. Kod Serwisu nie przesyła tych
+                zapisów na serwer ani nie wykorzystuje ich do profilowania.
               </p>
             </section>
 
@@ -208,10 +210,7 @@
                 4. Podstawy prawne przetwarzania
               </h2>
               <p>
-                Dane osobowe są przetwarzane zgodnie z obowiązującymi przepisami
-                prawa, w szczególności z Rozporządzeniem Parlamentu
-                Europejskiego i Rady (UE) 2016/679 (RODO). Podstawą
-                przetwarzania jest:
+                Podstawą przetwarzania wskazaną przez Administratora jest:
               </p>
               <ul class="legal-document__list">
                 <li>
@@ -243,9 +242,9 @@
               </p>
               <ul class="legal-document__list">
                 <li>
-                  Netlify jako dostawcy hostingu i technicznej obsługi
-                  formularza – w zakresie treści zgłoszenia i danych
-                  technicznych związanych z połączeniem,
+                  Netlify jako dostawcy hostingu i usługi Netlify Forms, do
+                  której Serwis przekazuje dane wpisane do formularza. Hosting
+                  obsługuje dane techniczne związane z połączeniem z Serwisem,
                 </li>
                 <li>
                   podmiotom uprawnionym do otrzymania danych na podstawie
@@ -253,10 +252,10 @@
                 </li>
               </ul>
               <p>
-                Dane nie są sprzedawane ani udostępniane podmiotom trzecim w
-                celach marketingowych. Zwykły odnośnik do zewnętrznej strony nie
-                przekazuje jej operatorowi danych przed wybraniem tego odnośnika
-                przez Użytkownika.
+                Kod Serwisu nie integruje narzędzi marketingowych. Zewnętrzne
+                profile społecznościowe są udostępnione jako odnośniki. Po
+                przejściu na zewnętrzną stronę zastosowanie mają zasady jej
+                operatora.
               </p>
             </section>
 
@@ -285,11 +284,10 @@
                 </li>
               </ul>
               <p>
-                Dane zapisane w localStorage pozostają w używanej przeglądarce
-                do czasu ich zresetowania przez funkcję Serwisu, usunięcia w
-                ustawieniach przeglądarki lub wyczyszczenia danych witryny. Po
-                upływie właściwych okresów dane przetwarzane przez
-                Administratora są usuwane lub anonimizowane.
+                Zapisy w localStorage nie mają terminu wygaśnięcia ustawionego
+                przez kod Serwisu. Można je usunąć przez wyczyszczenie danych
+                witryny, a dane dziennika także przez reset na stronie postępów.
+                Usunięcie pamięci przeglądarki nie usuwa wysłanych wiadomości.
               </p>
             </section>
 
@@ -336,15 +334,10 @@
                 8. Bezpieczeństwo danych
               </h2>
               <p>
-                Administrator stosuje środki techniczne i organizacyjne
-                adekwatne do charakteru, zakresu i ryzyka przetwarzania. Obecna
-                implementacja wykorzystuje połączenie HTTPS, zabezpieczenia
-                infrastruktury hostingowej oraz pole honeypot ograniczające
-                automatyczne wysyłki formularza. Dostęp do danych jest
-                ograniczony do osób i usług niezbędnych do obsługi zapytania.
-                Środki te ograniczają ryzyko, ale nie stanowią gwarancji jego
-                całkowitego wyeliminowania. Użytkownik powinien przekazywać
-                tylko informacje niezbędne do realizacji konkretnego celu.
+                Publiczny adres Serwisu korzysta z HTTPS. Formularz ma pole
+                honeypot przeznaczone do ograniczania automatycznych wysyłek.
+                Użytkownik powinien przekazywać tylko informacje potrzebne do
+                obsługi zapytania.
               </p>
             </section>
 
@@ -363,10 +356,12 @@
                 podstawowego działania offline.
               </p>
               <p>
-                Użytkownik może usunąć te dane w ustawieniach przeglądarki, a
-                zapis dziennika również zresetować na stronie postępów.
-                Ograniczenie pamięci przeglądarki może wpłynąć na zachowanie
-                motywu, dziennika i trybu offline. Szczegóły opisuje
+                Po wybraniu „Przejdź do strony” Serwis zapisuje numer bieżącej
+                wersji informacji o projekcie (obecnie <code>2</code>) pod
+                kluczem <code>laurenEnglishProjectDisclosure</code>. Zapis nie
+                ma terminu wygaśnięcia. Po jego usunięciu, przy zmianie wersji
+                lub gdy zapisu nie można odczytać, dialog może pojawić się
+                ponownie na stronach objętych jego działaniem. Szczegóły opisuje
                 <a href="/cookies.html">Polityka cookies</a>.
               </p>
             </section>
@@ -382,9 +377,6 @@
                 W sprawach związanych z przetwarzaniem danych osobowych można
                 skontaktować się z Administratorem pod adresem
                 <a href="mailto:studio@kpcode.pl">studio@kpcode.pl</a>.
-                Administrator udziela odpowiedzi w możliwie najkrótszym
-                terminie, z uwzględnieniem charakteru zgłoszenia i
-                obowiązujących przepisów prawa.
               </p>
             </section>
 
@@ -406,7 +398,7 @@
 
             <p class="legal-document__updated">
               <strong>Data ostatniej aktualizacji:</strong>
-              <time datetime="2026-07-20">20.07.2026</time>
+              <time datetime="2026-12-20">20.12.2026</time>
             </p>
           </article>
 
