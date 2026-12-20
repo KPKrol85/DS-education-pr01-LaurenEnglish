@@ -3,14 +3,16 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ALL_PAGES, SHARED_SHELL_PAGES } from "./site-config.mjs";
-import { FOOTER_CONTACT, FOOTER_COPYRIGHT, FOOTER_LEGAL_LINKS, FOOTER_SOCIAL_LINKS } from "./shared-shell.mjs";
+import { FOOTER_BRAND_DESCRIPTION, FOOTER_CONTACT, FOOTER_COPYRIGHT, FOOTER_LEGAL_LINKS, FOOTER_SOCIAL_LINKS } from "./shared-shell.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_PAGES = Object.freeze(ALL_PAGES.map(({ file }) => file));
 const APPROVED_CONTACT = FOOTER_CONTACT;
 
-// The project disclosure is the one region allowed to state the build's provenance.
+// Only the disclosure dialog and the approved footer paragraph may state the build's provenance.
 const PROJECT_DISCLOSURE_REGION = /<!-- project-disclosure:start -->[\s\S]*?<!-- project-disclosure:end -->/giu;
+const FOOTER_REGION = /<footer class="footer">[\s\S]*?<\/footer>/u;
+const FOOTER_DISCLOSURE = `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`;
 
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
@@ -73,7 +75,9 @@ for (const file of PUBLIC_PAGES) {
   const html = await readFile(resolve(ROOT, file), "utf8");
   pages.set(file, html);
 
-  const productHtml = html.replace(PROJECT_DISCLOSURE_REGION, "");
+  const productHtml = html
+    .replace(PROJECT_DISCLOSURE_REGION, "")
+    .replace(FOOTER_REGION, (footer) => footer.replace(FOOTER_DISCLOSURE, ""));
   for (const { label, pattern, outsideProjectDisclosure } of FORBIDDEN_PUBLIC_PATTERNS) {
     assert(!pattern.test(outsideProjectDisclosure ? productHtml : html), `${file}: ${label}`);
   }

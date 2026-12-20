@@ -47,6 +47,7 @@
 
 ## Project Disclosure
 
+- Na stronach ze wspólną stopką sprawdź, czy pod logo i nazwą marki znajduje się jeden akapit z tym samym komunikatem co w dialogu. Potwierdź jego czytelność na desktopie i telefonie w jasnym i ciemnym motywie oraz po zamknięciu dialogu.
 - W świeżym kontekście przeglądarki potwierdź otwarcie dialogu „Informacja o projekcie” na trasach z `PROJECT_DISCLOSURE.eligiblePaths` w [`scripts/site-config.mjs`](../scripts/site-config.mjs), także pod `/` jako aliasem `/index.html`. Na trasach z `UTILITY_PAGES` dialog ma pozostać zamknięty również bez zapisanego potwierdzenia.
 - Na desktopie i urządzeniu mobilnym potwierdź, że modal ma dostępną nazwę i opis oraz odnośniki do polityki prywatności, regulaminu i kontaktu. Po otwarciu fokus ma trafić na „Przejdź do strony”, a `Tab` i `Shift+Tab` mają pozostawać w obrębie dialogu. Sprawdź blokadę przewijania strony w tle oraz to, że `Escape` i kliknięcie tła nie zamykają dialogu.
 - Wybierz „Przejdź do strony” i potwierdź zamknięcie dialogu, odblokowanie przewijania oraz zapis wartości `2` pod kluczem `laurenEnglishProjectDisclosure` w `localStorage`. Sprawdź, że dialog pozostaje zamknięty po odświeżeniu i po przejściu na inną objętą nim trasę w tym samym originie. Usuń wpis lub ustaw starszą wersję i potwierdź ponowne otwarcie dialogu na objętej nim trasie.

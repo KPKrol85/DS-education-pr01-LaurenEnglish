@@ -216,7 +216,7 @@ Sekcja opisuje zastosowane mechanizmy; repozytorium nie przechowuje wyniku Light
 
 ### Kontekst projektu
 
-Lauren English jest projektem demonstracyjnym KP_Code Digital Studio. Modalny dialog „Informacja o projekcie” otwiera się na sześciu trasach indeksowanych (w tym na stronie głównej pod `/` i `/index.html`), jeśli bieżąca wersja informacji nie została potwierdzona. Zawiera odnośniki do polityki prywatności, regulaminu i kontaktu. Przycisk „Przejdź do strony” zamyka dialog i zapisuje potwierdzenie.
+Wspólna stopka informuje, że Lauren English to fikcyjna marka edukacyjna w projekcie demonstracyjnym KP_Code Digital Studio, a usługi i pakiety mają charakter przykładowy. Modalny dialog „Informacja o projekcie” powtarza ten komunikat i otwiera się na sześciu trasach indeksowanych (w tym na stronie głównej pod `/` i `/index.html`), jeśli bieżąca wersja informacji nie została potwierdzona. Zawiera odnośniki do polityki prywatności, regulaminu i kontaktu. Przycisk „Przejdź do strony” zamyka dialog i zapisuje potwierdzenie.
 
 ### Dane i trwałość stanu
 
@@ -456,7 +456,7 @@ This section describes implemented mechanisms; the repository does not store a L
 
 ### Project Provenance
 
-Lauren English is a demonstration project by KP_Code Digital Studio. The “Informacja o projekcie” (Project Disclosure) modal opens on the six indexable routes (including the homepage at `/` and `/index.html`) if the current disclosure version has not been acknowledged. It links to the privacy policy, terms, and contact page. The “Przejdź do strony” (Continue to site) button closes the dialog and saves the acknowledgment.
+The shared footer identifies Lauren English as a fictional educational brand in a KP_Code Digital Studio demonstration project and describes its services and packages as examples. The “Informacja o projekcie” (Project Disclosure) modal repeats this message and opens on the six indexable routes (including the homepage at `/` and `/index.html`) if the current disclosure version has not been acknowledged. It links to the privacy policy, terms, and contact page. The “Przejdź do strony” (Continue to site) button closes the dialog and saves the acknowledgment.
 
 ### Data and State Persistence
 

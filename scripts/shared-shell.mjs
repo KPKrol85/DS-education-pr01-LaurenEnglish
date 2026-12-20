@@ -122,7 +122,7 @@ export const FOOTER_COPYRIGHT =
   "© 2026 KP_Code Digital Studio | Wszelkie prawa zastrzeżone.";
 
 export const FOOTER_BRAND_DESCRIPTION =
-  "Indywidualna nauka angielskiego dopasowana do Twoich celów, poziomu i tempa. Spokojnie, konkretnie i bez chaosu.";
+  "Lauren English to fikcyjna marka edukacyjna. Projekt demonstracyjny KP_Code Digital Studio. Przedstawione usługi i pakiety mają charakter przykładowy.";
 
 const renderNavItems = (pageKey) =>
   NAV_ITEMS.map(({ key, label, href }) => {
@@ -163,8 +163,7 @@ const renderFooterContactIcon = ({
 export const PROJECT_DISCLOSURE_COPY = Object.freeze({
   eyebrow: "Lauren English",
   title: "Informacja o projekcie",
-  description:
-    "Serwis „Lauren English” ma charakter demonstracyjny i został przygotowany przez KP_Code Digital Studio jako propozycja profesjonalnej strony internetowej dla nauczyciela języka angielskiego.",
+  description: FOOTER_BRAND_DESCRIPTION,
   dismissLabel: "Przejdź do strony",
   links: Object.freeze([
     { label: "Polityka prywatności", href: getPage("privacy").runtimePath },

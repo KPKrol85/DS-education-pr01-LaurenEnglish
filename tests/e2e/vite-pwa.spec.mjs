@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { createViteServiceWorkerBuild } from "../../scripts/build-service-worker.mjs";
+import { FOOTER_BRAND_DESCRIPTION } from "../../scripts/shared-shell.mjs";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -59,6 +60,9 @@ test("serves the complete Vite PWA contract offline", async ({
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Regulamin serwisu",
     );
+    const footerDisclosure = page.locator(".footer__brand-block > .footer__text");
+    await expect(footerDisclosure).toBeVisible();
+    await expect(footerDisclosure).toHaveText(FOOTER_BRAND_DESCRIPTION);
 
     const fallbackResponse = await page.goto("/vite-pwa-offline-probe", {
       waitUntil: "domcontentloaded",

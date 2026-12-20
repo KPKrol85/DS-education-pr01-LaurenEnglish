@@ -327,15 +327,14 @@ const validatePage = async (html, page, assembledPages) => {
     '<span class="footer__brand-text">Lauren English</span>',
     brandLogoIndex,
   );
-  const brandDescriptionIndex = footer.indexOf(
-    `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`,
-    brandNameIndex,
-  );
+  const brandDescriptionMarkup = `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`;
+  const brandDescriptionIndex = footer.indexOf(brandDescriptionMarkup);
   assert(
     brandBlockIndex >= 0 &&
       brandLogoIndex > brandBlockIndex &&
       brandNameIndex > brandLogoIndex &&
       brandDescriptionIndex > brandNameIndex &&
+      brandDescriptionIndex === footer.lastIndexOf(brandDescriptionMarkup) &&
       !footer.includes("Profesjonalny angielski w spokojnym rytmie."),
     `${page.file}: footer brand block content or order changed`,
   );

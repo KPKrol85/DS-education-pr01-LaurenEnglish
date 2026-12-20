@@ -1,7 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 import { PROJECT_DISCLOSURE } from "../../scripts/site-config.mjs";
-import { PROJECT_DISCLOSURE_COPY } from "../../scripts/shared-shell.mjs";
+import {
+  FOOTER_BRAND_DESCRIPTION,
+  PROJECT_DISCLOSURE_COPY,
+} from "../../scripts/shared-shell.mjs";
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
@@ -29,6 +32,7 @@ test.describe("project disclosure modal", () => {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(PROJECT_DISCLOSURE_COPY.eyebrow);
     await expect(dialog).toContainText(PROJECT_DISCLOSURE_COPY.description);
+    await expect(dialog).toHaveAccessibleDescription(FOOTER_BRAND_DESCRIPTION);
     for (const { label, href } of PROJECT_DISCLOSURE_COPY.links) {
       await expect(dialog.getByRole("link", { name: label })).toHaveAttribute(
         "href",

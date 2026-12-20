@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Added a permanent disclosure to the shared footer and aligned the existing dialog with it.
 - Resolved npm dependency vulnerabilities by updating affected build tools and moving CSS minification from cssnano to esbuild in Vite.
 
 - Reduced homepage and contact hero-image transfers with measured 540w, 720w, and 1080w AVIF, WebP, and JPEG candidates selected by viewport density.

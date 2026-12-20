@@ -51,6 +51,7 @@ const getFooterContrastRatios = (page) =>
       );
     };
     const samples = [
+      [".footer__text", ".footer"],
       [".footer__title", ".footer"],
       [".footer__list a", ".footer"],
       [".footer__social-link", ".footer"],
@@ -94,6 +95,7 @@ const getFooterThemeContrastPhases = (page, theme) =>
     };
     const snapshot = () => {
       const samples = [
+        [".footer__text", ".footer"],
         [".footer__title", ".footer"],
         [".footer__list a", ".footer"],
         [".footer__social-link", ".footer"],
@@ -165,8 +167,10 @@ test("shared footer exposes the approved responsive, legal, and social contract"
     await expect(brandColumn.locator(".footer__brand-text")).toHaveText(
       "Lauren English",
     );
-    await expect(brandColumn.locator(".footer__text")).toHaveText(
-      "Indywidualna nauka angielskiego dopasowana do Twoich celów, poziomu i tempa. Spokojnie, konkretnie i bez chaosu.",
+    const description = brandBlock.locator("p.footer__text");
+    await expect(description).toBeVisible();
+    await expect(description).toHaveText(
+      "Lauren English to fikcyjna marka edukacyjna. Projekt demonstracyjny KP_Code Digital Studio. Przedstawione usługi i pakiety mają charakter przykładowy.",
     );
     const brandLayout = await brandBlock.evaluate((block) => {
       const column = block.closest(".footer__column--brand");
