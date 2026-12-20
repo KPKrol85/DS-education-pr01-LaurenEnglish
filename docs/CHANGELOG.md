@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Clarified contact with the project author across calls to action and the enquiry form and updated the studio email address.
 - Added a permanent disclosure to the shared footer and aligned the existing dialog with it.
 - Resolved npm dependency vulnerabilities by updating affected build tools and moving CSS minification from cssnano to esbuild in Vite.
 

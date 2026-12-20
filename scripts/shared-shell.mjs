@@ -47,8 +47,8 @@ const FOOTER_OFFER_LINKS = Object.freeze([
 export const FOOTER_CONTACT = Object.freeze({
   phone: "+48 533 537 091",
   telephoneUri: "tel:+48533537091",
-  email: "kontakt@kp-code.pl",
-  emailUri: "mailto:kontakt@kp-code.pl",
+  email: "studio@kpcode.pl",
+  emailUri: "mailto:studio@kpcode.pl",
   address: "ul. Marynarki Wojennej 12/31, 33-100 Tarnów, Polska",
 });
 
@@ -259,11 +259,11 @@ ${renderNavItems(pageKey)}
                 <img class="theme-toggle__icon theme-toggle__icon--moon" src="/assets/icons/moon.svg" alt="" width="24" height="24" />
               </span>
             </button>
-            <a class="button button--primary nav__cta" href="${CONTACT_FORM_HREF}">Napisz do mnie</a>
+            <a class="button button--primary nav__cta" href="${CONTACT_FORM_HREF}">Kontakt z autorem</a>
           </div>
         </nav>
         <div class="header__actions">
-        <a class="button button--primary header__cta" href="${CONTACT_FORM_HREF}">Napisz do mnie</a>
+        <a class="button button--primary header__cta" href="${CONTACT_FORM_HREF}">Kontakt z autorem</a>
           <button class="button button--ghost theme-toggle" type="button" aria-label="Włącz tryb ciemny" aria-pressed="false" data-theme-toggle hidden>
             <span class="theme-toggle__icons" aria-hidden="true">
               <img class="theme-toggle__icon theme-toggle__icon--sun" src="/assets/icons/sun.svg" alt="" width="24" height="24" />
@@ -302,7 +302,7 @@ ${renderFooterLinks(FOOTER_INFORMATION_LINKS)}
           </ul>
         </section>
         <section class="footer__column" aria-labelledby="footer-contact-title">
-          <h2 class="footer__title" id="footer-contact-title">Kontakt</h2>
+          <h2 class="footer__title" id="footer-contact-title">Autor projektu – KP_Code Digital Studio</h2>
           <ul class="footer__list footer__list--contact" role="list">
             <li>
               <a class="footer__contact-link" href="${FOOTER_CONTACT.telephoneUri}">

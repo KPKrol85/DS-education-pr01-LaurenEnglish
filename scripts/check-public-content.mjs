@@ -91,8 +91,8 @@ assert(contactSection, "index.html: missing contact section");
 
 assert(
   !contactSection.includes("data-contact-status") &&
-    /<a\b[^>]*href="\/contact\.html"[^>]*>\s*Napisz do mnie\s*<\/a\s*>/iu.test(contactSection) &&
-    new RegExp(`<a\\b[^>]*href="${escapeRegExp(APPROVED_CONTACT.telephoneUri)}"[^>]*>\\s*Zadzwoń\\s*<\\/a\\s*>`, "iu").test(contactSection),
+    /<a\b[^>]*href="\/contact\.html"[^>]*>\s*Kontakt z autorem\s*<\/a\s*>/iu.test(contactSection) &&
+    new RegExp(`<a\\b[^>]*href="${escapeRegExp(APPROVED_CONTACT.telephoneUri)}"[^>]*>\\s*Telefon autora\\s*<\\/a\\s*>`, "iu").test(contactSection),
   "index.html: compact contact CTA contract changed",
 );
 

@@ -18,7 +18,7 @@ Każda trasa jest samodzielnym dokumentem HTML. Wspólny shell, metadane i treś
 - dane pakietów i materiałów utrzymywane w modułach JavaScript oraz renderowane do HTML podczas buildu;
 - katalog materiałów dostępny bez JavaScriptu i rozszerzany po inicjalizacji o filtrowanie kategorii, poziomu i dostępności;
 - lokalny dziennik postępów z celami tygodniowymi, dziennymi check-inami, statystykami, resetem i eksportem JSON;
-- formularz kontaktowy skonfigurowany dla Netlify Forms z honeypotem i przekierowaniem na stronę podziękowania;
+- kontakt z autorem projektu, KP_Code Digital Studio, pod adresem `studio@kpcode.pl` lub przez formularz Netlify Forms z honeypotem i stroną podziękowania;
 - FAQ accordion, nawigacja po anchorach z przenoszeniem fokusu oraz animacje respektujące `prefers-reduced-motion`;
 - generowane metadane SEO, manifest aplikacji, Service Worker i dedykowany fallback offline.
 
@@ -258,7 +258,7 @@ Each route is a standalone HTML document. The shared shell, metadata, and data-b
 - package and material data maintained in JavaScript modules and rendered to HTML at build time;
 - a materials catalogue available without JavaScript and progressively enhanced with category, level, and access filters;
 - a browser-local progress journal with weekly goals, daily check-ins, statistics, reset, and JSON export;
-- a contact form configured for Netlify Forms with a honeypot and thank-you-page redirect;
+- contact with the project author, KP_Code Digital Studio, at `studio@kpcode.pl` or through a Netlify form with a honeypot and thank-you page;
 - an FAQ accordion, anchor navigation with focus transfer, and animations that respect `prefers-reduced-motion`;
 - generated SEO metadata, an application manifest, a Service Worker, and a dedicated offline fallback.
 

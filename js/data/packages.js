@@ -17,7 +17,7 @@ export const packages = Object.freeze({
     audience:
       "Dla osób, które chcą wrócić do nauki lub uporządkować podstawy bez nadmiernego tempa.",
     cta: Object.freeze({
-      label: "Zapytaj o pakiet Start",
+      label: "Zapytaj o projekt",
       href: "/contact.html#formularz",
     }),
   }),
@@ -46,7 +46,7 @@ export const packages = Object.freeze({
     audience:
       "Dla osób, które chcą pracować systematycznie i rozwijać angielski w stabilnym rytmie.",
     cta: Object.freeze({
-      label: "Zapytaj o pakiet Regular",
+      label: "Zapytaj o projekt",
       href: "/contact.html#formularz",
     }),
   }),
@@ -66,7 +66,7 @@ export const packages = Object.freeze({
     audience:
       "Dla osób przygotowujących się do egzaminu, ważnego projektu lub konkretnego terminu.",
     cta: Object.freeze({
-      label: "Zapytaj o pakiet Intensive",
+      label: "Zapytaj o projekt",
       href: "/contact.html#formularz",
     }),
   }),

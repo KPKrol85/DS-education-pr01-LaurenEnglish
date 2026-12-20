@@ -44,19 +44,22 @@ test.describe("SEO metadata and static routing", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Porozmawiajmy o Twojej nauce angielskiego.",
+        name: "Kontakt z autorem projektu",
       }),
     ).toBeVisible();
     const contactMethods = page.getByRole("region", {
-      name: "Wybierz wygodny sposób kontaktu",
+      name: "Dane kontaktowe autora",
     });
     await expect(contactMethods).toBeVisible();
+    await expect(contactMethods).toContainText(
+      "Telefon, e-mail i adres korespondencyjny KP_Code Digital Studio.",
+    );
     await expect(
       contactMethods.getByRole("link", { name: "+48 533 537 091" }),
     ).toHaveAttribute("href", "tel:+48533537091");
     await expect(
-      contactMethods.getByRole("link", { name: "kontakt@kp-code.pl" }),
-    ).toHaveAttribute("href", "mailto:kontakt@kp-code.pl");
+      contactMethods.getByRole("link", { name: "studio@kpcode.pl" }),
+    ).toHaveAttribute("href", "mailto:studio@kpcode.pl");
     await expect(contactMethods.locator("address")).toContainText(
       "ul. Marynarki Wojennej 12/31, 33-100 Tarnów, Polska",
     );
@@ -64,7 +67,11 @@ test.describe("SEO metadata and static routing", () => {
       page.locator('.nav__link[href="/contact.html"]'),
     ).toHaveAttribute("aria-current", "page");
 
-    const form = page.locator("#formularz form");
+    const form = page.locator("#formularz").getByRole("form", { name: "Napisz do autora" });
+    await expect(form).toHaveAccessibleDescription(
+      "Formularz służy do kontaktu z KP_Code Digital Studio w sprawie projektu Lauren English.",
+    );
+    await expect(form).toHaveAttribute("name", "kontakt");
     await expect(form).toHaveAttribute("method", "POST");
     await expect(form).toHaveAttribute("action", "/thank-you.html");
     await expect(form).toHaveAttribute("data-netlify", "true");
@@ -78,12 +85,38 @@ test.describe("SEO metadata and static routing", () => {
     ]) {
       await expect(page.getByLabel(label, { exact: true })).toHaveCount(1);
     }
+    const topic = form.getByLabel("Temat zapytania (wymagane)");
+    await expect(topic.locator("option")).toHaveText([
+      "Wybierz temat",
+      "Projekt Lauren English",
+      "Uwagi do witryny",
+      "Katalog materiałów",
+      "Współpraca z autorem",
+      "Inne pytanie",
+    ]);
+    expect(await form.evaluate((element) => element.checkValidity())).toBe(false);
+    await topic.selectOption({ label: "Uwagi do witryny" });
+    await form.getByLabel("Imię i nazwisko (wymagane)").fill("Test lokalny");
+    await form.getByLabel("Adres e-mail (wymagane)").fill("test@example.com");
+    await form.getByLabel("Wiadomość (wymagane)").fill("Przykładowa uwaga.");
+    expect(await form.evaluate((element) => element.checkValidity())).toBe(true);
+    expect(
+      await form.evaluate((element) => Object.fromEntries(new FormData(element))),
+    ).toEqual({
+      "form-name": "kontakt",
+      "bot-field": "",
+      name: "Test lokalny",
+      email: "test@example.com",
+      phone: "",
+      topic: "feedback",
+      message: "Przykładowa uwaga.",
+    });
     await expect(
       page.locator('.nav__cta[href="/contact.html#formularz"]'),
-    ).toHaveText("Napisz do mnie");
+    ).toHaveText("Kontakt z autorem");
     await expect(
       page.locator('.header__cta[href="/contact.html#formularz"]'),
-    ).toHaveText("Napisz do mnie");
+    ).toHaveText("Kontakt z autorem");
     await expect(
       page.locator('footer a[href="/contact.html"]', { hasText: "Kontakt" }),
     ).toHaveCount(1);
@@ -98,11 +131,25 @@ test.describe("SEO metadata and static routing", () => {
     ).toHaveAttribute("href", "#resources");
     const compactContact = page.locator("#contact");
     await expect(
-      compactContact.getByRole("link", { name: "Napisz do mnie" }),
+      compactContact.getByRole("link", { name: "Kontakt z autorem" }),
     ).toHaveAttribute("href", "/contact.html");
     await expect(
-      compactContact.getByRole("link", { name: "Zadzwoń" }),
+      compactContact.getByRole("link", { name: "Telefon autora" }),
     ).toHaveAttribute("href", "tel:+48533537091");
+
+    await page.goto("/packages.html", { waitUntil: "networkidle" });
+    const packageLinks = page
+      .locator("[data-package-key]")
+      .getByRole("link", { name: "Zapytaj o projekt", exact: true });
+    await expect(packageLinks).toHaveCount(3);
+    for (const link of await packageLinks.all()) {
+      await expect(link).toHaveAttribute("href", "/contact.html#formularz");
+    }
+
+    await page.goto("/thank-you.html");
+    await expect(page.getByRole("main")).toContainText(
+      "Dziękujemy za kontakt z KP_Code Digital Studio w sprawie projektu Lauren English.",
+    );
   });
 
   test("known routes and required assets return 200 while unknown routes return 404", async ({

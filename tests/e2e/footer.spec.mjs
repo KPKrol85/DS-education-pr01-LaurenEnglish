@@ -161,7 +161,12 @@ test("shared footer exposes the approved responsive, legal, and social contract"
         return document.getElementById(headingId)?.textContent.trim();
       }),
     );
-    expect(columnOrder).toEqual(["Marka", "Oferta", "Informacje", "Kontakt"]);
+    expect(columnOrder).toEqual([
+      "Marka",
+      "Oferta",
+      "Informacje",
+      "Autor projektu – KP_Code Digital Studio",
+    ]);
     const brandColumn = footer.locator(".footer__column--brand");
     const brandBlock = brandColumn.locator(".footer__brand-block");
     await expect(brandColumn.locator(".footer__brand-text")).toHaveText(
@@ -203,8 +208,8 @@ test("shared footer exposes the approved responsive, legal, and social contract"
       "+48 533 537 091",
     );
     await expect(
-      footer.locator('a[href="mailto:kontakt@kp-code.pl"]'),
-    ).toHaveText("kontakt@kp-code.pl");
+      footer.locator('a[href="mailto:studio@kpcode.pl"]'),
+    ).toHaveText("studio@kpcode.pl");
     const contactLinks = await footer
       .locator(".footer__contact-link")
       .evaluateAll((links) =>
@@ -241,7 +246,7 @@ test("shared footer exposes the approved responsive, legal, and social contract"
     expect(contactLinks).toHaveLength(2);
     for (const [index, expected] of [
       { href: "tel:+48533537091", text: "+48 533 537 091" },
-      { href: "mailto:kontakt@kp-code.pl", text: "kontakt@kp-code.pl" },
+      { href: "mailto:studio@kpcode.pl", text: "studio@kpcode.pl" },
     ].entries()) {
       expect(contactLinks[index]).toMatchObject({
         alignItems: "center",

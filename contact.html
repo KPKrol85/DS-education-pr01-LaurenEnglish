@@ -114,11 +114,11 @@
                 <img class="theme-toggle__icon theme-toggle__icon--moon" src="/assets/icons/moon.svg" alt="" width="24" height="24" />
               </span>
             </button>
-            <a class="button button--primary nav__cta" href="/contact.html#formularz">Napisz do mnie</a>
+            <a class="button button--primary nav__cta" href="/contact.html#formularz">Kontakt z autorem</a>
           </div>
         </nav>
         <div class="header__actions">
-        <a class="button button--primary header__cta" href="/contact.html#formularz">Napisz do mnie</a>
+        <a class="button button--primary header__cta" href="/contact.html#formularz">Kontakt z autorem</a>
           <button class="button button--ghost theme-toggle" type="button" aria-label="Włącz tryb ciemny" aria-pressed="false" data-theme-toggle hidden>
             <span class="theme-toggle__icons" aria-hidden="true">
               <img class="theme-toggle__icon theme-toggle__icon--sun" src="/assets/icons/sun.svg" alt="" width="24" height="24" />
@@ -136,11 +136,11 @@
           <div class="hero__content" data-reveal>
             <p class="eyebrow">Kontakt</p>
             <h1 class="hero__title">
-              Porozmawiajmy o Twojej nauce angielskiego.
+              Kontakt z autorem projektu
             </h1>
             <p class="hero__subtitle">
-              Napisz lub zadzwoń. Opowiedz, czego potrzebujesz, a wspólnie
-              ustalimy najlepszy kolejny krok.
+              W sprawie witryny Lauren English skontaktuj się z jej autorem,
+              KP_Code Digital Studio.
             </p>
           </div>
           <div class="hero__visual hero__visual--contact" data-reveal>
@@ -182,18 +182,17 @@
           >
             <div class="section__header contact__header" data-reveal>
               <h2 class="section__title" id="contact-methods-title">
-                Wybierz wygodny sposób kontaktu
+                Dane kontaktowe autora
               </h2>
               <p class="section__subtitle">
-                Zadzwoń, napisz e-mail lub skorzystaj z formularza — wybierz
-                sposób, który jest dla Ciebie najwygodniejszy.
+                Telefon, e-mail i adres korespondencyjny KP_Code Digital Studio.
               </p>
             </div>
             <div class="contact__methods-grid">
               <article class="card contact__method" data-reveal>
                 <h3 class="card__title">Telefon</h3>
                 <p class="card__text">
-                  Jeśli wolisz rozmowę, skontaktuj się telefonicznie.
+                  Zadzwoń do autora projektu.
                 </p>
                 <a class="contact__link" href="tel:+48533537091">
                   <svg
@@ -215,9 +214,9 @@
               <article class="card contact__method" data-reveal>
                 <h3 class="card__title">E-mail</h3>
                 <p class="card__text">
-                  Napisz kilka słów o swoim celu lub pytaniu.
+                  Napisz do autora w sprawie projektu.
                 </p>
-                <a class="contact__link" href="mailto:kontakt@kp-code.pl">
+                <a class="contact__link" href="mailto:studio@kpcode.pl">
                   <svg
                     class="contact__icon"
                     xmlns="http://www.w3.org/2000/svg"
@@ -231,7 +230,7 @@
                       d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"
                     />
                   </svg>
-                  <span>kontakt@kp-code.pl</span>
+                  <span>studio@kpcode.pl</span>
                 </a>
               </article>
               <article class="card contact__method" data-reveal>
@@ -252,36 +251,37 @@
             <div class="contact__support">
               <div class="contact__content" data-reveal>
                 <h2 class="section__title" id="contact-form-title">
-                  Napisz wiadomość
+                  Napisz do autora
                 </h2>
-                <p class="section__subtitle">
-                  Podaj podstawowe informacje, które pomogą rozpocząć rozmowę o
-                  nauce angielskiego.
+                <p class="section__subtitle" id="contact-form-purpose">
+                  Formularz służy do kontaktu z KP_Code Digital Studio w sprawie
+                  projektu Lauren English.
                 </p>
               </div>
               <aside
                 class="card card--soft contact__process"
-                aria-labelledby="registration-title"
+                aria-labelledby="contact-topics-title"
                 data-reveal
               >
-                <h3 class="card__title" id="registration-title">
-                  Informacje o zapisach
+                <h3 class="card__title" id="contact-topics-title">
+                  W jakiej sprawie napisać?
                 </h3>
                 <p class="card__text">
-                  Pierwszy kontakt służy omówieniu najważniejszych informacji
-                  potrzebnych do zaplanowania dalszych kroków.
+                  Wybierz temat wiadomości. Możesz zapytać o projekt lub przekazać
+                  uwagi dotyczące witryny.
                 </p>
                 <ul class="list">
-                  <li>celów nauki,</li>
-                  <li>obecnego poziomu,</li>
-                  <li>preferowanego formatu lekcji,</li>
-                  <li>dostępnych kolejnych kroków.</li>
+                  <li>Prezentacja projektu i materiałów</li>
+                  <li>Uwagi dotyczące działania witryny</li>
+                  <li>Współpraca z autorem projektu</li>
                 </ul>
               </aside>
             </div>
             <form
               class="form contact__form"
               name="kontakt"
+              aria-labelledby="contact-form-title"
+              aria-describedby="contact-form-purpose"
               method="POST"
               action="/thank-you.html"
               data-netlify="true"
@@ -344,11 +344,10 @@
                   required
                 >
                   <option value="">Wybierz temat</option>
-                  <option value="individual">Nauka indywidualna</option>
-                  <option value="conversation">Konwersacje</option>
-                  <option value="exam">Przygotowanie do egzaminu</option>
-                  <option value="business">English for Business</option>
-                  <option value="materials">Materiały do nauki</option>
+                  <option value="project">Projekt Lauren English</option>
+                  <option value="feedback">Uwagi do witryny</option>
+                  <option value="materials">Katalog materiałów</option>
+                  <option value="cooperation">Współpraca z autorem</option>
                   <option value="other">Inne pytanie</option>
                 </select>
               </div>
@@ -365,12 +364,12 @@
                   required
                 ></textarea>
                 <p class="form__hint" id="contact-message-hint">
-                  Opisz cel nauki, obecny poziom lub preferowany format lekcji.
+                  Opisz, czego dotyczy Twoje pytanie lub uwaga.
                 </p>
               </div>
               <p class="form__disclaimer">
-                Wysłanie formularza przekazuje podane dane w celu obsługi
-                zapytania dotyczącego nauki angielskiego.
+                Formularz nie służy do zapisów na zajęcia. Wiadomość jest
+                przeznaczona dla autora projektu.
               </p>
               <button class="button button--primary" type="submit">
                 Wyślij wiadomość
@@ -415,7 +414,7 @@
           </ul>
         </section>
         <section class="footer__column" aria-labelledby="footer-contact-title">
-          <h2 class="footer__title" id="footer-contact-title">Kontakt</h2>
+          <h2 class="footer__title" id="footer-contact-title">Autor projektu – KP_Code Digital Studio</h2>
           <ul class="footer__list footer__list--contact" role="list">
             <li>
               <a class="footer__contact-link" href="tel:+48533537091">
@@ -427,12 +426,12 @@
               </a>
             </li>
             <li>
-              <a class="footer__contact-link" href="mailto:kontakt@kp-code.pl">
+              <a class="footer__contact-link" href="mailto:studio@kpcode.pl">
                 <svg class="footer__contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false" fill="currentColor">
                 <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
                 <path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" />
               </svg>
-                <span class="footer__contact-text">kontakt@kp-code.pl</span>
+                <span class="footer__contact-text">studio@kpcode.pl</span>
               </a>
             </li>
             <li><address class="footer__address">ul. Marynarki Wojennej 12/31, 33-100 Tarnów, Polska</address></li>
