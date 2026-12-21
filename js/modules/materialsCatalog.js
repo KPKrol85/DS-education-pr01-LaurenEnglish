@@ -4,6 +4,7 @@ import {
   getMaterialPresentation,
 } from "../data/materialAccess.js";
 import { filterMaterials } from "../data/materialFilters.js";
+import { getPolishPlural } from "./polishPlural.js";
 
 const createBadge = (label, className = "") => {
   const badge = document.createElement("span");
@@ -91,21 +92,8 @@ const renderMaterials = (list, container, emptyState) => {
   emptyState.hidden = true;
 };
 
-const getMaterialCountLabel = (count) => {
-  if (count === 1) return "materiał";
-
-  const lastDigit = count % 10;
-  const lastTwoDigits = count % 100;
-  if (
-    lastDigit >= 2 &&
-    lastDigit <= 4 &&
-    (lastTwoDigits < 12 || lastTwoDigits > 14)
-  ) {
-    return "materiały";
-  }
-
-  return "materiałów";
-};
+const getMaterialCountLabel = (count) =>
+  getPolishPlural(count, "materiał", "materiały", "materiałów");
 
 const updateCount = (count, element) => {
   if (!element) return;

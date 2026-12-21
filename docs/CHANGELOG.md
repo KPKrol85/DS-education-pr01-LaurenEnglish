@@ -78,6 +78,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Centralized Polish plural selection for catalogue results and journal session and streak counts.
 - Centralized allowed weekly goal values for journal controls and storage normalization.
 - Unified static rendering of material actions and access badges across homepage teasers and catalogue cards.
 - Shared weekly progress calculations between journal activity cards and statistics.

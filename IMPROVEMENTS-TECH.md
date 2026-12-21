@@ -45,13 +45,9 @@ The site generates catalogue cards at build time and renders them again in the b
 
 ### IMP-TECH-05 — Reuse Polish count inflection across features
 
-- **Affected area:** Catalogue result counts and journal session and streak labels.
-- **Evidence:** `js/modules/materialsCatalog.js:106-125`, `js/modules/materialsCatalog.js:211-217`, `js/pages/progress-page.js:64-79` and `scripts/pwa-config.mjs:61-79`.
-- **Current implementation:** Both modules independently select Polish noun forms using the final digit and the 12–14 exception. The journal already accepts the three forms as arguments.
-- **Proposed improvement:** Move the journal's pure form selector into a shared JavaScript module and call it from both features. Keep noun forms and sentence construction local.
-- **Expected engineering value:** Both features apply one grammatical rule without importing a page controller into the catalogue.
-- **Implementation scope:** Preserve the exported `getMaterialCountLabel` interface and register the shared module in `RUNTIME_JAVASCRIPT_PATHS`. Keep the existing Vite and service worker generation process.
-- **Acceptance criteria:** Both features import the same selector. Counts 0, 1, 2, 4, 5, 12–14, 21 and 22 retain their existing Polish forms for materials, sessions and days. The runtime source list includes the module once.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Catalogue and journal labels share a pure Polish plural selector while retaining feature-specific wording.
+- **Verification:** Material, session and day labels matched the previous implementation for counts 0–200. Runtime registration, build, Vite, PWA, Chromium offline and lint checks passed.
 - **Impact:** Low
 - **Effort:** Small
 

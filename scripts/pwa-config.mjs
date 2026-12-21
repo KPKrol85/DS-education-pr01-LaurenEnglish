@@ -66,6 +66,7 @@ export const RUNTIME_JAVASCRIPT_PATHS = Object.freeze([
   "/js/modules/scrollSpy.js",
   "/js/modules/accordion.js",
   "/js/modules/materialsCatalog.js",
+  "/js/modules/polishPlural.js",
   "/js/modules/anchorFocus.js",
   "/js/modules/projectDisclosure.js",
   "/js/pages/progress-page.js",
