@@ -13,13 +13,9 @@ The Playwright suites already check journal persistence, keyboard navigation, ca
 
 ### IMP-QUALITY-01 — Verify journal recovery from unreadable JSON
 
-- **Affected area:** Local journal initialization and subsequent saves.
-- **Evidence:** `js/state/storage.js` (`loadProgressState`, `saveProgressState`), `js/data/progress.js` (`STORAGE_KEY`, `DEFAULT_GOALS`), `tests/e2e/progress-journal.spec.mjs:91-125`.
-- **Current implementation:** A parse exception restores defaults in memory. The retention test seeds valid JSON containing invalid date keys, which exercises a different recovery path.
-- **Proposed improvement:** Exercise the first edit and reload after opening a journal with truncated JSON.
-- **Expected quality value:** Detect regressions that leave the journal visible but unable to resume persistent tracking.
-- **Implementation scope:** Add one journal case that writes raw text directly to the isolated journal key. Preserve the storage format and existing save timing.
-- **Acceptance criteria:** Initial controls show default goals and no active check-ins. Marking vocabulary creates parseable stored data with today's entry. Reload restores the pressed state with clean runtime diagnostics.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added regression coverage for restoring default goals and inactive check-ins after truncated JSON and persisting the next vocabulary check-in.
+- **Verification:** All 10 journal tests passed across desktop and mobile Chromium. The recovery test confirmed valid stored JSON, the expected dated entry, and an active check-in after reload with clean runtime diagnostics.
 - **Impact:** High
 - **Effort:** Small
 

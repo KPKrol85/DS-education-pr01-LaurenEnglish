@@ -188,6 +188,42 @@ test("reset clears persisted data and restores the initial journal contract", as
   ).toBeNull();
 });
 
+test("recovers from truncated JSON and persists the next check-in across reload", async ({
+  page,
+}) => {
+  await page.evaluate(
+    (key) => localStorage.setItem(key, '{"goals":{"vocab":7},"checkIns":'),
+    STORAGE_KEY,
+  );
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await openJournal(page);
+
+  for (const [track, goal] of Object.entries(DEFAULT_GOALS)) {
+    await expect(
+      page.locator(`[data-goal-select][data-track-id="${track}"]`),
+    ).toHaveValue(String(goal));
+    await expect(
+      page.locator(`[data-checkin-toggle][data-track-id="${track}"]`),
+    ).toHaveAttribute("aria-pressed", "false");
+  }
+
+  const vocabulary = page.getByRole("button", {
+    name: /Dzisiejsza sesja — Słownictwo/,
+  });
+  await vocabulary.click();
+  await expect(vocabulary).toHaveAttribute("aria-pressed", "true");
+  const persisted = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)),
+    STORAGE_KEY,
+  );
+  expect(persisted.goals).toEqual(DEFAULT_GOALS);
+  expect(persisted.checkIns[TODAY_KEY].vocab).toBe(true);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(vocabulary).toHaveAttribute("aria-pressed", "true");
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("remains usable with blocked local storage and uses the in-memory fallback", async ({
   page,
 }) => {
