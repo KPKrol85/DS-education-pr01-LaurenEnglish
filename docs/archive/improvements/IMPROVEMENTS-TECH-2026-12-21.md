@@ -1,15 +1,19 @@
 # Lauren English — Technical Improvements
 
-**Analysis date:** 2026-12-21  
-**Project type:** Static multi-page educational website with Node.js HTML generation, native JavaScript modules and Vite  
-**Analysis mode:** Evidence-based technical improvement review  
+**Analysis date:** 2026-12-21
+**Completion date:** 2026-12-21
+**Project type:** Static multi-page educational website with Node.js HTML generation, native JavaScript modules and Vite
+**Analysis mode:** Evidence-based technical improvement review
 **Focus:** Project-wide technical implementation
+**Report status:** CLOSED — all improvements implemented and verified.
 
 ## Improvement overview
 
-The site generates catalogue cards at build time and renders them again in the browser after filtering. The journal stores progress locally and derives several views from the same check-ins. The strongest opportunities are to share presentation decisions across renderers and give journal rules a single owner.
+The technical improvement review identified five opportunities to reduce duplicated logic, centralize shared rules and improve maintainability across the materials catalogue and progress journal.
 
-## Proposed improvements
+All improvements were implemented in focused, sequential tasks while preserving existing architecture, functionality, presentation and PWA contracts.
+
+## Completed improvements
 
 ### IMP-TECH-01 — Define catalogue metadata order once
 
@@ -51,12 +55,31 @@ The site generates catalogue cards at build time and renders them again in the b
 - **Impact:** Low
 - **Effort:** Small
 
-## Selection summary
+## Completion summary
 
-All five proposals can be implemented independently in focused sessions. The first three address repeated rendering decisions. The last two consolidate smaller rules, with the shared language helper ranked last because it also touches the runtime asset list. Coordinate edits to the same renderer or page module when working concurrently.
+| Status | Count |
+| --- | ---: |
+| Identified improvements | 5 |
+| Completed | 5 |
+| Rejected | 0 |
+| Pending | 0 |
 
-For static card changes, `npm run build:html` owns region generation and `npm run check:html` checks parity. The proposals should preserve the existing output. Production bundles and the service worker remain outputs of `npm run build`.
+All five improvements were implemented, verified and integrated into the main branch.
 
-## Analysis limitations
+The implementation reduced duplicated rendering and grammatical logic, centralized journal domain rules and preserved existing output and runtime contracts.
 
-Static inspection covered canonical sources, configuration and relevant test scenarios. No build or browser tests ran. Output parity and interaction behavior remain acceptance checks for future implementation.
+All five changes were documented in `docs/CHANGELOG.md`.
+
+## Verification limitations
+
+Verification was proportionate to each improvement and included static checks, focused browser tests, output comparisons, production builds and relevant PWA checks.
+
+The full site-wide E2E suite was not executed as part of this improvement cycle.
+
+No unresolved implementation blockers were reported.
+
+## Closure
+
+**Final status:** CLOSED — 5 of 5 improvements completed.
+
+No further implementation is required within the scope of this report.
