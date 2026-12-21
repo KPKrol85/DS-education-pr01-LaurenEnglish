@@ -29,13 +29,9 @@ The site generates catalogue cards at build time and renders them again in the b
 
 ### IMP-TECH-03 — Share static material action markup across page variants
 
-- **Affected area:** Homepage teasers and catalogue HTML generation.
-- **Evidence:** `scripts/content-renderers.mjs:104-137`, `scripts/content-renderers.mjs:161-176` and `scripts/build-html.mjs:149`, `scripts/build-html.mjs:176`.
-- **Current implementation:** The homepage builds its own action and access badge. The catalogue uses helpers. The action helper has an unused summary branch that takes the full title, while the homepage uses the teaser title.
-- **Proposed improvement:** Use both existing helpers on the homepage. Replace the unused summary flag with an explicit optional teaser title for the action helper.
-- **Expected engineering value:** Link escaping, informational markup and accessible badge text each have one static implementation. The caller supplies the correct title for its context.
-- **Implementation scope:** Change only the static card helpers and callers in `scripts/content-renderers.mjs`. Preserve surface-specific action resolution and leave browser rendering untouched.
-- **Acceptance criteria:** Both variants use the same helpers. Teaser links retain ghost styling and accessible names based on `homeTeaser.title`. Catalogue links retain their resolved classes. Informational actions remain spans. `npm run check:html` reports no generated HTML drift.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Homepage teasers and catalogue cards share static action and access badge helpers. Teaser links retain ghost styling and accessible names based on the teaser title.
+- **Verification:** HTML matched the previous renderer for all four teasers and 15 catalogue cards, including a separate test with special characters. HTML, build, Vite, PWA and lint checks passed.
 - **Impact:** Medium
 - **Effort:** Small
 

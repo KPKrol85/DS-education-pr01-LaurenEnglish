@@ -105,36 +105,30 @@ export const renderPackagePageCards = () =>
 const renderAccessBadge = (item, presentation) =>
   `<span class="badge badge--access badge--${escapeHtml(item.access)}" aria-label="Dostęp: ${escapeHtml(presentation.accessLabel)}">${escapeHtml(presentation.accessLabel)}</span>`;
 
-const renderMaterialAction = (item, presentation, { summary = false } = {}) => {
-  const { action } = presentation;
+const renderMaterialAction = ({ action }, teaserTitle) => {
   if (action.kind !== "link") {
     return `<span class="materials__availability">${escapeHtml(action.label)}</span>`;
   }
 
-  const buttonClass = summary ? "button--ghost" : action.buttonClass;
-  const ariaLabel = summary
-    ? ` aria-label="${escapeHtml(`${action.label}: ${item.title}`)}"`
+  const isTeaser = teaserTitle !== undefined;
+  const buttonClass = isTeaser ? "button--ghost" : action.buttonClass;
+  const ariaLabel = isTeaser
+    ? ` aria-label="${escapeHtml(`${action.label}: ${teaserTitle}`)}"`
     : "";
   return `<a class="button ${escapeHtml(buttonClass)}" href="${escapeHtml(action.href)}"${ariaLabel}>${escapeHtml(action.label)}</a>`;
 };
 
 const renderHomeMaterialCard = (item) => {
   const presentation = getMaterialPresentation(item, { surface: "home" });
-  const { action } = presentation;
-  const actionMarkup =
-    action.kind === "link"
-      ? `<a class="button button--ghost" href="${escapeHtml(action.href)}" aria-label="${escapeHtml(`${action.label}: ${item.homeTeaser.title}`)}">${escapeHtml(action.label)}</a>`
-      : `<span class="materials__availability">${escapeHtml(action.label)}</span>`;
-
   return `            <article class="card card--resource resources__teaser-card" data-material-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-reveal>
               <h3 class="card__title">${escapeHtml(item.homeTeaser.title)}</h3>
               <p class="card__text">${escapeHtml(item.homeTeaser.description)}</p>
               <div class="card__tags">
                 <span class="badge">${escapeHtml(presentation.formatLabel)}</span>
                 <span class="badge">${escapeHtml(presentation.categoryLabel)}</span>
-                <span class="badge badge--access badge--${escapeHtml(item.access)}" aria-label="Dostęp: ${escapeHtml(presentation.accessLabel)}">${escapeHtml(presentation.accessLabel)}</span>
+                ${renderAccessBadge(item, presentation)}
               </div>
-              ${actionMarkup}
+              ${renderMaterialAction(presentation, item.homeTeaser.title)}
             </article>`;
 };
 
@@ -166,7 +160,7 @@ ${renderCatalogMaterialMeta(item, presentation)}
                   ${renderAccessBadge(item, presentation)}
                 </div>
                 <div class="materials__footer-action">
-                  ${renderMaterialAction(item, presentation)}
+                  ${renderMaterialAction(presentation)}
                 </div>
               </div>
             </article>`;
