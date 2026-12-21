@@ -98,11 +98,9 @@ const renderProgressMeter = ({ completed, goal, label }) => {
   return `<progress class="progress-meter" value="${value}" max="${goal}" aria-label="${label}: ${formatCompletedGoal(completed, goal)}"></progress>`;
 };
 
-const renderTracks = ({ state, todayKey, weekDates }) =>
-  TRACKS.map((track) => {
-    const goal = state.goals[track.id];
-    const todayDone = state.checkIns[todayKey]?.[track.id] === true;
-    const weekCount = countWeekCheckIns(state.checkIns, weekDates, track.id);
+const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
+  weeklyTracks.map(({ track, goal, weekCount }) => {
+    const todayDone = checkIns[todayKey]?.[track.id] === true;
     const progressText =
       goal > 0
         ? `W tym tygodniu: ${formatCompletedGoal(weekCount, goal)}`
@@ -218,12 +216,11 @@ const renderWeekGrid = ({ state, weekDates }) => {
   `;
 };
 
-const renderStats = ({ state, weekDates }) => {
-  const trackCards = TRACKS.map((track) => {
-    const goal = state.goals[track.id];
-    const count = countWeekCheckIns(state.checkIns, weekDates, track.id);
-    const percent = goal > 0 ? Math.min(Math.round((count / goal) * 100), 100) : null;
-    const detail = formatCompletedGoal(count, goal);
+const renderStats = ({ weeklyTracks, checkIns }) => {
+  const trackCards = weeklyTracks.map(({ track, goal, weekCount }) => {
+    const percent =
+      goal > 0 ? Math.min(Math.round((weekCount / goal) * 100), 100) : null;
+    const detail = formatCompletedGoal(weekCount, goal);
 
     return `
       <article class="card card--soft progress-stat">
@@ -235,7 +232,7 @@ const renderStats = ({ state, weekDates }) => {
         }
         <p class="card__text">${detail}</p>
         ${renderProgressMeter({
-          completed: count,
+          completed: weekCount,
           goal,
           label: `Realizacja celu: ${track.label}`,
         })}
@@ -243,7 +240,7 @@ const renderStats = ({ state, weekDates }) => {
     `;
   }).join("");
 
-  const streak = calculateStreak(state.checkIns);
+  const streak = calculateStreak(checkIns);
 
   return `
     <div class="grid grid--cards">
@@ -294,9 +291,15 @@ export const initProgressPage = () => {
     const todayKey = toLocalDateKey(new Date());
     const weekDates = getWeekDates(new Date());
     const activeFocusId = document.activeElement?.dataset?.focusId;
-    const tracksMarkup = renderTracks({ state, todayKey, weekDates });
+    const { checkIns, goals } = state;
+    const weeklyTracks = TRACKS.map((track) => ({
+      track,
+      goal: goals[track.id],
+      weekCount: countWeekCheckIns(checkIns, weekDates, track.id),
+    }));
+    const tracksMarkup = renderTracks({ weeklyTracks, checkIns, todayKey });
     const weekMarkup = renderWeekGrid({ state, weekDates });
-    const statsMarkup = renderStats({ state, weekDates });
+    const statsMarkup = renderStats({ weeklyTracks, checkIns });
 
     tracksContainer.innerHTML = tracksMarkup;
     weekContainer.innerHTML = weekMarkup;

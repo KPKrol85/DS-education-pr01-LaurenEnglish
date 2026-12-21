@@ -21,13 +21,9 @@ The site generates catalogue cards at build time and renders them again in the b
 
 ### IMP-TECH-02 — Derive weekly track totals once per journal render
 
-- **Affected area:** Journal activity cards and statistics.
-- **Evidence:** `js/pages/progress-page.js:39-44`, `js/pages/progress-page.js:101-109`, `js/pages/progress-page.js:221-245` and `js/pages/progress-page.js:293-309`.
-- **Current implementation:** Both views iterate over tracks, look up each goal and call the same weekly counter against the same dates.
-- **Proposed improvement:** Prepare one ordered list of tracks with goals and weekly counts in the page render function and pass it to both views.
-- **Expected engineering value:** Each view can format its own output without independently selecting the inputs for the weekly calculation.
-- **Implementation scope:** Keep the list local to each render. Preserve the week grid, streak calculation, focus restoration and persisted state shape.
-- **Acceptance criteria:** Each track is counted once per render. Adding or removing a check-in updates both views consistently. A zero goal retains its empty state, and exceeding a goal caps the percentage at 100% while retaining the actual count.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Activity cards and statistics share weekly goals and session totals calculated once per track per render.
+- **Verification:** All eight journal tests passed in desktop and mobile Chromium. Six instrumented renders confirmed one count per track, consistent check-in and goal updates, the zero-goal state and a 100% cap with actual session counts preserved. Build, Vite, PWA and lint checks passed.
 - **Impact:** Medium
 - **Effort:** Small
 
