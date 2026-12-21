@@ -1,4 +1,9 @@
-import { DEFAULT_GOALS, STORAGE_KEY, TRACKS } from "../data/progress.js";
+import {
+  DEFAULT_GOALS,
+  STORAGE_KEY,
+  TRACKS,
+  WEEKLY_GOAL_VALUES,
+} from "../data/progress.js";
 import {
   readStoredValue,
   removeStoredValue,
@@ -54,7 +59,7 @@ const sanitizeGoals = (goals) => {
   const trackIds = getTrackIds();
   trackIds.forEach((trackId) => {
     const value = Number(goals[trackId]);
-    if (Number.isInteger(value) && value >= 0 && value <= 7) {
+    if (WEEKLY_GOAL_VALUES.includes(value)) {
       sanitized[trackId] = value;
     }
   });

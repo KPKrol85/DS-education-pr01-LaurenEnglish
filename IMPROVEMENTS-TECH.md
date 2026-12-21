@@ -37,13 +37,9 @@ The site generates catalogue cards at build time and renders them again in the b
 
 ### IMP-TECH-04 — Share the weekly goal range between controls and storage
 
-- **Affected area:** Journal goal options and state normalization.
-- **Evidence:** `js/data/progress.js:21-27`, `js/pages/progress-page.js:84-91`, `js/pages/progress-page.js:313-327` and `js/state/storage.js:51-62`.
-- **Current implementation:** The selector generates zero plus seven positive options. Storage separately accepts integers from zero through seven and falls back to track defaults.
-- **Proposed improvement:** Define the allowed numeric goal values alongside the defaults in `js/data/progress.js`. Use them for option generation and membership checks after the existing numeric conversion.
-- **Expected engineering value:** The values offered by the page and accepted on reload stay aligned through one domain definition.
-- **Implementation scope:** Limit the change to goal values and their two consumers. Preserve labels, defaults, storage key, calendar calculations and retention rules.
-- **Acceptance criteria:** Options remain ordered from 0 through 7. Both endpoints survive save and reload. Numeric strings retain their current conversion, and negative, fractional or above-range values restore the relevant track default.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Journal controls and storage normalization share an immutable list of weekly goals from 0 to 7, preserving numeric conversion and track defaults.
+- **Verification:** All eight journal tests and 37 normalization comparisons passed. Chromium confirmed ordered labels and persistence of both endpoints across all three tracks. Build, Vite, PWA and lint checks passed.
 - **Impact:** Medium
 - **Effort:** Small
 

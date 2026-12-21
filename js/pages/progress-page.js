@@ -1,4 +1,4 @@
-import { TRACKS, WEEKDAY_LABELS } from "../data/progress.js";
+import { TRACKS, WEEKDAY_LABELS, WEEKLY_GOAL_VALUES } from "../data/progress.js";
 import {
   exportProgressState,
   loadProgressState,
@@ -82,7 +82,7 @@ const formatCompletedGoal = (completed, goal) =>
   goal > 0 ? `${completed} z ${goal} sesji` : "Brak ustawionego celu";
 
 const buildGoalOptions = (selected) =>
-  [0, ...Array.from({ length: 7 }, (_, index) => index + 1)]
+  WEEKLY_GOAL_VALUES
     .map((value) => {
       const label = value === 0 ? "Brak celu" : formatSessionCount(value);
       return `<option value="${value}" ${value === selected ? "selected" : ""}>${label}</option>`;
