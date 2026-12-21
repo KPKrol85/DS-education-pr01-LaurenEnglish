@@ -13,13 +13,9 @@ The site generates catalogue cards at build time and renders them again in the b
 
 ### IMP-TECH-01 — Define catalogue metadata order once
 
-- **Affected area:** Static and interactive material cards.
-- **Evidence:** `js/data/materialAccess.js:132-145`, `scripts/content-renderers.mjs:148-166`, `js/modules/materialsCatalog.js:19-33` and `js/modules/materialsCatalog.js:46-59`.
-- **Current implementation:** Both renderers assemble category, level, format and optional duration independently. The browser also resolves the same card presentation again inside `createMetaItems`.
-- **Proposed improvement:** Define the ordered catalogue labels in `materialAccess.js` using the existing presentation and material duration. Pass the resulting list to both renderers.
-- **Expected engineering value:** One definition governs which tags appear before and after filtering. The browser resolves each card presentation once.
-- **Implementation scope:** Limit changes to label selection and its two consumers. Keep HTML escaping, DOM text insertion, list semantics and homepage tags in their respective renderers.
-- **Acceptance criteria:** Both paths consume one label list. For the same material, the no-JavaScript page and the filtered or reset catalogue show identical ordered tags. Missing duration adds no empty badge.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Both catalogue renderers share the ordered metadata labels. The browser resolves each card's presentation once.
+- **Verification:** Chromium matched all 15 static cards after initialization and reset, confirmed the grammar subset and verified that missing duration produced no empty badge. HTML, build, Vite, PWA and lint checks passed.
 - **Impact:** High
 - **Effort:** Small
 

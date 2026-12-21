@@ -143,3 +143,11 @@ export const getMaterialPresentation = (item, { surface = "catalog" } = {}) => {
     action: isHomeTeaser ? getHomeActionPresentation(action) : action,
   };
 };
+
+export const getCatalogMetaLabels = (presentation, duration) =>
+  [
+    presentation.categoryLabel,
+    presentation.levelLabel,
+    presentation.formatLabel,
+    duration,
+  ].filter(Boolean);

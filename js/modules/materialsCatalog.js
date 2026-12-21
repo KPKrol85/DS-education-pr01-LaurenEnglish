@@ -1,5 +1,8 @@
 import { materials } from "../data/materials.js";
-import { getMaterialPresentation } from "../data/materialAccess.js";
+import {
+  getCatalogMetaLabels,
+  getMaterialPresentation,
+} from "../data/materialAccess.js";
 import { filterMaterials } from "../data/materialFilters.js";
 
 const createBadge = (label, className = "") => {
@@ -14,22 +17,6 @@ const createMetaItem = (label) => {
   item.className = "badge";
   item.textContent = label;
   return item;
-};
-
-const createMetaItems = (item) => {
-  const presentation = getMaterialPresentation(item);
-  const fragment = document.createDocumentFragment();
-  fragment.append(
-    createMetaItem(presentation.categoryLabel),
-    createMetaItem(presentation.levelLabel),
-    createMetaItem(presentation.formatLabel),
-  );
-
-  if (item.duration) {
-    fragment.append(createMetaItem(item.duration));
-  }
-
-  return fragment;
 };
 
 const getFilteredMaterials = (filters) => filterMaterials(materials, filters);
@@ -56,7 +43,8 @@ const renderMaterials = (list, container, emptyState) => {
     const meta = document.createElement("ul");
     meta.className = "card__tags materials__meta";
     meta.setAttribute("aria-label", "Informacje o materiale");
-    meta.append(createMetaItems(item));
+    const labels = getCatalogMetaLabels(presentation, item.duration);
+    meta.append(...labels.map(createMetaItem));
 
     const description = document.createElement("p");
     description.className = "card__text";

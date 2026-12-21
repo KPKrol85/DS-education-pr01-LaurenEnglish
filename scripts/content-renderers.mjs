@@ -1,4 +1,5 @@
 import {
+  getCatalogMetaLabels,
   getMaterialPresentation,
   resolveMaterialAction,
 } from "../js/data/materialAccess.js";
@@ -146,12 +147,7 @@ export const renderHomeMaterialCards = () => {
 };
 
 const renderCatalogMaterialMeta = (item, presentation) => {
-  const metadata = [
-    presentation.categoryLabel,
-    presentation.levelLabel,
-    presentation.formatLabel,
-    item.duration,
-  ].filter(Boolean);
+  const metadata = getCatalogMetaLabels(presentation, item.duration);
 
   return `              <ul class="card__tags materials__meta" aria-label="Informacje o materiale">
 ${metadata.map((label) => `                <li class="badge">${escapeHtml(label)}</li>`).join("\n")}

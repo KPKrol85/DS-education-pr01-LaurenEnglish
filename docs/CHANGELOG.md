@@ -78,6 +78,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Centralized metadata ordering for static and browser-rendered catalogue cards.
 - Replaced the homepage progress controls with a static teaser that directs users to the dedicated progress journal.
 - Established canonical direct CSS and ES module runtime entrypoints while retaining auxiliary minified bundles only for explicit auxiliary builds.
 - Consolidated shared shell, routes, SEO metadata, package content, material content, access rules, and generated HTML regions under canonical build-time sources.
