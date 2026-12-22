@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
+  expectNoDocumentOverflow,
 } from "./helpers/runtime.mjs";
 
 const sharedHeaderPaths = Object.freeze([
@@ -418,6 +419,65 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
   await expect(page).toHaveURL(/\/contact\.html#formularz$/);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(drawer).toHaveAttribute("aria-hidden", "true");
+  expectCleanDiagnostics(diagnostics);
+});
+
+test("homepage FAQ separates the sample learning model from site functionality", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto("/index.html", { waitUntil: "networkidle" });
+
+  const faq = page.locator("#faq");
+  const subtitle = faq.locator(".section__subtitle");
+  const note = faq.locator(".section__note");
+  await expect(subtitle).toHaveText(
+    "Najważniejsze informacje dotyczące prezentowanego modelu nauki.",
+  );
+  await expect(note).toHaveText(
+    "Pytania i odpowiedzi przedstawiają przykładowy model współpracy z lektorką języka angielskiego.",
+  );
+  await note.scrollIntoViewIfNeeded();
+  await expect(note).toBeVisible();
+
+  const layout = await faq.evaluate((section) => {
+    const box = (selector) =>
+      section.querySelector(selector).getBoundingClientRect();
+    const fontSize = (selector) =>
+      Number.parseFloat(
+        getComputedStyle(section.querySelector(selector)).fontSize,
+      );
+
+    return {
+      accordionTop: box(".accordion").top,
+      noteBottom: box(".section__note").bottom,
+      noteFontSize: fontSize(".section__note"),
+      noteTop: box(".section__note").top,
+      subtitleBottom: box(".section__subtitle").bottom,
+      subtitleFontSize: fontSize(".section__subtitle"),
+    };
+  });
+  expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
+  expect(layout.accordionTop).toBeGreaterThan(layout.noteBottom);
+  expect(layout.noteFontSize).toBeLessThan(layout.subtitleFontSize);
+
+  for (const { question, answer } of [
+    {
+      question: "Czy dostanę materiały?",
+      answer: "mają charakter poglądowy i nie są dostępne do pobrania.",
+    },
+    {
+      question: "Czy można zapisać się na zajęcia?",
+      answer: "Nie. Zapisy na zajęcia nie są dostępne",
+    },
+  ]) {
+    await faq.getByRole("button", { name: question, exact: true }).click();
+    const panel = faq.getByRole("region", { name: question, exact: true });
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText(answer);
+  }
+
+  await expectNoDocumentOverflow(page);
   expectCleanDiagnostics(diagnostics);
 });
 

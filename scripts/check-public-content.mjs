@@ -20,6 +20,18 @@ const HOME_TRANSPARENCY_NOTICES = Object.freeze([
   /<figcaption class="about__caption">\s*Lauren\s+—\s+fikcyjna\s+postać\s+stworzona\s+na\s+potrzeby\s+projektu\s+demonstracyjnego\.\s*<\/figcaption>/gu,
 ]);
 
+// Approved homepage FAQ copy that separates the sample offer from what the site provides.
+const HOME_FAQ_CONTRACT = Object.freeze({
+  subtitle: "Najważniejsze informacje dotyczące prezentowanego modelu nauki.",
+  note: "Pytania i odpowiedzi przedstawiają przykładowy model współpracy z lektorką języka angielskiego.",
+  answers: Object.freeze({
+    "Czy dostanę materiały?":
+      "W przedstawionym modelu materiały są dobierane do poziomu, celu i tempa pracy, aby wspierały lekcje oraz samodzielną naukę. Pozycje widoczne w serwisie mają charakter poglądowy i nie są dostępne do pobrania.",
+    "Czy można zapisać się na zajęcia?":
+      "Nie. Zapisy na zajęcia nie są dostępne, ponieważ usługi i pakiety mają charakter przykładowy. Pytania dotyczące projektu możesz skierować do jego autora, KP_Code Digital Studio.",
+  }),
+});
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -76,6 +88,8 @@ const assert = (condition, message) => {
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1].replace(/\s+/gu, " ").trim());
+
 const pages = new Map();
 for (const { file, description } of ALL_PAGES) {
   const html = await readFile(resolve(ROOT, file), "utf8");
@@ -116,6 +130,25 @@ assert(
 );
 
 assert(!contactSection.includes("<form"), "index.html: contact section must not submit personal data");
+
+const faqSection = home.match(/<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u)?.[0];
+
+assert(faqSection, "index.html: missing FAQ section");
+
+const faqSubtitles = readTexts(faqSection, /<p class="section__subtitle">([^<]*)<\/p>/gu);
+const faqNotes = readTexts(faqSection, /<p class="section__note">([^<]*)<\/p>/gu);
+const faqQuestions = readTexts(faqSection, /<button\b[^>]*data-accordion-trigger[^>]*>([^<]*)<\/button>/gu);
+const faqAnswers = readTexts(faqSection, /<p class="accordion__answer">([^<]*)<\/p>/gu);
+
+assert(faqSubtitles.length === 1 && faqSubtitles[0] === HOME_FAQ_CONTRACT.subtitle, "index.html: approved FAQ subtitle changed");
+
+assert(faqNotes.length === 1 && faqNotes[0] === HOME_FAQ_CONTRACT.note, "index.html: approved FAQ informational note changed");
+
+assert(faqQuestions.length > 0 && faqQuestions.length === faqAnswers.length, "index.html: FAQ questions and answers must stay paired");
+
+for (const [question, answer] of Object.entries(HOME_FAQ_CONTRACT.answers)) {
+  assert(faqAnswers[faqQuestions.indexOf(question)] === answer, `index.html: approved FAQ answer changed: ${question}`);
+}
 
 assert(contact, "contact.html: missing public contact page");
 
