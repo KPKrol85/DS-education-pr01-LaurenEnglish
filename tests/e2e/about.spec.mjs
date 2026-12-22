@@ -51,7 +51,17 @@ test("O mnie portrait remains proportioned and aligned responsively", async ({
       const portraitWrapper = visual?.querySelector(".about__portrait");
       const portrait = visual?.querySelector("img");
       const card = visual?.querySelector(".about__card");
-      if (!grid || !visual || !portraitWrapper || !portrait || !card) {
+      const figure = visual?.querySelector(".about__figure");
+      const caption = figure?.querySelector("figcaption.about__caption");
+      if (
+        !grid ||
+        !visual ||
+        !portraitWrapper ||
+        !portrait ||
+        !card ||
+        !figure ||
+        !caption
+      ) {
         return null;
       }
 
@@ -65,9 +75,13 @@ test("O mnie portrait remains proportioned and aligned responsively", async ({
       const portraitWrapperBox = portraitWrapper.getBoundingClientRect();
       const imageBox = portrait.getBoundingClientRect();
       const cardBox = card.getBoundingClientRect();
+      const captionBox = caption.getBoundingClientRect();
 
       return {
         borderRadius: imageStyle.borderRadius,
+        captionBottom: captionBox.bottom,
+        captionTop: captionBox.top,
+        figureRowGap: Number.parseFloat(getComputedStyle(figure).rowGap),
         cardTop: cardBox.top,
         cardWidth: cardBox.width,
         columnCount: gridStyle.gridTemplateColumns.split(/\s+/u).length,
@@ -118,7 +132,11 @@ test("O mnie portrait remains proportioned and aligned responsively", async ({
     expect(
       Math.abs(metrics.cardWidth - metrics.visualWidth),
     ).toBeLessThanOrEqual(1);
-    expect(metrics.cardTop - metrics.portraitWrapperBottom).toBeCloseTo(
+    expect(metrics.captionTop - metrics.portraitWrapperBottom).toBeCloseTo(
+      metrics.figureRowGap,
+      1,
+    );
+    expect(metrics.cardTop - metrics.captionBottom).toBeCloseTo(
       metrics.rowGap,
       1,
     );

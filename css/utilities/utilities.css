@@ -35,6 +35,13 @@
   font-size: var(--text-2sm);
 }
 
+.section__note {
+  margin: var(--space-sm) 0 0;
+  max-width: var(--content-measure-narrow);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
 .section__actions {
   display: flex;
   flex-wrap: wrap;

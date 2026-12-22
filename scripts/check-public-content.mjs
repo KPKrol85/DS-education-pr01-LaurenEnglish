@@ -14,6 +14,11 @@ const FOOTER_REGION = /<footer class="footer">[\s\S]*?<\/footer>/u;
 const FOOTER_DISCLOSURE = `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`;
 const SEO_REGION = /<!-- seo:head:start -->[\s\S]*?<!-- seo:head:end -->/u;
 const LEGAL_DOCUMENT = /<article class="legal-document"[\s\S]*?<\/article>/u;
+// Approved homepage notices: only these exact elements may name the demonstration.
+const HOME_TRANSPARENCY_NOTICES = Object.freeze([
+  /<span class="materials__availability">Materiał demonstracyjny<\/span>/gu,
+  /<figcaption class="about__caption">\s*Lauren\s+—\s+fikcyjna\s+postać\s+stworzona\s+na\s+potrzeby\s+projektu\s+demonstracyjnego\.\s*<\/figcaption>/gu,
+]);
 
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
@@ -81,6 +86,11 @@ for (const { file, description } of ALL_PAGES) {
     .replace(FOOTER_REGION, (footer) => footer.replace(FOOTER_DISCLOSURE, ""));
   if (description) {
     productHtml = productHtml.replace(SEO_REGION, (head) => head.replaceAll(description, ""));
+  }
+  if (file === "index.html") {
+    for (const notice of HOME_TRANSPARENCY_NOTICES) {
+      productHtml = productHtml.replace(notice, "");
+    }
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
     productHtml = productHtml.replace(LEGAL_DOCUMENT, (article) =>

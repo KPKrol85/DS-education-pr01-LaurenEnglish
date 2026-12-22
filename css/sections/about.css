@@ -99,6 +99,19 @@
   width: min(100%, 26.25rem);
 }
 
+.about__figure {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.about__caption {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+  text-wrap: balance;
+}
+
 .about__portrait {
   --about-vignette-highlight: color-mix(
     in srgb,

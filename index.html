@@ -365,6 +365,9 @@
               E-booki, karty pracy i krótkie materiały do samodzielnej nauki
               między lekcjami.
             </p>
+            <p class="section__note">
+              Prezentowane materiały stanowią przykładowy katalog edukacyjny.
+            </p>
           </div>
           <div class="grid grid--resources resources__teaser">
             <!-- materials-home:start -->
@@ -376,7 +379,7 @@
                 <span class="badge">Gramatyka</span>
                 <span class="badge badge--access badge--free" aria-label="Dostęp: Bezpłatny">Bezpłatny</span>
               </div>
-              <span class="materials__availability">Materiał w przygotowaniu</span>
+              <span class="materials__availability">Materiał demonstracyjny</span>
             </article>
             <article class="card card--resource resources__teaser-card" data-material-id="vocab-everyday-routines" data-category="vocabulary" data-reveal>
               <h3 class="card__title">Słownictwo na co dzień</h3>
@@ -386,7 +389,7 @@
                 <span class="badge">Słownictwo</span>
                 <span class="badge badge--access badge--free" aria-label="Dostęp: Bezpłatny">Bezpłatny</span>
               </div>
-              <span class="materials__availability">Materiał w przygotowaniu</span>
+              <span class="materials__availability">Materiał demonstracyjny</span>
             </article>
             <article class="card card--resource resources__teaser-card" data-material-id="exam-strategy-pack" data-category="exam" data-reveal>
               <h3 class="card__title">Strategie egzaminacyjne krok po kroku</h3>
@@ -464,19 +467,31 @@
             </ul>
           </div>
           <div class="about__visual" data-reveal>
-            <div class="about__portrait">
-              <picture>
-                <source srcset="/assets/img/about/lauren.avif" type="image/avif" />
-                <source srcset="/assets/img/about/lauren.webp" type="image/webp" />
-                <img
-                  src="/assets/img/about/lauren.jpg"
-                  alt="Portret Lauren"
-                  loading="lazy"
-                  width="420"
-                  height="480"
-                />
-              </picture>
-            </div>
+            <figure class="about__figure">
+              <div class="about__portrait">
+                <picture>
+                  <source
+                    srcset="/assets/img/about/lauren.avif"
+                    type="image/avif"
+                  />
+                  <source
+                    srcset="/assets/img/about/lauren.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/assets/img/about/lauren.jpg"
+                    alt="Portret Lauren"
+                    loading="lazy"
+                    width="420"
+                    height="480"
+                  />
+                </picture>
+              </div>
+              <figcaption class="about__caption">
+                Lauren — fikcyjna postać stworzona na potrzeby projektu
+                demonstracyjnego.
+              </figcaption>
+            </figure>
             <div class="card card--soft about__card">
               <h3 class="card__title">Jak pracuję</h3>
               <ul class="list" role="list">

@@ -118,7 +118,7 @@ const formatLabels = Object.freeze({
 
 const getHomeActionPresentation = (action) => {
   if (action.kind === "informational") {
-    return { ...action, label: "Materiał w przygotowaniu" };
+    return { ...action, label: "Materiał demonstracyjny" };
   }
 
   const packageLabel = packages[action.packageKey]?.label;
