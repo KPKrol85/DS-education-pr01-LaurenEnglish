@@ -5,14 +5,12 @@ import {
   expectCleanDiagnostics,
 } from "./helpers/runtime.mjs";
 
-test.beforeEach(async ({ page }) => {
-  await page.goto("/materials.html", { waitUntil: "domcontentloaded" });
-});
-
 test("enhances the canonical catalogue and resets combined filters", async ({
   page,
 }) => {
   const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto("/materials.html", { waitUntil: "domcontentloaded" });
+
   const filters = page.getByRole("form", {
     name: "Filtry katalogu materiałów",
   });
