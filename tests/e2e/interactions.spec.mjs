@@ -574,6 +574,147 @@ test("services page separates the sample offer from cooperation enquiries", asyn
   expectCleanDiagnostics(diagnostics);
 });
 
+test("packages page presents sample packages and an accessible project FAQ", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto("/packages.html", { waitUntil: "networkidle" });
+
+  const hero = page.locator(".hero--packages");
+  await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
+    "Poznaj pakiety dopasowane do różnych celów i tempa nauki.",
+  );
+  await expect(hero.locator(".hero__subtitle")).toHaveText(
+    "Trzy warianty nauki różnią się częstotliwością spotkań, zakresem materiałów i poziomem wsparcia między lekcjami. Poznaj różnice między poszczególnymi pakietami.",
+  );
+  await expect(
+    hero.getByRole("complementary", {
+      name: "Jak porównać pakiety?",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(hero.locator(".hero__decision-item-title")).toHaveText([
+    "Rytm spotkań",
+    "Zakres materiałów",
+    "Poziom wsparcia",
+  ]);
+
+  const comparison = page.locator("#pakiety");
+  const note = comparison.locator(".section__subtitle + .section__note");
+  await expect(page.locator("main .section__note")).toHaveCount(1);
+  await expect(note).toHaveText(
+    "Przedstawione pakiety mają charakter przykładowy i nie są dostępne do zakupu.",
+  );
+  await note.scrollIntoViewIfNeeded();
+  await expect(note).toBeVisible();
+  await expect(comparison.locator("[data-package-key]")).toHaveCount(3);
+
+  const layout = await comparison.evaluate((section) => {
+    const box = (selector) =>
+      section.querySelector(selector).getBoundingClientRect();
+
+    return {
+      cardsTop: box(".pricing__grid").top,
+      noteBottom: box(".section__note").bottom,
+      noteTop: box(".section__note").top,
+      subtitleBottom: box(".section__subtitle").bottom,
+    };
+  });
+  expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
+  expect(layout.cardsTop).toBeGreaterThan(layout.noteBottom);
+
+  const entries = [
+    {
+      question: "Co przedstawiają pakiety Start, Regular i Intensive?",
+      answer:
+        "Pakiety prezentują trzy przykładowe warianty oferty edukacyjnej, różniące się intensywnością nauki, zakresem materiałów i poziomem wsparcia.",
+    },
+    {
+      question: "Czy można wykupić pakiet lub zapisać się na lekcje?",
+      answer:
+        "Nie. Lauren English jest projektem demonstracyjnym i nie prowadzi sprzedaży pakietów ani zapisów na zajęcia.",
+    },
+    {
+      question: "Dlaczego pakiety nie mają podanych cen?",
+      answer:
+        "Pakiety służą prezentacji przykładowej oferty edukacyjnej. Serwis nie prowadzi sprzedaży, dlatego nie zawiera rzeczywistego cennika.",
+    },
+    {
+      question: "Czy materiały edukacyjne są powiązane z pakietami?",
+      answer:
+        "Tak. Katalog prezentuje przykładowe powiązania materiałów z poszczególnymi pakietami. Nie umożliwia jednak zakupu dostępu ani pobierania materiałów.",
+    },
+    {
+      question: "Do czego służy przycisk „Zapytaj o projekt”?",
+      answer:
+        "Przycisk prowadzi do formularza kontaktowego, za pomocą którego można skontaktować się z autorem projektu, KP_Code Digital Studio.",
+    },
+    {
+      question:
+        "Czy podobną prezentację pakietów można wdrożyć w mojej firmie?",
+      answer:
+        "Tak. KP_Code Digital Studio może przygotować indywidualny projekt serwisu dostosowany do charakteru działalności, struktury oferty i potrzeb firmy.",
+    },
+  ];
+
+  const faq = page.locator("#faq");
+  const triggers = faq.locator("[data-accordion-trigger]");
+  await expect(faq.locator(".pricing__eyebrow")).toHaveText(
+    "INFORMACJE O PROJEKCIE",
+  );
+  await expect(faq.getByRole("heading", { level: 2 })).toHaveText(
+    "Najczęstsze pytania",
+  );
+  await expect(faq.locator(".section__subtitle")).toHaveText(
+    "Informacje o prezentowanych pakietach, funkcjonalnościach serwisu i możliwościach realizacji podobnego projektu.",
+  );
+  await expect(triggers).toHaveText(entries.map(({ question }) => question));
+
+  for (const [index, { question, answer }] of entries.entries()) {
+    const trigger = triggers.nth(index);
+    const panel = faq.locator(`#packages-faq-panel-${index + 1}`);
+    await expect(trigger).toHaveAttribute(
+      "aria-controls",
+      `packages-faq-panel-${index + 1}`,
+    );
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(panel).toBeHidden();
+
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAccessibleName(question);
+    await expect(panel).toHaveText(answer);
+
+    await page.keyboard.press("Space");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(panel).toBeHidden();
+    await trigger.click();
+    await expect(panel).toBeVisible();
+  }
+
+  const cta = page.locator(".cta-panel");
+  await expect(cta.locator(".cta-panel__eyebrow")).toHaveText(
+    "KONTAKT Z AUTOREM",
+  );
+  await expect(cta.getByRole("heading", { level: 2 })).toHaveText(
+    "Chcesz zaprezentować swoją ofertę w podobny sposób?",
+  );
+  await expect(cta.locator(".cta-panel__description")).toHaveText(
+    "Skontaktuj się z KP_Code Digital Studio, aby omówić możliwości realizacji indywidualnego serwisu dopasowanego do potrzeb Twojej firmy.",
+  );
+  await expect(
+    cta.getByRole("link", { name: "Kontakt z autorem", exact: true }),
+  ).toHaveAttribute("href", "/contact.html#formularz");
+  await expect(
+    cta.getByRole("link", { name: "Telefon autora", exact: true }),
+  ).toHaveAttribute("href", "tel:+48533537091");
+
+  await expectNoDocumentOverflow(page);
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("accordion preserves state and interactive corner geometry", async ({
   hasTouch,
   page,

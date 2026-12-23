@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Clarified the sample status of educational packages on the Packages page, refocused its FAQ and contact CTA on the project, and extended content validation to the approved copy.
 - Distinguished the sample educational offer on the Services page from cooperation enquiries to KP_Code Digital Studio and extended content validation to the approved copy.
 - Refocused the homepage FAQ on the demonstration project, its actual functionality, its author, and cooperation enquiries, and extended content validation to the complete approved copy.
 - Clarified the sample status of homepage materials and the fictional Lauren persona with a relabelled availability status and two inline notices.

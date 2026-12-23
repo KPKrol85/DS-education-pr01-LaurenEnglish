@@ -89,6 +89,62 @@ const SERVICES_CONTRACT = Object.freeze({
 // Only this exact approved note, in its own section, may name the demonstration.
 const SERVICES_DISCLOSURE = SERVICES_CONTRACT.notes[0];
 
+// Approved packages copy: the note directly follows the comparison subtitle and precedes the generated cards.
+const PACKAGES_CONTRACT = Object.freeze({
+  hero: Object.freeze({
+    title: "Poznaj pakiety dopasowane do różnych celów i tempa nauki.",
+    subtitle:
+      "Trzy warianty nauki różnią się częstotliwością spotkań, zakresem materiałów i poziomem wsparcia między lekcjami. Poznaj różnice między poszczególnymi pakietami.",
+    decisionTitle: "Jak porównać pakiety?",
+  }),
+  note: "Przedstawione pakiety mają charakter przykładowy i nie są dostępne do zakupu.",
+  faq: Object.freeze({
+    eyebrow: "INFORMACJE O PROJEKCIE",
+    title: "Najczęstsze pytania",
+    subtitle: "Informacje o prezentowanych pakietach, funkcjonalnościach serwisu i możliwościach realizacji podobnego projektu.",
+    entries: Object.freeze([
+      {
+        question: "Co przedstawiają pakiety Start, Regular i Intensive?",
+        answer:
+          "Pakiety prezentują trzy przykładowe warianty oferty edukacyjnej, różniące się intensywnością nauki, zakresem materiałów i poziomem wsparcia.",
+      },
+      {
+        question: "Czy można wykupić pakiet lub zapisać się na lekcje?",
+        answer:
+          "Nie. Lauren English jest projektem demonstracyjnym i nie prowadzi sprzedaży pakietów ani zapisów na zajęcia.",
+      },
+      {
+        question: "Dlaczego pakiety nie mają podanych cen?",
+        answer:
+          "Pakiety służą prezentacji przykładowej oferty edukacyjnej. Serwis nie prowadzi sprzedaży, dlatego nie zawiera rzeczywistego cennika.",
+      },
+      {
+        question: "Czy materiały edukacyjne są powiązane z pakietami?",
+        answer:
+          "Tak. Katalog prezentuje przykładowe powiązania materiałów z poszczególnymi pakietami. Nie umożliwia jednak zakupu dostępu ani pobierania materiałów.",
+      },
+      {
+        question: "Do czego służy przycisk „Zapytaj o projekt”?",
+        answer:
+          "Przycisk prowadzi do formularza kontaktowego, za pomocą którego można skontaktować się z autorem projektu, KP_Code Digital Studio.",
+      },
+      {
+        question: "Czy podobną prezentację pakietów można wdrożyć w mojej firmie?",
+        answer:
+          "Tak. KP_Code Digital Studio może przygotować indywidualny projekt serwisu dostosowany do charakteru działalności, struktury oferty i potrzeb firmy.",
+      },
+    ]),
+  }),
+  cta: Object.freeze({
+    eyebrow: "KONTAKT Z AUTOREM",
+    title: "Chcesz zaprezentować swoją ofertę w podobny sposób?",
+    description:
+      "Skontaktuj się z KP_Code Digital Studio, aby omówić możliwości realizacji indywidualnego serwisu dopasowanego do potrzeb Twojej firmy.",
+  }),
+});
+// Only this exact approved answer may name the demonstration within the packages FAQ.
+const PACKAGES_FAQ_DISCLOSURE = PACKAGES_CONTRACT.faq.entries[1].answer;
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -150,9 +206,47 @@ const normalizeText = (value) => value.replace(/\s+/gu, " ").trim();
 const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => normalizeText(match[1]));
 
 const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
+const FAQ_PANEL_TEXT = /<div class="accordion__panel"[^>]*>([^<]*)<\/div>/gu;
+const FAQ_SECTION = /<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u;
 const SECTION_NOTE = /<p class="section__note">([^<]*)<\/p>/gu;
 
 const labelledSection = (titleId) => new RegExp(`<section\\b[^>]*\\baria-labelledby="${titleId}"[\\s\\S]*?<\\/section>`, "u");
+
+const assertApprovedTexts = (file, area, html, contract, patterns) => {
+  for (const [part, pattern] of patterns) {
+    const texts = readTexts(html, pattern);
+    assert(texts.length === 1 && texts[0] === contract[part], `${file}: approved ${area} ${part} changed`);
+  }
+};
+
+const assertFaqEntries = (file, section, entries, answerPattern) => {
+  const questions = readTexts(section, /<button\b[^>]*data-accordion-trigger[^>]*>([^<]*)<\/button>/gu);
+  const answers = readTexts(section, answerPattern);
+
+  assert(!section.includes("section__note"), `${file}: FAQ must not include an introductory note`);
+  assert(
+    questions.length === entries.length && answers.length === entries.length,
+    `${file}: FAQ must contain exactly the approved questions and answers`,
+  );
+
+  for (const [index, { question, answer }] of entries.entries()) {
+    assert(questions[index] === question, `${file}: approved FAQ question changed: ${question}`);
+    assert(answers[index] === answer, `${file}: approved FAQ answer changed: ${question}`);
+  }
+};
+
+const assertContactCta = (file, section, contract) => {
+  assertApprovedTexts(file, "contact CTA", section, contract, [
+    ["eyebrow", /<p class="eyebrow cta-panel__eyebrow">([^<]*)<\/p>/gu],
+    ["title", /<h2\b[^>]*>([^<]*)<\/h2>/gu],
+    ["description", /<p class="cta-panel__description">([^<]*)<\/p>/gu],
+  ]);
+  assert(
+    /<a\b[^>]*href="\/contact\.html#formularz"[^>]*>\s*Kontakt z autorem\s*<\/a\s*>/u.test(section) &&
+      new RegExp(`<a\\b[^>]*href="${escapeRegExp(APPROVED_CONTACT.telephoneUri)}"[^>]*>\\s*Telefon autora\\s*<\\/a\\s*>`, "u").test(section),
+    `${file}: contact CTA actions changed`,
+  );
+};
 
 const pages = new Map();
 for (const { file, description } of ALL_PAGES) {
@@ -176,6 +270,11 @@ for (const { file, description } of ALL_PAGES) {
   if (file === "services.html") {
     productHtml = productHtml.replace(labelledSection(SERVICES_DISCLOSURE.titleId), (section) =>
       section.replace(SECTION_NOTE, (element, text) => (normalizeText(text) === SERVICES_DISCLOSURE.text ? "" : element)),
+    );
+  }
+  if (file === "packages.html") {
+    productHtml = productHtml.replace(FAQ_SECTION, (section) =>
+      section.replace(FAQ_PANEL_TEXT, (element, text) => (normalizeText(text) === PACKAGES_FAQ_DISCLOSURE ? "" : element)),
     );
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
@@ -203,30 +302,15 @@ assert(
 
 assert(!contactSection.includes("<form"), "index.html: contact section must not submit personal data");
 
-const faqSection = home.match(/<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u)?.[0];
+const faqSection = home.match(FAQ_SECTION)?.[0];
 
 assert(faqSection, "index.html: missing FAQ section");
 
-const faqTitles = readTexts(faqSection, /<h2 class="section__title">([^<]*)<\/h2>/gu);
-const faqSubtitles = readTexts(faqSection, /<p class="section__subtitle">([^<]*)<\/p>/gu);
-const faqQuestions = readTexts(faqSection, /<button\b[^>]*data-accordion-trigger[^>]*>([^<]*)<\/button>/gu);
-const faqAnswers = readTexts(faqSection, FAQ_ANSWER);
-
-assert(faqTitles.length === 1 && faqTitles[0] === HOME_FAQ_CONTRACT.title, "index.html: approved FAQ heading changed");
-
-assert(faqSubtitles.length === 1 && faqSubtitles[0] === HOME_FAQ_CONTRACT.subtitle, "index.html: approved FAQ subtitle changed");
-
-assert(!faqSection.includes("section__note"), "index.html: FAQ must not include an introductory note");
-
-assert(
-  faqQuestions.length === HOME_FAQ_CONTRACT.entries.length && faqAnswers.length === HOME_FAQ_CONTRACT.entries.length,
-  "index.html: FAQ must contain exactly the approved questions and answers",
-);
-
-for (const [index, { question, answer }] of HOME_FAQ_CONTRACT.entries.entries()) {
-  assert(faqQuestions[index] === question, `index.html: approved FAQ question changed: ${question}`);
-  assert(faqAnswers[index] === answer, `index.html: approved FAQ answer changed: ${question}`);
-}
+assertApprovedTexts("index.html", "FAQ", faqSection, HOME_FAQ_CONTRACT, [
+  ["title", /<h2 class="section__title">([^<]*)<\/h2>/gu],
+  ["subtitle", /<p class="section__subtitle">([^<]*)<\/p>/gu],
+]);
+assertFaqEntries("index.html", faqSection, HOME_FAQ_CONTRACT.entries, FAQ_ANSWER);
 
 const services = pages.get("services.html");
 
@@ -256,20 +340,39 @@ const servicesCta = services.match(labelledSection(SERVICES_CONTRACT.cta.titleId
 
 assert(servicesCta, "services.html: missing contact CTA section");
 
-for (const [part, pattern] of [
-  ["eyebrow", /<p class="eyebrow cta-panel__eyebrow">([^<]*)<\/p>/gu],
-  ["title", /<h2\b[^>]*>([^<]*)<\/h2>/gu],
-  ["description", /<p class="cta-panel__description">([^<]*)<\/p>/gu],
-]) {
-  const texts = readTexts(servicesCta, pattern);
-  assert(texts.length === 1 && texts[0] === SERVICES_CONTRACT.cta[part], `services.html: approved contact CTA ${part} changed`);
-}
+assertContactCta("services.html", servicesCta, SERVICES_CONTRACT.cta);
 
-assert(
-  /<a\b[^>]*href="\/contact\.html#formularz"[^>]*>\s*Kontakt z autorem\s*<\/a\s*>/u.test(servicesCta) &&
-    new RegExp(`<a\\b[^>]*href="${escapeRegExp(APPROVED_CONTACT.telephoneUri)}"[^>]*>\\s*Telefon autora\\s*<\\/a\\s*>`, "u").test(servicesCta),
-  "services.html: contact CTA actions changed",
-);
+const packagesHtml = pages.get("packages.html");
+const packagesHero = packagesHtml.match(/<section class="section hero hero--packages">[\s\S]*?<\/section>/u)?.[0];
+const packagesComparison = packagesHtml.match(/<section\b[^>]*\bid="pakiety"[\s\S]*?<\/section>/u)?.[0];
+const packagesFaq = packagesHtml.match(FAQ_SECTION)?.[0];
+const packagesCta = packagesHtml.match(/<div class="cta-panel"[\s\S]*?<\/section>/u)?.[0];
+
+assert(packagesHero && packagesComparison && packagesFaq && packagesCta, "packages.html: missing hero, comparison, FAQ, or contact CTA section");
+
+assertApprovedTexts("packages.html", "hero", packagesHero, PACKAGES_CONTRACT.hero, [
+  ["title", /<h1 class="hero__title">([^<]*)<\/h1>/gu],
+  ["subtitle", /<p class="hero__subtitle">([^<]*)<\/p>/gu],
+  ["decisionTitle", /<h2 class="hero__decision-title"[^>]*>([^<]*)<\/h2>/gu],
+]);
+
+assert(packagesHtml.split("section__note").length === 2, "packages.html: must contain exactly one informational note");
+
+assertApprovedTexts("packages.html", "comparison", packagesComparison, PACKAGES_CONTRACT, [
+  [
+    "note",
+    /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<div class="grid grid--pricing pricing__grid">\s*<!-- package-cards:page:start -->/gu,
+  ],
+]);
+
+assertApprovedTexts("packages.html", "FAQ", packagesFaq, PACKAGES_CONTRACT.faq, [
+  ["eyebrow", /<p class="pricing__eyebrow">([^<]*)<\/p>/gu],
+  ["title", /<h2 class="section__title">([^<]*)<\/h2>/gu],
+  ["subtitle", /<p class="section__subtitle">([^<]*)<\/p>/gu],
+]);
+assertFaqEntries("packages.html", packagesFaq, PACKAGES_CONTRACT.faq.entries, FAQ_PANEL_TEXT);
+
+assertContactCta("packages.html", packagesCta, PACKAGES_CONTRACT.cta);
 
 assert(contact, "contact.html: missing public contact page");
 
