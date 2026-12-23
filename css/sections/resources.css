@@ -220,6 +220,7 @@
 
 .materials-access__type {
   display: grid;
+  align-content: start;
   gap: var(--space-sm);
   min-inline-size: 0;
 }

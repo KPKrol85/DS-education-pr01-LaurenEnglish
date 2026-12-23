@@ -145,6 +145,37 @@ const PACKAGES_CONTRACT = Object.freeze({
 // Only this exact approved answer may name the demonstration within the packages FAQ.
 const PACKAGES_FAQ_DISCLOSURE = PACKAGES_CONTRACT.faq.entries[1].answer;
 
+// Approved materials copy: the note directly follows the catalogue subtitle and precedes the filters.
+const MATERIALS_CONTRACT = Object.freeze({
+  hero: Object.freeze({
+    title: "Poznaj materiały do nauki angielskiego we własnym tempie.",
+    subtitle:
+      "Przeglądaj katalog e-booków, kart pracy i zestawów ćwiczeń. Skorzystaj z filtrów kategorii, poziomu i dostępności, aby poznać możliwości katalogu.",
+    guideTitle: "Jak korzystać z katalogu?",
+  }),
+  note: "Prezentowane materiały mają charakter przykładowy i służą prezentacji katalogu w projekcie demonstracyjnym. Nie są dostępne do pobrania.",
+  status: "Materiał demonstracyjny",
+  statusCount: 6,
+  packageLinkCount: 9,
+  access: Object.freeze({
+    eyebrow: "DOSTĘP I STATUSY",
+    title: "Jak interpretować oznaczenia materiałów?",
+    description: "Oznaczenia na kartach prezentują przykładowe modele dostępu do materiałów edukacyjnych.",
+    typeTitles: Object.freeze(["Bezpłatne materiały", "Materiały w pakietach"]),
+    typeDescriptions: Object.freeze([
+      "Oznaczenie przedstawia model udostępniania materiałów bez konieczności wykupienia pakietu.",
+      "Oznaczenie Premium przedstawia model powiązania materiałów z określonym pakietem. Przycisk prowadzi do prezentacji odpowiedniego wariantu.",
+    ]),
+  }),
+  cta: Object.freeze({
+    titleId: "materials-contact-title",
+    eyebrow: "KONTAKT Z AUTOREM",
+    title: "Chcesz stworzyć podobny katalog dla swojej firmy?",
+    description:
+      "Skontaktuj się z KP_Code Digital Studio, aby omówić możliwości realizacji indywidualnego serwisu dopasowanego do potrzeb Twojej firmy.",
+  }),
+});
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -209,6 +240,8 @@ const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
 const FAQ_PANEL_TEXT = /<div class="accordion__panel"[^>]*>([^<]*)<\/div>/gu;
 const FAQ_SECTION = /<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u;
 const SECTION_NOTE = /<p class="section__note">([^<]*)<\/p>/gu;
+const MATERIALS_CATALOG_SECTION = /<section\b[^>]*\bid="materials-catalog"[\s\S]*?<\/section>/u;
+const MATERIAL_STATUS = /<span class="materials__availability">([^<]*)<\/span>/gu;
 
 const labelledSection = (titleId) => new RegExp(`<section\\b[^>]*\\baria-labelledby="${titleId}"[\\s\\S]*?<\\/section>`, "u");
 
@@ -275,6 +308,14 @@ for (const { file, description } of ALL_PAGES) {
   if (file === "packages.html") {
     productHtml = productHtml.replace(FAQ_SECTION, (section) =>
       section.replace(FAQ_PANEL_TEXT, (element, text) => (normalizeText(text) === PACKAGES_FAQ_DISCLOSURE ? "" : element)),
+    );
+  }
+  if (file === "materials.html") {
+    // Only the exact approved note and card status, within the catalogue, may name the demonstration.
+    productHtml = productHtml.replace(MATERIALS_CATALOG_SECTION, (section) =>
+      section
+        .replace(SECTION_NOTE, (element, text) => (normalizeText(text) === MATERIALS_CONTRACT.note ? "" : element))
+        .replace(MATERIAL_STATUS, (element, text) => (text === MATERIALS_CONTRACT.status ? "" : element)),
     );
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
@@ -373,6 +414,56 @@ assertApprovedTexts("packages.html", "FAQ", packagesFaq, PACKAGES_CONTRACT.faq, 
 assertFaqEntries("packages.html", packagesFaq, PACKAGES_CONTRACT.faq.entries, FAQ_PANEL_TEXT);
 
 assertContactCta("packages.html", packagesCta, PACKAGES_CONTRACT.cta);
+
+const materialsHtml = pages.get("materials.html");
+const materialsHero = materialsHtml.match(/<section class="section hero hero--materials">[\s\S]*?<\/section>/u)?.[0];
+const materialsCatalog = materialsHtml.match(MATERIALS_CATALOG_SECTION)?.[0];
+const materialsAccess = materialsHtml.match(labelledSection("materials-access-title"))?.[0];
+const materialsCta = materialsHtml.match(labelledSection(MATERIALS_CONTRACT.cta.titleId))?.[0];
+
+assert(materialsHero && materialsCatalog && materialsAccess && materialsCta, "materials.html: missing hero, catalogue, access, or contact CTA section");
+
+assertApprovedTexts("materials.html", "hero", materialsHero, MATERIALS_CONTRACT.hero, [
+  ["title", /<h1 class="hero__title">([^<]*)<\/h1>/gu],
+  ["subtitle", /<p class="hero__subtitle">([^<]*)<\/p>/gu],
+  ["guideTitle", /<h2\b[^>]*id="materials-guide-title"[^>]*>([^<]*)<\/h2>/gu],
+]);
+
+assert(materialsHtml.split("section__note").length === 2, "materials.html: must contain exactly one informational note");
+assert(!/w przygotowaniu/iu.test(materialsHtml), "materials.html: must not announce unavailable materials as upcoming");
+
+assertApprovedTexts("materials.html", "catalogue", materialsCatalog, MATERIALS_CONTRACT, [
+  ["note", /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<form\b[^>]*\bdata-materials-filters\b/gu],
+]);
+
+const materialStatuses = readTexts(materialsCatalog, MATERIAL_STATUS);
+
+assert(
+  materialStatuses.length === MATERIALS_CONTRACT.statusCount && materialStatuses.every((status) => status === MATERIALS_CONTRACT.status),
+  "materials.html: approved material status changed",
+);
+assert(
+  [...materialsCatalog.matchAll(/<a class="button [^"]*" href="\/packages\.html#pakiet-[a-z]+">/gu)].length === MATERIALS_CONTRACT.packageLinkCount,
+  "materials.html: catalogue package links changed",
+);
+
+assertApprovedTexts("materials.html", "access", materialsAccess, MATERIALS_CONTRACT.access, [
+  ["eyebrow", /<p class="materials-access__eyebrow">([^<]*)<\/p>/gu],
+  ["title", /<h2\b[^>]*>([^<]*)<\/h2>/gu],
+  ["description", /<p class="materials-access__description">([^<]*)<\/p>/gu],
+]);
+
+for (const [part, pattern] of [
+  ["typeTitles", /<h3\b[^>]*>([^<]*)<\/h3>/gu],
+  ["typeDescriptions", /<p class="materials-access__type-description">([^<]*)<\/p>/gu],
+]) {
+  assert(
+    JSON.stringify(readTexts(materialsAccess, pattern)) === JSON.stringify(MATERIALS_CONTRACT.access[part]),
+    `materials.html: approved access ${part} changed`,
+  );
+}
+
+assertContactCta("materials.html", materialsCta, MATERIALS_CONTRACT.cta);
 
 assert(contact, "contact.html: missing public contact page");
 

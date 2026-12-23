@@ -4,7 +4,7 @@ import {
   resolveMaterialAction,
 } from "../js/data/materialAccess.js";
 import { filterMaterials } from "../js/data/materialFilters.js";
-import { materials } from "../js/data/materials.js";
+import { MATERIAL_ACTIONS, materials } from "../js/data/materials.js";
 import {
   PACKAGE_KEYS,
   packageList,
@@ -367,6 +367,10 @@ export const validateContentData = () => {
   assert(
     !invalidHashAction.isValid,
     "Hash-only material actions must be rejected",
+  );
+  assert(
+    invalidHashAction.label !== MATERIAL_ACTIONS.unavailable.label,
+    "Invalid material actions must not reuse the intentional status label",
   );
 
   return Object.freeze({

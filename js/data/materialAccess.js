@@ -1,6 +1,7 @@
 import { packages } from "./packages.js";
 
 const CONTACT_HREF = "/index.html#contact";
+// Fallback for invalid actions only; intentional statuses own their label in materials.js.
 const DEFAULT_UNAVAILABLE_LABEL = "Materiał w przygotowaniu";
 
 const isUsableHref = (href) =>
@@ -117,10 +118,6 @@ const formatLabels = Object.freeze({
 });
 
 const getHomeActionPresentation = (action) => {
-  if (action.kind === "informational") {
-    return { ...action, label: "Materiał demonstracyjny" };
-  }
-
   const packageLabel = packages[action.packageKey]?.label;
   if (action.kind === "link" && packageLabel) {
     return { ...action, label: `Sprawdź pakiet ${packageLabel}` };

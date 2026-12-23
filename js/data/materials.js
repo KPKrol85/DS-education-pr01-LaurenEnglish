@@ -1,7 +1,7 @@
 export const MATERIAL_ACTIONS = Object.freeze({
   unavailable: Object.freeze({
     type: 'unavailable',
-    label: 'Materiał w przygotowaniu',
+    label: 'Materiał demonstracyjny',
   }),
   package: Object.freeze({
     type: 'package',
