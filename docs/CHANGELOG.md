@@ -25,7 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
-- Clarified the homepage FAQ as a sample cooperation model with an inline notice and explicit answers on unavailable downloads and enrolment.
+- Refocused the homepage FAQ on the demonstration project, its actual functionality, its author, and cooperation enquiries, and extended content validation to the complete approved copy.
 - Clarified the sample status of homepage materials and the fictional Lauren persona with a relabelled availability status and two inline notices.
 - Aligned legal notices and page metadata with the fictional brand, author contact, and browser-local disclosure acknowledgment.
 - Clarified contact with the project author across calls to action and the enquiry form and updated the studio email address.

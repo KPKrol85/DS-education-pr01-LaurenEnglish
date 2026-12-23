@@ -20,17 +20,45 @@ const HOME_TRANSPARENCY_NOTICES = Object.freeze([
   /<figcaption class="about__caption">\s*Lauren\s+—\s+fikcyjna\s+postać\s+stworzona\s+na\s+potrzeby\s+projektu\s+demonstracyjnego\.\s*<\/figcaption>/gu,
 ]);
 
-// Approved homepage FAQ copy that separates the sample offer from what the site provides.
+// Approved homepage FAQ copy, protected in full and in order.
 const HOME_FAQ_CONTRACT = Object.freeze({
-  subtitle: "Najważniejsze informacje dotyczące prezentowanego modelu nauki.",
-  note: "Pytania i odpowiedzi przedstawiają przykładowy model współpracy z lektorką języka angielskiego.",
-  answers: Object.freeze({
-    "Czy dostanę materiały?":
-      "W przedstawionym modelu materiały są dobierane do poziomu, celu i tempa pracy, aby wspierały lekcje oraz samodzielną naukę. Pozycje widoczne w serwisie mają charakter poglądowy i nie są dostępne do pobrania.",
-    "Czy można zapisać się na zajęcia?":
-      "Nie. Zapisy na zajęcia nie są dostępne, ponieważ usługi i pakiety mają charakter przykładowy. Pytania dotyczące projektu możesz skierować do jego autora, KP_Code Digital Studio.",
-  }),
+  title: "FAQ",
+  subtitle: "Najważniejsze informacje o projekcie Lauren English, jego funkcjonalnościach i autorze.",
+  entries: Object.freeze([
+    {
+      question: "Czym jest Lauren English?",
+      answer:
+        "Lauren English to demonstracyjny projekt serwisu edukacyjnego przygotowany przez KP_Code Digital Studio dla branży nauczania języków obcych.",
+    },
+    {
+      question: "Czy prezentowane lekcje i pakiety są rzeczywiste?",
+      answer:
+        "Nie. Lauren jest fikcyjną postacią, a prezentowane usługi, pakiety i ceny mają charakter przykładowy.",
+    },
+    {
+      question: "Czy można pobierać materiały edukacyjne?",
+      answer:
+        "Nie. Katalog prezentuje przykładowe materiały edukacyjne oraz funkcjonalność ich wyszukiwania i filtrowania.",
+    },
+    {
+      question: "Czy dziennik postępów rzeczywiście działa?",
+      answer:
+        "Tak. Dziennik umożliwia ustalanie celów i rejestrowanie postępów. Dane są zapisywane lokalnie w przeglądarce.",
+    },
+    {
+      question: "Czy formularz kontaktowy jest funkcjonalny?",
+      answer:
+        "Formularz służy do kontaktu z KP_Code Digital Studio w sprawie projektu, a nie do zapisywania się na lekcje.",
+    },
+    {
+      question: "Czy mogę zamówić podobny serwis dla swojej firmy?",
+      answer:
+        "Tak. Skontaktuj się z KP_Code Digital Studio, aby omówić potrzeby swojej firmy i możliwości realizacji indywidualnego projektu.",
+    },
+  ]),
 });
+// Only this exact approved answer may name the demonstration within the FAQ.
+const HOME_FAQ_DISCLOSURE = HOME_FAQ_CONTRACT.entries[0].answer;
 
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
@@ -88,7 +116,11 @@ const assert = (condition, message) => {
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1].replace(/\s+/gu, " ").trim());
+const normalizeText = (value) => value.replace(/\s+/gu, " ").trim();
+
+const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => normalizeText(match[1]));
+
+const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
 
 const pages = new Map();
 for (const { file, description } of ALL_PAGES) {
@@ -105,6 +137,9 @@ for (const { file, description } of ALL_PAGES) {
     for (const notice of HOME_TRANSPARENCY_NOTICES) {
       productHtml = productHtml.replace(notice, "");
     }
+    productHtml = productHtml.replace(FAQ_ANSWER, (element, text) =>
+      normalizeText(text) === HOME_FAQ_DISCLOSURE ? "" : element,
+    );
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
     productHtml = productHtml.replace(LEGAL_DOCUMENT, (article) =>
@@ -135,19 +170,25 @@ const faqSection = home.match(/<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u)?.
 
 assert(faqSection, "index.html: missing FAQ section");
 
+const faqTitles = readTexts(faqSection, /<h2 class="section__title">([^<]*)<\/h2>/gu);
 const faqSubtitles = readTexts(faqSection, /<p class="section__subtitle">([^<]*)<\/p>/gu);
-const faqNotes = readTexts(faqSection, /<p class="section__note">([^<]*)<\/p>/gu);
 const faqQuestions = readTexts(faqSection, /<button\b[^>]*data-accordion-trigger[^>]*>([^<]*)<\/button>/gu);
-const faqAnswers = readTexts(faqSection, /<p class="accordion__answer">([^<]*)<\/p>/gu);
+const faqAnswers = readTexts(faqSection, FAQ_ANSWER);
+
+assert(faqTitles.length === 1 && faqTitles[0] === HOME_FAQ_CONTRACT.title, "index.html: approved FAQ heading changed");
 
 assert(faqSubtitles.length === 1 && faqSubtitles[0] === HOME_FAQ_CONTRACT.subtitle, "index.html: approved FAQ subtitle changed");
 
-assert(faqNotes.length === 1 && faqNotes[0] === HOME_FAQ_CONTRACT.note, "index.html: approved FAQ informational note changed");
+assert(!faqSection.includes("section__note"), "index.html: FAQ must not include an introductory note");
 
-assert(faqQuestions.length > 0 && faqQuestions.length === faqAnswers.length, "index.html: FAQ questions and answers must stay paired");
+assert(
+  faqQuestions.length === HOME_FAQ_CONTRACT.entries.length && faqAnswers.length === HOME_FAQ_CONTRACT.entries.length,
+  "index.html: FAQ must contain exactly the approved questions and answers",
+);
 
-for (const [question, answer] of Object.entries(HOME_FAQ_CONTRACT.answers)) {
-  assert(faqAnswers[faqQuestions.indexOf(question)] === answer, `index.html: approved FAQ answer changed: ${question}`);
+for (const [index, { question, answer }] of HOME_FAQ_CONTRACT.entries.entries()) {
+  assert(faqQuestions[index] === question, `index.html: approved FAQ question changed: ${question}`);
+  assert(faqAnswers[index] === answer, `index.html: approved FAQ answer changed: ${question}`);
 }
 
 assert(contact, "contact.html: missing public contact page");

@@ -422,59 +422,83 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
   expectCleanDiagnostics(diagnostics);
 });
 
-test("homepage FAQ separates the sample learning model from site functionality", async ({
+test("homepage FAQ presents the project, its functionality, and its author", async ({
   page,
 }) => {
   const diagnostics = collectRuntimeDiagnostics(page);
   await page.goto("/index.html", { waitUntil: "networkidle" });
 
+  const entries = [
+    {
+      question: "Czym jest Lauren English?",
+      answer:
+        "Lauren English to demonstracyjny projekt serwisu edukacyjnego przygotowany przez KP_Code Digital Studio dla branży nauczania języków obcych.",
+    },
+    {
+      question: "Czy prezentowane lekcje i pakiety są rzeczywiste?",
+      answer:
+        "Nie. Lauren jest fikcyjną postacią, a prezentowane usługi, pakiety i ceny mają charakter przykładowy.",
+    },
+    {
+      question: "Czy można pobierać materiały edukacyjne?",
+      answer:
+        "Nie. Katalog prezentuje przykładowe materiały edukacyjne oraz funkcjonalność ich wyszukiwania i filtrowania.",
+    },
+    {
+      question: "Czy dziennik postępów rzeczywiście działa?",
+      answer:
+        "Tak. Dziennik umożliwia ustalanie celów i rejestrowanie postępów. Dane są zapisywane lokalnie w przeglądarce.",
+    },
+    {
+      question: "Czy formularz kontaktowy jest funkcjonalny?",
+      answer:
+        "Formularz służy do kontaktu z KP_Code Digital Studio w sprawie projektu, a nie do zapisywania się na lekcje.",
+    },
+    {
+      question: "Czy mogę zamówić podobny serwis dla swojej firmy?",
+      answer:
+        "Tak. Skontaktuj się z KP_Code Digital Studio, aby omówić potrzeby swojej firmy i możliwości realizacji indywidualnego projektu.",
+    },
+  ];
+
   const faq = page.locator("#faq");
   const subtitle = faq.locator(".section__subtitle");
-  const note = faq.locator(".section__note");
+  await expect(
+    faq.getByRole("heading", { level: 2, name: "FAQ", exact: true }),
+  ).toHaveCount(1);
   await expect(subtitle).toHaveText(
-    "Najważniejsze informacje dotyczące prezentowanego modelu nauki.",
+    "Najważniejsze informacje o projekcie Lauren English, jego funkcjonalnościach i autorze.",
   );
-  await expect(note).toHaveText(
-    "Pytania i odpowiedzi przedstawiają przykładowy model współpracy z lektorką języka angielskiego.",
-  );
-  await note.scrollIntoViewIfNeeded();
-  await expect(note).toBeVisible();
+  await expect(faq.locator(".section__note")).toHaveCount(0);
+  await subtitle.scrollIntoViewIfNeeded();
+  await expect(subtitle).toBeVisible();
 
   const layout = await faq.evaluate((section) => {
     const box = (selector) =>
       section.querySelector(selector).getBoundingClientRect();
-    const fontSize = (selector) =>
-      Number.parseFloat(
-        getComputedStyle(section.querySelector(selector)).fontSize,
-      );
 
     return {
       accordionTop: box(".accordion").top,
-      noteBottom: box(".section__note").bottom,
-      noteFontSize: fontSize(".section__note"),
-      noteTop: box(".section__note").top,
       subtitleBottom: box(".section__subtitle").bottom,
-      subtitleFontSize: fontSize(".section__subtitle"),
+      subtitleTop: box(".section__subtitle").top,
+      titleBottom: box(".section__title").bottom,
     };
   });
-  expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
-  expect(layout.accordionTop).toBeGreaterThan(layout.noteBottom);
-  expect(layout.noteFontSize).toBeLessThan(layout.subtitleFontSize);
+  expect(layout.subtitleTop).toBeGreaterThanOrEqual(layout.titleBottom);
+  expect(layout.accordionTop).toBeGreaterThan(layout.subtitleBottom);
 
-  for (const { question, answer } of [
-    {
-      question: "Czy dostanę materiały?",
-      answer: "mają charakter poglądowy i nie są dostępne do pobrania.",
-    },
-    {
-      question: "Czy można zapisać się na zajęcia?",
-      answer: "Nie. Zapisy na zajęcia nie są dostępne",
-    },
-  ]) {
+  await expect(faq.locator("[data-accordion-trigger]")).toHaveText(
+    entries.map(({ question }) => question),
+  );
+  await expect(faq.locator(".accordion__answer")).toHaveText(
+    entries.map(({ answer }) => answer),
+  );
+
+  for (const { question, answer } of entries) {
     await faq.getByRole("button", { name: question, exact: true }).click();
     const panel = faq.getByRole("region", { name: question, exact: true });
     await expect(panel).toBeVisible();
-    await expect(panel).toContainText(answer);
+    await expect(panel).toHaveText(answer);
   }
 
   await expectNoDocumentOverflow(page);
