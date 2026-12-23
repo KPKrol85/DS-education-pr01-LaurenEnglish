@@ -182,6 +182,50 @@ const PROGRESS_CONTRACT = Object.freeze({
   retention: "Historia aktywności obejmuje ostatnie 14 dni. Eksport nie wysyła danych do żadnego serwera.",
 });
 
+// Approved contact copy: the page welcomes enquiries about Lauren English, other studio projects, and cooperation.
+const CONTACT_CONTRACT = Object.freeze({
+  hero: Object.freeze({
+    title: "Kontakt z autorem projektu",
+    subtitle:
+      "Skontaktuj się z KP_Code Digital Studio w sprawie Lauren English, innych projektów lub realizacji indywidualnego serwisu dla Twojej firmy.",
+  }),
+  methods: Object.freeze({
+    titles: Object.freeze(["Telefon", "E-mail", "Adres korespondencyjny"]),
+    descriptions: Object.freeze([
+      "Porozmawiaj z autorem o projektach i możliwościach współpracy.",
+      "Napisz do KP_Code Digital Studio w sprawie projektu lub współpracy.",
+      "Dane do korespondencji pocztowej.",
+    ]),
+  }),
+  message: Object.freeze({
+    title: "Napisz do autora",
+    purpose: "Skorzystaj z formularza, aby zapytać o Lauren English, inne projekty KP_Code Digital Studio lub możliwości współpracy.",
+    topicsTitle: "W jakiej sprawie napisać?",
+    topicsDescription: "Wybierz temat wiadomości i opisz, w czym możemy Ci pomóc.",
+    hint: "Opisz, czego dotyczy Twoje pytanie lub uwaga.",
+    disclaimer: "Formularz służy do kontaktu z KP_Code Digital Studio i nie umożliwia zapisów na zajęcia.",
+  }),
+  topics: Object.freeze([
+    "Projekty KP_Code Digital Studio",
+    "Uwagi dotyczące działania witryny",
+    "Realizacja indywidualnego projektu",
+  ]),
+  // Option values are submitted to Netlify Forms and must stay stable.
+  topicOptions: Object.freeze([
+    ['value=""', "Wybierz temat"],
+    ['value="project"', "Projekt Lauren English"],
+    ['value="other-project"', "Inne projekty KP_Code Digital Studio"],
+    ['value="feedback"', "Uwagi do witryny"],
+    ['value="materials"', "Katalog materiałów"],
+    ['value="cooperation"', "Realizacja projektu i współpraca"],
+    ['value="other"', "Inne pytanie"],
+  ]),
+  confirmation: Object.freeze({
+    title: "Dziękujemy za wiadomość",
+    description: "Dziękujemy za kontakt z KP_Code Digital Studio.",
+  }),
+});
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -507,6 +551,49 @@ assert(
     new RegExp(`<address\\b[^>]*class="contact__address"[^>]*>\\s*${APPROVED_CONTACT.address}\\s*<\\/address>`, "iu").test(contact),
   "contact.html: approved contact details changed",
 );
+
+const contactHero = contact.match(/<section class="section hero hero--contact">[\s\S]*?<\/section>/u)?.[0];
+const contactMethods = contact.match(labelledSection("contact-methods-title"))?.[0];
+const contactMessage = contact.match(/<section\b[^>]*\bid="formularz"[\s\S]*?<\/section>/u)?.[0];
+
+assert(contactHero && contactMethods && contactMessage, "contact.html: missing hero, contact details, or form section");
+
+assertApprovedTexts("contact.html", "hero", contactHero, CONTACT_CONTRACT.hero, [
+  ["title", /<h1 class="hero__title">([^<]*)<\/h1>/gu],
+  ["subtitle", /<p class="hero__subtitle">([^<]*)<\/p>/gu],
+]);
+assertApprovedTexts("contact.html", "form", contactMessage, CONTACT_CONTRACT.message, [
+  ["title", /<h2\b[^>]*id="contact-form-title"[^>]*>([^<]*)<\/h2>/gu],
+  ["purpose", /<p\b[^>]*id="contact-form-purpose"[^>]*>([^<]*)<\/p>/gu],
+  ["topicsTitle", /<h3\b[^>]*id="contact-topics-title"[^>]*>([^<]*)<\/h3>/gu],
+  ["topicsDescription", /<p class="card__text">([^<]*)<\/p>/gu],
+  ["hint", /<p\b[^>]*id="contact-message-hint"[^>]*>([^<]*)<\/p>/gu],
+  ["disclaimer", /<p class="form__disclaimer">([^<]*)<\/p>\s*<button class="button button--primary" type="submit">/gu],
+]);
+
+for (const [part, html, pattern, approved] of [
+  ["method titles", contactMethods, /<h3\b[^>]*>([^<]*)<\/h3>/gu, CONTACT_CONTRACT.methods.titles],
+  ["method descriptions", contactMethods, /<p class="card__text">([^<]*)<\/p>/gu, CONTACT_CONTRACT.methods.descriptions],
+  ["topic list", contactMessage, /<li>([^<]*)<\/li>/gu, CONTACT_CONTRACT.topics],
+]) {
+  assert(JSON.stringify(readTexts(html, pattern)) === JSON.stringify(approved), `contact.html: approved ${part} changed`);
+}
+
+const topicSelect = contactMessage.match(/<select\b[^>]*\bid="contact-topic"[\s\S]*?<\/select>/u)?.[0];
+
+assert(topicSelect, "contact.html: missing enquiry topic selector");
+
+const topicOptions = [...topicSelect.matchAll(/<option\b([^>]*)>([^<]*)<\/option>/gu)].map(([, attributes, label]) => [
+  normalizeText(attributes),
+  normalizeText(label),
+]);
+
+assert(JSON.stringify(topicOptions) === JSON.stringify(CONTACT_CONTRACT.topicOptions), "contact.html: approved enquiry topic labels, values, or order changed");
+
+assertApprovedTexts("thank-you.html", "confirmation", pages.get("thank-you.html"), CONTACT_CONTRACT.confirmation, [
+  ["title", /<h1\b[^>]*>([^<]*)<\/h1>/gu],
+  ["description", /<p\b[^>]*>([^<]*)<\/p>/gu],
+]);
 
 const publicHtml = [...pages.values()].join("\n");
 

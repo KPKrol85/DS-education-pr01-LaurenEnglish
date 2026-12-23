@@ -103,7 +103,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/kontakt.html",
     title: "Kontakt | Lauren English",
     description:
-      "Skontaktuj się z KP_Code Digital Studio, autorem projektu Lauren English. Na stronie znajdziesz dane autora i formularz w sprawie projektu.",
+      "Skontaktuj się z KP_Code Digital Studio w sprawie Lauren English, innych projektów lub współpracy. Znajdziesz tu dane kontaktowe i formularz.",
     schemaType: "WebPage",
   }),
 ]);

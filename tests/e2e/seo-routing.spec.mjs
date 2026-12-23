@@ -20,6 +20,22 @@ import {
 
 const EXPECTED_SOCIAL_IMAGE_PATH = "/assets/og/og.png";
 
+const CONTACT_TOPICS = [
+  { value: "", label: "Wybierz temat" },
+  { value: "project", label: "Projekt Lauren English" },
+  { value: "other-project", label: "Inne projekty KP_Code Digital Studio" },
+  { value: "feedback", label: "Uwagi do witryny" },
+  { value: "materials", label: "Katalog materiałów" },
+  { value: "cooperation", label: "Realizacja projektu i współpraca" },
+  { value: "other", label: "Inne pytanie" },
+];
+
+const LEGAL_UPDATE_DATES = {
+  privacy: "2026-12-23",
+  terms: "2026-12-23",
+  cookies: "2026-12-20",
+};
+
 const expectSingleMeta = async (page, selector, expected) => {
   const locator = page.locator(selector);
   await expect(locator).toHaveCount(1);
@@ -50,6 +66,9 @@ test.describe("SEO metadata and static routing", () => {
         name: "Kontakt z autorem projektu",
       }),
     ).toBeVisible();
+    await expect(page.locator(".hero__subtitle")).toHaveText(
+      "Skontaktuj się z KP_Code Digital Studio w sprawie Lauren English, innych projektów lub realizacji indywidualnego serwisu dla Twojej firmy.",
+    );
     const contactMethods = page.getByRole("region", {
       name: "Dane kontaktowe autora",
     });
@@ -57,6 +76,11 @@ test.describe("SEO metadata and static routing", () => {
     await expect(contactMethods).toContainText(
       "Telefon, e-mail i adres korespondencyjny KP_Code Digital Studio.",
     );
+    await expect(contactMethods.locator(".card__text")).toHaveText([
+      "Porozmawiaj z autorem o projektach i możliwościach współpracy.",
+      "Napisz do KP_Code Digital Studio w sprawie projektu lub współpracy.",
+      "Dane do korespondencji pocztowej.",
+    ]);
     await expect(
       contactMethods.getByRole("link", { name: "+48 533 537 091" }),
     ).toHaveAttribute("href", "tel:+48533537091");
@@ -72,7 +96,21 @@ test.describe("SEO metadata and static routing", () => {
 
     const form = page.locator("#formularz").getByRole("form", { name: "Napisz do autora" });
     await expect(form).toHaveAccessibleDescription(
-      "Formularz służy do kontaktu z KP_Code Digital Studio w sprawie projektu Lauren English.",
+      "Skorzystaj z formularza, aby zapytać o Lauren English, inne projekty KP_Code Digital Studio lub możliwości współpracy.",
+    );
+    const topicsCard = page.getByRole("complementary", {
+      name: "W jakiej sprawie napisać?",
+    });
+    await expect(topicsCard).toContainText(
+      "Wybierz temat wiadomości i opisz, w czym możemy Ci pomóc.",
+    );
+    await expect(topicsCard.getByRole("listitem")).toHaveText([
+      "Projekty KP_Code Digital Studio",
+      "Uwagi dotyczące działania witryny",
+      "Realizacja indywidualnego projektu",
+    ]);
+    await expect(form.locator(".form__disclaimer")).toHaveText(
+      "Formularz służy do kontaktu z KP_Code Digital Studio i nie umożliwia zapisów na zajęcia.",
     );
     await expect(form).toHaveAttribute("name", "kontakt");
     await expect(form).toHaveAttribute("method", "POST");
@@ -89,16 +127,14 @@ test.describe("SEO metadata and static routing", () => {
       await expect(page.getByLabel(label, { exact: true })).toHaveCount(1);
     }
     const topic = form.getByLabel("Temat zapytania (wymagane)");
-    await expect(topic.locator("option")).toHaveText([
-      "Wybierz temat",
-      "Projekt Lauren English",
-      "Uwagi do witryny",
-      "Katalog materiałów",
-      "Współpraca z autorem",
-      "Inne pytanie",
-    ]);
+    await expect(topic).toHaveValue("");
+    expect(
+      await topic.locator("option").evaluateAll((options) =>
+        options.map(({ value, label }) => ({ value, label })),
+      ),
+    ).toEqual(CONTACT_TOPICS);
     expect(await form.evaluate((element) => element.checkValidity())).toBe(false);
-    await topic.selectOption({ label: "Uwagi do witryny" });
+    await topic.selectOption({ label: "Inne projekty KP_Code Digital Studio" });
     await form.getByLabel("Imię i nazwisko (wymagane)").fill("Test lokalny");
     await form.getByLabel("Adres e-mail (wymagane)").fill("test@example.com");
     await form.getByLabel("Wiadomość (wymagane)").fill("Przykładowa uwaga.");
@@ -111,9 +147,16 @@ test.describe("SEO metadata and static routing", () => {
       name: "Test lokalny",
       email: "test@example.com",
       phone: "",
-      topic: "feedback",
+      topic: "other-project",
       message: "Przykładowa uwaga.",
     });
+    for (const { value, label } of CONTACT_TOPICS.slice(1)) {
+      await topic.selectOption({ label });
+      expect(
+        await form.evaluate((element) => new FormData(element).get("topic")),
+        label,
+      ).toBe(value);
+    }
     await expect(
       page.locator('.nav__cta[href="/contact.html#formularz"]'),
     ).toHaveText("Kontakt z autorem");
@@ -150,9 +193,13 @@ test.describe("SEO metadata and static routing", () => {
     }
 
     await page.goto("/thank-you.html");
-    await expect(page.getByRole("main")).toContainText(
-      "Dziękujemy za kontakt z KP_Code Digital Studio w sprawie projektu Lauren English.",
-    );
+    await expect(
+      page
+        .getByRole("main")
+        .getByText("Dziękujemy za kontakt z KP_Code Digital Studio.", {
+          exact: true,
+        }),
+    ).toBeVisible();
   });
 
   test("known routes and required assets return 200 while unknown routes return 404", async ({
@@ -311,7 +358,7 @@ test.describe("SEO metadata and static routing", () => {
       await expect(legalDocument).toContainText("Kamil Król, działający pod marką KP_Code Digital Studio");
       await expect(legalDocument.getByRole("link", { name: "studio@kpcode.pl" }).first())
         .toHaveAttribute("href", "mailto:studio@kpcode.pl");
-      await expect(legalDocument.locator("time")).toHaveAttribute("datetime", "2026-12-20");
+      await expect(legalDocument.locator("time")).toHaveAttribute("datetime", LEGAL_UPDATE_DATES[legalPage.key]);
       if (legalPage.key !== "terms") {
         const code = legalDocument.locator("code");
         await expect(code.filter({ hasText: PROJECT_DISCLOSURE.storageKey })).toHaveText(PROJECT_DISCLOSURE.storageKey);
