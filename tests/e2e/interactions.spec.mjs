@@ -505,6 +505,75 @@ test("homepage FAQ presents the project, its functionality, and its author", asy
   expectCleanDiagnostics(diagnostics);
 });
 
+test("services page separates the sample offer from cooperation enquiries", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto("/services.html", { waitUntil: "networkidle" });
+
+  const sections = [
+    {
+      heading: "W czym mogę Ci pomóc?",
+      items: ".services__item",
+      itemCount: 4,
+      note: "Przedstawione formy współpracy stanowią przykładową ofertę edukacyjną opracowaną na potrzeby projektu demonstracyjnego.",
+    },
+    {
+      heading: "Jak zaczynamy współpracę?",
+      items: ".services-process__item",
+      itemCount: 5,
+      note: "Przedstawiony proces współpracy ma charakter przykładowy i ilustruje model organizacji nauki języka angielskiego.",
+    },
+  ];
+
+  await expect(page.locator("main .section__note")).toHaveText(
+    sections.map(({ note }) => note),
+  );
+
+  for (const { heading, items, itemCount, note } of sections) {
+    const section = page.getByRole("region", { name: heading, exact: true });
+    const noteElement = section.locator(".section__subtitle + .section__note");
+    await expect(noteElement).toHaveText(note);
+    await noteElement.scrollIntoViewIfNeeded();
+    await expect(noteElement).toBeVisible();
+    await expect(section.locator(items)).toHaveCount(itemCount);
+
+    const layout = await section.evaluate((element, itemSelector) => {
+      const box = (selector) =>
+        element.querySelector(selector).getBoundingClientRect();
+
+      return {
+        listTop: box(itemSelector).top,
+        noteBottom: box(".section__note").bottom,
+        noteTop: box(".section__note").top,
+        subtitleBottom: box(".section__subtitle").bottom,
+      };
+    }, items);
+    expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
+    expect(layout.listTop).toBeGreaterThan(layout.noteBottom);
+  }
+
+  const cta = page.getByRole("region", {
+    name: "Masz pytanie o projekt?",
+    exact: true,
+  });
+  await expect(cta.locator(".cta-panel__eyebrow")).toHaveText(
+    "KONTAKT Z AUTOREM",
+  );
+  await expect(cta.locator(".cta-panel__description")).toHaveText(
+    "Chcesz dowiedzieć się więcej o Lauren English lub zrealizować podobny serwis dla swojej firmy? Skontaktuj się z KP_Code Digital Studio.",
+  );
+  await expect(
+    cta.getByRole("link", { name: "Kontakt z autorem", exact: true }),
+  ).toHaveAttribute("href", "/contact.html#formularz");
+  await expect(
+    cta.getByRole("link", { name: "Telefon autora", exact: true }),
+  ).toHaveAttribute("href", "tel:+48533537091");
+
+  await expectNoDocumentOverflow(page);
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("accordion preserves state and interactive corner geometry", async ({
   hasTouch,
   page,

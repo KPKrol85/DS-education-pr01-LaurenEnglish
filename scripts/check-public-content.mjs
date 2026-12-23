@@ -60,6 +60,35 @@ const HOME_FAQ_CONTRACT = Object.freeze({
 // Only this exact approved answer may name the demonstration within the FAQ.
 const HOME_FAQ_DISCLOSURE = HOME_FAQ_CONTRACT.entries[0].answer;
 
+// Approved services copy: each note directly follows its subtitle and precedes the section list.
+const SERVICES_CONTRACT = Object.freeze({
+  notes: Object.freeze([
+    {
+      titleId: "services-title",
+      listClass: "services__list",
+      itemClass: "services__item",
+      itemCount: 4,
+      text: "Przedstawione formy współpracy stanowią przykładową ofertę edukacyjną opracowaną na potrzeby projektu demonstracyjnego.",
+    },
+    {
+      titleId: "services-process-title",
+      listClass: "services-process__list",
+      itemClass: "services-process__item",
+      itemCount: 5,
+      text: "Przedstawiony proces współpracy ma charakter przykładowy i ilustruje model organizacji nauki języka angielskiego.",
+    },
+  ]),
+  cta: Object.freeze({
+    titleId: "services-contact-title",
+    eyebrow: "KONTAKT Z AUTOREM",
+    title: "Masz pytanie o projekt?",
+    description:
+      "Chcesz dowiedzieć się więcej o Lauren English lub zrealizować podobny serwis dla swojej firmy? Skontaktuj się z KP_Code Digital Studio.",
+  }),
+});
+// Only this exact approved note, in its own section, may name the demonstration.
+const SERVICES_DISCLOSURE = SERVICES_CONTRACT.notes[0];
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -121,6 +150,9 @@ const normalizeText = (value) => value.replace(/\s+/gu, " ").trim();
 const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => normalizeText(match[1]));
 
 const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
+const SECTION_NOTE = /<p class="section__note">([^<]*)<\/p>/gu;
+
+const labelledSection = (titleId) => new RegExp(`<section\\b[^>]*\\baria-labelledby="${titleId}"[\\s\\S]*?<\\/section>`, "u");
 
 const pages = new Map();
 for (const { file, description } of ALL_PAGES) {
@@ -139,6 +171,11 @@ for (const { file, description } of ALL_PAGES) {
     }
     productHtml = productHtml.replace(FAQ_ANSWER, (element, text) =>
       normalizeText(text) === HOME_FAQ_DISCLOSURE ? "" : element,
+    );
+  }
+  if (file === "services.html") {
+    productHtml = productHtml.replace(labelledSection(SERVICES_DISCLOSURE.titleId), (section) =>
+      section.replace(SECTION_NOTE, (element, text) => (normalizeText(text) === SERVICES_DISCLOSURE.text ? "" : element)),
     );
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
@@ -190,6 +227,49 @@ for (const [index, { question, answer }] of HOME_FAQ_CONTRACT.entries.entries())
   assert(faqQuestions[index] === question, `index.html: approved FAQ question changed: ${question}`);
   assert(faqAnswers[index] === answer, `index.html: approved FAQ answer changed: ${question}`);
 }
+
+const services = pages.get("services.html");
+
+assert(
+  services.split("section__note").length - 1 === SERVICES_CONTRACT.notes.length,
+  "services.html: must contain exactly the approved informational notes",
+);
+
+for (const { titleId, listClass, itemClass, itemCount, text } of SERVICES_CONTRACT.notes) {
+  const section = services.match(labelledSection(titleId))?.[0];
+
+  assert(section, `services.html: missing ${titleId} section`);
+
+  const placedNotes = readTexts(
+    section,
+    new RegExp(
+      `<p class="section__subtitle[^"]*">[^<]*<\\/p>\\s*<p class="section__note">([^<]*)<\\/p>\\s*<\\/div>\\s*<ol class="${listClass}">`,
+      "gu",
+    ),
+  );
+
+  assert(placedNotes.length === 1 && placedNotes[0] === text, `services.html: approved ${titleId} note changed or moved`);
+  assert(section.split(`<li class="${itemClass}"`).length - 1 === itemCount, `services.html: ${titleId} must keep ${itemCount} entries`);
+}
+
+const servicesCta = services.match(labelledSection(SERVICES_CONTRACT.cta.titleId))?.[0];
+
+assert(servicesCta, "services.html: missing contact CTA section");
+
+for (const [part, pattern] of [
+  ["eyebrow", /<p class="eyebrow cta-panel__eyebrow">([^<]*)<\/p>/gu],
+  ["title", /<h2\b[^>]*>([^<]*)<\/h2>/gu],
+  ["description", /<p class="cta-panel__description">([^<]*)<\/p>/gu],
+]) {
+  const texts = readTexts(servicesCta, pattern);
+  assert(texts.length === 1 && texts[0] === SERVICES_CONTRACT.cta[part], `services.html: approved contact CTA ${part} changed`);
+}
+
+assert(
+  /<a\b[^>]*href="\/contact\.html#formularz"[^>]*>\s*Kontakt z autorem\s*<\/a\s*>/u.test(servicesCta) &&
+    new RegExp(`<a\\b[^>]*href="${escapeRegExp(APPROVED_CONTACT.telephoneUri)}"[^>]*>\\s*Telefon autora\\s*<\\/a\\s*>`, "u").test(servicesCta),
+  "services.html: contact CTA actions changed",
+);
 
 assert(contact, "contact.html: missing public contact page");
 
