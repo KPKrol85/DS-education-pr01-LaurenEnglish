@@ -176,6 +176,12 @@ const MATERIALS_CONTRACT = Object.freeze({
   }),
 });
 
+// Approved journal copy: the note directly follows the goals subtitle and precedes the activity cards.
+const PROGRESS_CONTRACT = Object.freeze({
+  note: "Dziennik jest działającą funkcjonalnością projektu demonstracyjnego. Możesz korzystać z niego niezależnie od prezentowanej oferty edukacyjnej.",
+  retention: "Historia aktywności obejmuje ostatnie 14 dni. Eksport nie wysyła danych do żadnego serwera.",
+});
+
 const FORBIDDEN_PUBLIC_PATTERNS = Object.freeze([
   {
     label: "developer, portfolio, or conceptual-project terminology",
@@ -241,6 +247,7 @@ const FAQ_PANEL_TEXT = /<div class="accordion__panel"[^>]*>([^<]*)<\/div>/gu;
 const FAQ_SECTION = /<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u;
 const SECTION_NOTE = /<p class="section__note">([^<]*)<\/p>/gu;
 const MATERIALS_CATALOG_SECTION = /<section\b[^>]*\bid="materials-catalog"[\s\S]*?<\/section>/u;
+const PROGRESS_GOALS_SECTION = /<section\b[^>]*\bid="cele"[\s\S]*?<\/section>/u;
 const MATERIAL_STATUS = /<span class="materials__availability">([^<]*)<\/span>/gu;
 
 const labelledSection = (titleId) => new RegExp(`<section\\b[^>]*\\baria-labelledby="${titleId}"[\\s\\S]*?<\\/section>`, "u");
@@ -316,6 +323,12 @@ for (const { file, description } of ALL_PAGES) {
       section
         .replace(SECTION_NOTE, (element, text) => (normalizeText(text) === MATERIALS_CONTRACT.note ? "" : element))
         .replace(MATERIAL_STATUS, (element, text) => (text === MATERIALS_CONTRACT.status ? "" : element)),
+    );
+  }
+  if (file === "progress.html") {
+    // Only the exact approved note, within the goals section, may name the demonstration.
+    productHtml = productHtml.replace(PROGRESS_GOALS_SECTION, (section) =>
+      section.replace(SECTION_NOTE, (element, text) => (normalizeText(text) === PROGRESS_CONTRACT.note ? "" : element)),
     );
   }
   if (LEGAL_PAGES.some((page) => page.file === file)) {
@@ -464,6 +477,25 @@ for (const [part, pattern] of [
 }
 
 assertContactCta("materials.html", materialsCta, MATERIALS_CONTRACT.cta);
+
+const progressHtml = pages.get("progress.html");
+const progressGoals = progressHtml.match(PROGRESS_GOALS_SECTION)?.[0];
+const progressTools = progressHtml.match(/<section class="section progress-tools">[\s\S]*?<\/section>/u)?.[0];
+
+assert(progressGoals && progressTools, "progress.html: missing goals or data management section");
+
+assert(progressHtml.split("section__note").length === 2, "progress.html: must contain exactly one informational note");
+assert(progressHtml.split("progress-tools__note").length === 2, "progress.html: must contain exactly one retention note");
+
+assertApprovedTexts("progress.html", "goals", progressGoals, PROGRESS_CONTRACT, [
+  ["note", /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<div\b[^>]*\bdata-progress-tracks\b/gu],
+]);
+assertApprovedTexts("progress.html", "data management", progressTools, PROGRESS_CONTRACT, [
+  [
+    "retention",
+    /<p class="cta-panel__description">[^<]*<\/p>\s*<p class="progress-tools__note">([^<]*)<\/p>\s*<\/div>\s*<div class="cta-panel__actions">/gu,
+  ],
+]);
 
 assert(contact, "contact.html: missing public contact page");
 

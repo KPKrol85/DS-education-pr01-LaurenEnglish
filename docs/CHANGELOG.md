@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Identified the progress journal as a working feature of the demonstration project, disclosed its 14-day activity history, and extended content validation to the approved copy.
 - Clarified the sample status of the materials catalogue, unified its availability label with the homepage through canonical material data, refocused its contact CTA on the project author, and extended content validation to the approved copy.
 - Clarified the sample status of educational packages on the Packages page, refocused its FAQ and contact CTA on the project, and extended content validation to the approved copy.
 - Distinguished the sample educational offer on the Services page from cooperation enquiries to KP_Code Digital Studio and extended content validation to the approved copy.

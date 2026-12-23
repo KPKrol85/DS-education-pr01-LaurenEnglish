@@ -114,6 +114,33 @@ test("retains exactly the latest fourteen valid local dates across reload and ex
   });
   await openJournal(page);
 
+  const goals = page.locator("#cele");
+  const note = goals.locator(".section__subtitle + .section__note");
+  await expect(page.locator("main .section__note")).toHaveCount(1);
+  await expect(note).toHaveText(
+    "Dziennik jest działającą funkcjonalnością projektu demonstracyjnego. Możesz korzystać z niego niezależnie od prezentowanej oferty edukacyjnej.",
+  );
+  await note.scrollIntoViewIfNeeded();
+  await expect(note).toBeVisible();
+  await expect(goals.locator(".progress-card")).toHaveCount(3);
+
+  const layout = await goals.evaluate((section) => {
+    const box = (selector) =>
+      section.querySelector(selector).getBoundingClientRect();
+
+    return {
+      cardsTop: box(".progress-card").top,
+      noteBottom: box(".section__note").bottom,
+      noteTop: box(".section__note").top,
+      subtitleBottom: box(".section__subtitle").bottom,
+    };
+  });
+  expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
+  expect(layout.cardsTop).toBeGreaterThan(layout.noteBottom);
+  await expect(page.locator(".progress-tools__note")).toHaveText(
+    "Historia aktywności obejmuje ostatnie 14 dni. Eksport nie wysyła danych do żadnego serwera.",
+  );
+
   await page.getByLabel("Cel na ten tydzień").first().selectOption("7");
   const storedKeys = await page.evaluate(
     (key) => Object.keys(JSON.parse(localStorage.getItem(key)).checkIns),
