@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Refreshed the PWA install screenshots to show the current homepage and prevented the first-visit project disclosure from obstructing their automated capture.
 - Corrected the canonical production origin across SEO metadata, structured data, the sitemap, and robots.txt, and aligned the terms, license, and documentation with the current site and repository addresses.
 - Aligned the legal notices with pre-contractual enquiries, Netlify data transfers and spam filtering, the journal's 14-day history, and third-party asset attribution, including an Icons8 link in the shared footer.
 - Broadened the contact page, enquiry topics, submission confirmation, and legal notices to cover other KP_Code Digital Studio projects and cooperation, and extended content validation to the approved copy.

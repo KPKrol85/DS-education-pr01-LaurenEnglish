@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { createServer } from "vite";
 
+import { PROJECT_DISCLOSURE } from "./site-config.mjs";
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const HOST = "127.0.0.1";
 const PORT = 4173;
@@ -21,6 +23,23 @@ const SCREENSHOTS = Object.freeze([
     viewport: { width: 720, height: 1280 },
   },
 ]);
+
+// The first-visit disclosure dialog would cover the homepage, so each isolated
+// capture context starts with the disclosure already acknowledged.
+const ACKNOWLEDGED_STORAGE_STATE = {
+  cookies: [],
+  origins: [
+    {
+      origin: BASE_URL,
+      localStorage: [
+        {
+          name: PROJECT_DISCLOSURE.storageKey,
+          value: PROJECT_DISCLOSURE.version,
+        },
+      ],
+    },
+  ],
+};
 
 const run = async () => {
   await mkdir(OUTPUT_DIRECTORY, { recursive: true });
@@ -43,6 +62,7 @@ const run = async () => {
         colorScheme: "light",
         deviceScaleFactor: 1,
         serviceWorkers: "block",
+        storageState: ACKNOWLEDGED_STORAGE_STATE,
         viewport: screenshot.viewport,
       });
       const page = await context.newPage();
@@ -58,6 +78,12 @@ const run = async () => {
         globalThis.document.fonts.ready.then(() => true),
       );
       await page.locator("main").waitFor({ state: "visible" });
+      if (await page.locator("dialog[open]").count()) {
+        throw new Error("An open dialog obstructs the homepage");
+      }
+      await page
+        .locator(".hero__image")
+        .evaluate((image) => image.decode().then(() => true));
       await page.screenshot({
         animations: "disabled",
         path: screenshot.path,

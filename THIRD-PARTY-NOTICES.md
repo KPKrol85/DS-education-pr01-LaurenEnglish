@@ -56,7 +56,7 @@ The check mark in [services.html](services.html) is a single three-point stroke 
 - **Favicons and app icons.** The PNG files and the SVG favicon credit RealFaviconGenerator and show the project logo. The SVG favicon embeds a byte-identical copy of `logo.png`. [Favicon files](assets/favicon/) · [RealFaviconGenerator](https://realfavicongenerator.net/)
 - **Open Graph graphic.** `og.png` contains Canva export metadata and combines the Canva-based logo, decorative lettering, and a Union Jack graphic. The sources of the lettering and flag are unverified. [Open Graph graphic](assets/og/og.png)
 - **PWA shortcuts.** The three SVG sources use basic shapes in the project color palette and contain no third-party metadata. The PNG files are renders of these sources. [Shortcut icons](assets/pwa/shortcuts/)
-- **PWA screenshots.** Both images are generated from the project homepage. They show an earlier homepage with a Canva Pro hero photograph that is no longer in the project; its historical file also contains Canva export metadata. [Screenshots](assets/pwa/screenshots/) · [Capture script](scripts/capture-pwa-screenshots.mjs)
+- **PWA screenshots.** Both images are generated from the current project homepage. They show the Canva-based logo and the `hero-01` Canva Pro photograph described above; the desktop image also shows the Icons8 sun icon. [Screenshots](assets/pwa/screenshots/) · [Capture script](scripts/capture-pwa-screenshots.mjs)
 
 ## Development Dependencies
 
