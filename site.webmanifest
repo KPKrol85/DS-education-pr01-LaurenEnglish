@@ -27,7 +27,7 @@
     {
       "name": "Pakiety nauki",
       "short_name": "Pakiety",
-      "description": "Zobacz dostępne pakiety nauki angielskiego.",
+      "description": "Zobacz przykładowe pakiety nauki angielskiego.",
       "url": "/packages.html",
       "icons": [
         {

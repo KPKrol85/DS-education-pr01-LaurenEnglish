@@ -55,7 +55,7 @@ export const INDEXABLE_PAGES = Object.freeze([
     legacyPath: "/uslugi.html",
     title: "Usługi | Lauren English",
     description:
-      "Przykładowe usługi w projekcie Lauren English: lekcje indywidualne, konwersacje, przygotowanie do egzaminów i English for Business.",
+      "Przykładowe usługi w projekcie Lauren English: lekcje indywidualne, konwersacje, przygotowanie do egzaminów i angielski biznesowy.",
     schemaType: "WebPage",
   }),
   freezePage({

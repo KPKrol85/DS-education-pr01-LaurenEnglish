@@ -132,7 +132,7 @@ export const getMaterialPresentation = (item, { surface = "catalog" } = {}) => {
 
   return {
     categoryLabel: categoryLabels[item.category] || item.category,
-    levelLabel: item.level === "All" ? "Wszystkie poziomy" : item.level,
+    levelLabel: item.level === "All" ? "Ogólny" : item.level,
     formatLabel: formatLabels[item.format] || item.format,
     accessLabel:
       (isHomeTeaser ? homeAccessLabels : accessLabels)[item.access] ||

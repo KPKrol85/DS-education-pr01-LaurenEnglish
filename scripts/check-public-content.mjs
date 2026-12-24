@@ -33,7 +33,7 @@ const HOME_FAQ_CONTRACT = Object.freeze({
     {
       question: "Czy prezentowane lekcje i pakiety są rzeczywiste?",
       answer:
-        "Nie. Lauren jest fikcyjną postacią, a prezentowane usługi, pakiety i ceny mają charakter przykładowy.",
+        "Nie. Lauren jest fikcyjną postacią, a prezentowane usługi i pakiety mają charakter przykładowy.",
     },
     {
       question: "Czy można pobierać materiały edukacyjne?",
@@ -48,7 +48,7 @@ const HOME_FAQ_CONTRACT = Object.freeze({
     {
       question: "Czy formularz kontaktowy jest funkcjonalny?",
       answer:
-        "Formularz służy do kontaktu z KP_Code Digital Studio w sprawie projektu, a nie do zapisywania się na lekcje.",
+        "Formularz umożliwia kontakt z KP_Code Digital Studio w sprawie tego projektu, innych realizacji lub współpracy. Nie służy do zapisów na zajęcia.",
     },
     {
       question: "Czy mogę zamówić podobny serwis dla swojej firmy?",

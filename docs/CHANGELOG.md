@@ -25,6 +25,9 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Prevented the contact form's enquiry topic selector from widening the page beyond 320px viewports by constraining shared form fields to their container.
+- Aligned the homepage contact FAQ and CTA with the broader enquiry scope, corrected the homepage hero alternative text, and removed a package availability claim from the web app manifest.
+- Unified materials catalogue filter and card labels in Polish, aligned the Services page metadata with the displayed service name, and removed a reference to nonexistent prices from the homepage FAQ.
 - Refreshed the PWA install screenshots to show the current homepage and prevented the first-visit project disclosure from obstructing their automated capture.
 - Corrected the canonical production origin across SEO metadata, structured data, the sitemap, and robots.txt, and aligned the terms, license, and documentation with the current site and repository addresses.
 - Aligned the legal notices with pre-contractual enquiries, Netlify data transfers and spam filtering, the journal's 14-day history, and third-party asset attribution, including an Icons8 link in the shared footer.

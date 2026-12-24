@@ -4,7 +4,7 @@
 
 ### Przegląd projektu
 
-Lauren English to statyczna, wielostronicowa witryna edukacyjna prezentująca ofertę indywidualnej nauki języka angielskiego. Repozytorium obejmuje stronę główną, usługi, pakiety, katalog materiałów, lokalny dziennik postępów, kontakt, dokumenty prawne oraz strony techniczne dla błędów, trybu offline i potwierdzenia wysłania formularza.
+Lauren English to statyczna, wielostronicowa witryna demonstracyjna fikcyjnej marki edukacyjnej, prezentująca przykładową ofertę indywidualnej nauki języka angielskiego. Repozytorium obejmuje stronę główną, usługi, pakiety, katalog materiałów, lokalny dziennik postępów, kontakt, dokumenty prawne oraz strony techniczne dla błędów, trybu offline i potwierdzenia wysłania formularza.
 
 Każda trasa jest samodzielnym dokumentem HTML. Wspólny shell, metadane i treści oparte na danych są składane przez statyczne skrypty Node.js. `npm run build` tworzy kompletne `dist/`, w którym produkcyjny HTML ładuje haszowane CSS i JavaScript z `/build/`, a Service Worker korzysta z finalnego grafu Vite. Kanoniczne źródła pozostają poza `dist/`; projekt nie używa frameworka frontendowego ani routingu SPA.
 
@@ -248,7 +248,7 @@ Pełne warunki, w których polska wersja jest rozstrzygająca, zawiera [LICENSE.
 
 ### Project Overview
 
-Lauren English is a static multi-page educational website presenting an individual English-learning offer. The repository includes the homepage, services, packages, a materials catalogue, a browser-local progress journal, contact, legal documents, and technical pages for errors, offline mode, and form submission confirmation.
+Lauren English is a static multi-page demonstration website for a fictional educational brand, presenting a sample individual English-learning offer. The repository includes the homepage, services, packages, a materials catalogue, a browser-local progress journal, contact, legal documents, and technical pages for errors, offline mode, and form submission confirmation.
 
 Each route is a standalone HTML document. The shared shell, metadata, and data-backed content are assembled by static Node.js scripts. `npm run build` creates the complete `dist/` output, where production HTML loads hashed CSS and JavaScript from `/build/` and the Service Worker consumes the final Vite graph. Canonical sources remain outside `dist/`; the project uses neither a frontend framework nor SPA routing.
 
