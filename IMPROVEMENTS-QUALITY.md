@@ -45,13 +45,9 @@ The Playwright suites already check journal persistence, keyboard navigation, ca
 
 ### IMP-QUALITY-05 — Verify theme controls after a rejected preference write
 
-- **Affected area:** Theme switching when browser storage is readable but writes fail.
-- **Evidence:** `js/main.js:27-52`, `js/state/browserStorage.js` (`writeStoredValue`), `tests/e2e/theme.spec.mjs:38-81`, `tests/e2e/progress-journal.spec.mjs:191-225`.
-- **Current implementation:** The toggle updates the document and accessible control state before attempting persistence. The storage helper catches write exceptions. Theme tests check successful persistence and reduced motion, while the journal fallback case blocks storage access entirely.
-- **Proposed improvement:** Reject only writes to the theme key and verify both toggle directions in the same document.
-- **Expected quality value:** Protect immediate visual and accessible feedback when a preference cannot be saved.
-- **Implementation scope:** Add one isolated theme case with a page-local write failure. Preserve reads, unrelated keys and the existing disclosure setup.
-- **Acceptance criteria:** Confirm the rejected write occurred. Light-to-dark and dark-to-light transitions synchronize `data-theme`, every toggle's `aria-pressed` and its next-action label without runtime errors. The persisted value stays unchanged.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added regression coverage confirming that both theme transitions update the document theme and every toggle's accessible state within one document while `localStorage` rejects writes to the theme key.
+- **Verification:** The focused theme test passed on desktop and mobile Chromium, confirming both rejected writes, an unchanged persisted value, and clean runtime diagnostics. It failed as expected on desktop against temporary copies with theme updates gated on persistence, no write attempt, or an uncaught write exception. The full E2E suite was not run.
 - **Impact:** Medium
 - **Effort:** Small
 

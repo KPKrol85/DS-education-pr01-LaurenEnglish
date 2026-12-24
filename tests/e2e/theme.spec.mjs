@@ -65,6 +65,50 @@ test("theme controls synchronize and persisted theme restores", async ({
   expectCleanDiagnostics(diagnostics);
 });
 
+test("theme controls stay synchronized when preference writes are rejected", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await clearRuntimeState(page);
+  await page.evaluate(() => localStorage.setItem("theme", "light"));
+  await page.reload({ waitUntil: "networkidle" });
+
+  // The handle belongs to this document, so a reload would invalidate it.
+  const rejectedWrites = await page.evaluateHandle(() => {
+    const attempts = [];
+    const nativeSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === "theme") {
+        attempts.push(value);
+        throw new DOMException("Storage quota exceeded", "QuotaExceededError");
+      }
+      return nativeSetItem.call(this, key, value);
+    };
+    return attempts;
+  });
+  const readPersistedTheme = () =>
+    page.evaluate(() => localStorage.getItem("theme"));
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expectThemeControls(page, false);
+  expect(await rejectedWrites.jsonValue()).toEqual([]);
+  expect(await readPersistedTheme()).toBe("light");
+
+  const visibleToggle = await getVisibleThemeToggle(page);
+  await visibleToggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expectThemeControls(page, true);
+  expect(await rejectedWrites.jsonValue()).toEqual(["dark"]);
+  expect(await readPersistedTheme()).toBe("light");
+
+  await visibleToggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expectThemeControls(page, false);
+  expect(await rejectedWrites.jsonValue()).toEqual(["dark", "light"]);
+  expect(await readPersistedTheme()).toBe("light");
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("theme icon motion respects reduced-motion preferences", async ({
   page,
 }) => {

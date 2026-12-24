@@ -70,6 +70,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Build and Tooling
 
+- Added regression coverage for theme switching and accessible control state when the browser rejects preference writes.
 - Added regression coverage for filtering the materials catalogue on its first offline visit after Service Worker activation.
 - Added regression coverage for separating weekly journal totals from consecutive activity days across a calendar-week boundary.
 - Added regression coverage for navigation state and keyboard focus across desktop breakpoint transitions.
