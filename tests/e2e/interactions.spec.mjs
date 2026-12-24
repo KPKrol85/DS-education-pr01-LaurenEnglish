@@ -422,6 +422,57 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
   expectCleanDiagnostics(diagnostics);
 });
 
+test("navigation state and focus follow the desktop breakpoint in both directions", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop");
+  const mobileViewport = { width: 1279, height: 900 };
+  const desktopViewport = { width: 1280, height: 900 };
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.setViewportSize(mobileViewport);
+  await page.goto("/index.html", { waitUntil: "networkidle" });
+
+  const body = page.locator("body");
+  const drawer = page.locator("[data-drawer]");
+  const firstLink = drawer.locator(".nav__link").first();
+  const sharedLink = drawer.locator('.nav__link[href="/packages.html"]');
+  const toggle = page.locator(".nav__toggle");
+
+  const openMobileNavigation = async () => {
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(drawer).toHaveAttribute("aria-hidden", "false");
+    await expect(drawer).toHaveJSProperty("inert", false);
+    await expect(drawer).toContainClass("is-open");
+    await expect(body).toContainClass("has-open-navigation");
+    await expect(firstLink).toBeFocused();
+  };
+
+  await openMobileNavigation();
+
+  await page.setViewportSize(desktopViewport);
+  await expect(drawer).not.toHaveAttribute("aria-hidden");
+  await expect(drawer).toHaveJSProperty("inert", false);
+  await expect(drawer).not.toContainClass("is-open");
+  await expect(body).not.toContainClass("has-open-navigation");
+  await expect(toggle).toBeHidden();
+  await expect(firstLink).toBeFocused();
+
+  await sharedLink.focus();
+  await expect(sharedLink).toBeFocused();
+
+  await page.setViewportSize(mobileViewport);
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(drawer).toHaveAttribute("aria-hidden", "true");
+  await expect(drawer).toHaveJSProperty("inert", true);
+  await expect(drawer).not.toContainClass("is-open");
+  await expect(body).not.toContainClass("has-open-navigation");
+
+  await openMobileNavigation();
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("homepage FAQ presents the project, its functionality, and its author", async ({
   page,
 }) => {

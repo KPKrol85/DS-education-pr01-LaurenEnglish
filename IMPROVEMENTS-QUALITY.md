@@ -21,13 +21,9 @@ The Playwright suites already check journal persistence, keyboard navigation, ca
 
 ### IMP-QUALITY-02 — Check navigation focus across the desktop breakpoint
 
-- **Affected area:** Responsive keyboard navigation and drawer accessibility.
-- **Evidence:** `js/modules/mobileNav.js:3-98`, `js/modules/mobileNav.js:150`, `tests/e2e/interactions.spec.mjs:128-140`, `tests/e2e/interactions.spec.mjs:368-420`.
-- **Current implementation:** The media query changes drawer visibility, interactivity and focus at 1280 px. Separate desktop and mobile assertions cover stable layouts and mobile dismissal.
-- **Proposed improvement:** Resize an open mobile menu to desktop and back within one document.
-- **Expected quality value:** Catch stale navigation state or focus left inside a hidden drawer after resizing.
-- **Implementation scope:** Add one viewport transition case in the interaction suite using the existing toggle and shared navigation links.
-- **Acceptance criteria:** At 1280 px the drawer has no `aria-hidden`, is interactive and the body loses `has-open-navigation`. With a shared link focused, resizing to 1279 px moves focus to the collapsed toggle and makes the drawer hidden to assistive technology and inert. Reopening focuses the first link.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added regression coverage for navigation state and keyboard focus when an open mobile menu is resized from 1279 px to 1280 px and back within one document.
+- **Verification:** The focused interaction test passed on desktop Chromium, including five repeated runs, with clean runtime diagnostics. It failed as expected against temporary copies without breakpoint synchronization or focus transfer to the toggle. The full E2E suite was not run.
 - **Impact:** High
 - **Effort:** Small
 

@@ -70,6 +70,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Build and Tooling
 
+- Added regression coverage for navigation state and keyboard focus across desktop breakpoint transitions.
 - Published the MIT notices for the Vite `modulepreload` polyfill and extended the Vite build check to require all distributed license files.
 - Added regression coverage for journal recovery from malformed JSON and check-in persistence across reloads.
 - Migrated seven public routes to English filenames and preserved legacy URLs with permanent HTTP 301 redirects.
