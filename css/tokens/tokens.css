@@ -91,6 +91,7 @@
   --control-min-size: 44px;
   --brand-logo-size: 40px;
   --brand-logo-size-footer: 52px;
+  --brand-logo-filter: none;
   --anchor-scroll-offset: calc(
     var(--brand-logo-size) + var(--space-md) + var(--space-md) + var(--space-xs)
   );
@@ -130,6 +131,10 @@
   --color-focus-ring: #ffd166;
   --color-focus-guard: #0f1316;
   --color-shadow: rgba(0, 0, 0, 0.4);
+
+  /* Inverts the brand mark tones: main shapes to about #83e5d5, detail to about #1f3b33 */
+  --brand-logo-filter: invert(0.9) hue-rotate(180deg) saturate(1.2)
+    brightness(1.25);
 }
 
 @media (min-width: 480px) {
