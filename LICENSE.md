@@ -3,7 +3,7 @@
 **Wersja 1.0**
 
 **Projekt:** Lauren English
-**Repozytorium:** https://github.com/KPKrol85/education-pr01-laurenenglish.git
+**Repozytorium:** https://github.com/KPKrol85/DS-education-pr01-LaurenEnglish.git
 
 Copyright © 2026 Kamil Król — KP_Code.
 Wszelkie prawa zastrzeżone.
@@ -30,7 +30,7 @@ pozostają zastrzeżone przez Właściciela praw.
 Na potrzeby niniejszej Licencji:
 
 - **Projekt** oznacza projekt o nazwie **Lauren English**, udostępniony
-  w repozytorium **https://github.com/KPKrol85/education-pr01-laurenenglish.git**, wraz z jego oryginalnym kodem
+  w repozytorium **https://github.com/KPKrol85/DS-education-pr01-LaurenEnglish.git**, wraz z jego oryginalnym kodem
   źródłowym, dokumentacją, strukturą, konfiguracją, interfejsem, układem
   wizualnym, tekstami, grafikami oraz innymi materiałami należącymi do
   Właściciela praw;
@@ -323,7 +323,7 @@ można kierować na adres:
 **Version 1.0**
 
 **Project:** Lauren English
-**Repository:** https://github.com/KPKrol85/education-pr01-laurenenglish.git
+**Repository:** https://github.com/KPKrol85/DS-education-pr01-LaurenEnglish.git
 
 Copyright © 2026 Kamil Król — KP_Code.
 All rights reserved.
@@ -349,7 +349,7 @@ Copyright Owner.
 For the purposes of this License:
 
 - **Project** means the project named **Lauren English**, made available
-  through **https://github.com/KPKrol85/education-pr01-laurenenglish.git**, together with its original source code,
+  through **https://github.com/KPKrol85/DS-education-pr01-LaurenEnglish.git**, together with its original source code,
   documentation, structure, configuration, interface, visual design, text,
   graphics, and other materials owned by the Copyright Owner;
 - **Copyright Owner** means Kamil Król, operating under the KP_Code brand,

@@ -10,7 +10,7 @@ Każda trasa jest samodzielnym dokumentem HTML. Wspólny shell, metadane i treś
 
 ### Wersja online
 
-[Otwórz Lauren English](https://education-pr01-laurenenglish.netlify.app/)
+[Otwórz Lauren English](https://ds-education-pr01-laurenenglish.netlify.app/)
 
 ### Kluczowe funkcje
 
@@ -254,7 +254,7 @@ Each route is a standalone HTML document. The shared shell, metadata, and data-b
 
 ### Live Version
 
-[Open Lauren English](https://education-pr01-laurenenglish.netlify.app/)
+[Open Lauren English](https://ds-education-pr01-laurenenglish.netlify.app/)
 
 ### Key Features
 

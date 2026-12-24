@@ -68,7 +68,7 @@
 
 ## SEO i routing
 
-- Potwierdź origin `https://education-pr01-laurenenglish.netlify.app` w `scripts/site-config.mjs`.
+- Potwierdź origin `https://ds-education-pr01-laurenenglish.netlify.app` w `scripts/site-config.mjs`.
 - Potwierdź, że canonical i `og:url` są identyczne na wszystkich sześciu stronach z `INDEXABLE_PAGES`: `index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html` i `contact.html`.
 - Potwierdź kanoniczny raster `assets/og/og.png` (`image/png`, `1200 × 630`) oraz odpowiedź HTTP `200`.
 - Potwierdź `noindex, nofollow` i brak canonical na wszystkich dokumentach z `UTILITY_PAGES`: `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html` i `cookies.html`.
