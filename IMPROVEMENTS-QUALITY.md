@@ -29,13 +29,9 @@ The Playwright suites already check journal persistence, keyboard navigation, ca
 
 ### IMP-QUALITY-03 — Separate weekly totals from consecutive activity days
 
-- **Affected area:** Journal calendar and statistics.
-- **Evidence:** `js/pages/progress-page.js:22-62`, `js/pages/progress-page.js:148-175`, `js/pages/progress-page.js:209-241`, `tests/e2e/progress-journal.spec.mjs:10-43`, `tests/e2e/progress-journal.spec.mjs:91-149`.
-- **Current implementation:** Weekly counts start on local Monday. The streak counts consecutive active days across tracks and weeks. The frozen-date retention case checks stored and exported entries without comparing these displayed statistics.
-- **Proposed improvement:** Use a fixed local Monday with Sunday grammar activity and Monday vocabulary activity.
-- **Expected quality value:** Detect a previous week's session leaking into current goal totals or a streak incorrectly restarting on Monday.
-- **Implementation scope:** Parameterize the journal date helper locally, retaining its current default. Seed only the two dates and use nonzero goals.
-- **Acceptance criteria:** Monday alone has `aria-current="date"`. Weekly totals show one vocabulary session and zero grammar sessions, while the streak shows two days. Removing Monday's only check-in reduces both vocabulary and the streak to zero.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added regression coverage confirming that Sunday activity stays out of the new week's totals while extending the consecutive activity streak, including removal of Monday's only check-in.
+- **Verification:** The focused journal test passed on desktop and mobile Chromium with clean runtime diagnostics. It failed as expected on desktop against temporary copies with leaked weekly totals or a streak restarted on Monday. The full E2E suite was not run.
 - **Impact:** Medium
 - **Effort:** Small
 

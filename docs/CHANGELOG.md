@@ -70,6 +70,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Build and Tooling
 
+- Added regression coverage for separating weekly journal totals from consecutive activity days across a calendar-week boundary.
 - Added regression coverage for navigation state and keyboard focus across desktop breakpoint transitions.
 - Published the MIT notices for the Vite `modulepreload` polyfill and extended the Vite build check to require all distributed license files.
 - Added regression coverage for journal recovery from malformed JSON and check-in persistence across reloads.

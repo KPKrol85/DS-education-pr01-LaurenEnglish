@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test as base } from "@playwright/test";
 
 import { DEFAULT_GOALS, STORAGE_KEY } from "../../js/data/progress.js";
 import { PROJECT_DISCLOSURE_COPY } from "../../scripts/shared-shell.mjs";
@@ -10,7 +10,11 @@ import {
 const FROZEN_TIMESTAMP = new Date(2026, 6, 26, 15, 30, 45).getTime();
 const TODAY_KEY = "2026-07-26";
 
-const freezeDate = (page) =>
+const test = base.extend({
+  frozenTimestamp: [FROZEN_TIMESTAMP, { option: true }],
+});
+
+const freezeDate = (page, frozenTimestamp) =>
   page.addInitScript((timestamp) => {
     const NativeDate = Date;
 
@@ -25,7 +29,7 @@ const freezeDate = (page) =>
     }
 
     globalThis.Date = FrozenDate;
-  }, FROZEN_TIMESTAMP);
+  }, frozenTimestamp);
 
 const seedProgress = (page, state) =>
   page.evaluate(
@@ -36,8 +40,8 @@ const seedProgress = (page, state) =>
 const openJournal = (page) =>
   page.goto("/progress.html", { waitUntil: "domcontentloaded" });
 
-test.beforeEach(async ({ page }) => {
-  await freezeDate(page);
+test.beforeEach(async ({ page, frozenTimestamp }) => {
+  await freezeDate(page, frozenTimestamp);
   await page.goto("/index.html", { waitUntil: "domcontentloaded" });
   await page.evaluate((key) => localStorage.removeItem(key), STORAGE_KEY);
 });
@@ -175,6 +179,62 @@ test("retains exactly the latest fourteen valid local dates across reload and ex
   await expect(page.getByRole("status")).toHaveText(
     "Wyeksportowano dane do pliku JSON.",
   );
+});
+
+test.describe("weekly boundary", () => {
+  const SUNDAY_KEY = "2026-07-26";
+  const MONDAY_KEY = "2026-07-27";
+
+  test.use({ frozenTimestamp: new Date(2026, 6, 27, 12).getTime() });
+
+  test("separates current weekly totals from consecutive activity days", async ({
+    page,
+  }) => {
+    await seedProgress(page, {
+      goals: { grammar: 2, speaking: 2, vocab: 3 },
+      checkIns: {
+        [SUNDAY_KEY]: { grammar: true },
+        [MONDAY_KEY]: { vocab: true },
+      },
+    });
+    const diagnostics = collectRuntimeDiagnostics(page);
+    await openJournal(page);
+
+    const statistic = (heading) =>
+      page.locator("[data-progress-stats] .progress-stat").filter({
+        has: page.getByRole("heading", { name: heading, exact: true }),
+      });
+    const vocabularyTotal = statistic("Słownictwo").locator(".card__text");
+    const grammarTotal = statistic("Gramatyka").locator(".card__text");
+    const streak = statistic("Seria nauki").locator(".progress-stat__value");
+
+    await expect(
+      page.locator('[data-progress-week] [aria-current="date"]'),
+    ).toHaveText(["Pn 27.07"]);
+    await expect(vocabularyTotal).toHaveText("1 z 3 sesji");
+    await expect(grammarTotal).toHaveText("0 z 2 sesji");
+    await expect(streak).toHaveText("2 dni");
+
+    const checkIn = page.getByRole("button", {
+      name: /Dzisiejsza sesja — Słownictwo/,
+    });
+    await expect(checkIn).toHaveAttribute("aria-pressed", "true");
+    await checkIn.click();
+    await expect(checkIn).toHaveAttribute("aria-pressed", "false");
+    await expect(vocabularyTotal).toHaveText("0 z 3 sesji");
+    await expect(grammarTotal).toHaveText("0 z 2 sesji");
+    await expect(streak).toHaveText("0 dni");
+
+    const persisted = await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key)),
+      STORAGE_KEY,
+    );
+    expect(persisted.checkIns).toEqual({
+      [SUNDAY_KEY]: { grammar: true },
+      [MONDAY_KEY]: { vocab: false },
+    });
+    expectCleanDiagnostics(diagnostics);
+  });
 });
 
 test("reset clears persisted data and restores the initial journal contract", async ({
