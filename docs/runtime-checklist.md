@@ -2,110 +2,110 @@
 
 ## Build
 
-- Odtwórz zatwierdzony graf zależności z `package-lock.json`: `npm ci`.
-- Utwórz kompletny output publikacyjny: `npm run build`.
-- Sprawdź dwanaście stron, haszowane bundle, zasoby i wykluczone ścieżki: `npm run check:vite`.
-- Sprawdź produkcyjny manifest, precache i Service Worker: `npm run check:pwa:vite`.
-- Sprawdź parity i semantykę wspólnego shellu: `npm run check:html`.
-- Sprawdź integralność publicznych treści i destinations: `npm run check:content`.
-- Sprawdź tokeny, selektory i kontrast obu motywów: `npm run check:css`.
-- Sprawdź routing, indeksowanie, metadane, JSON-LD, sitemapę i robots: `npm run check:seo`.
-- Po celowej zmianie UI odtwórz aktualne screenshoty manifestu: `npm run build:pwa-screenshots`.
-- Potwierdź, że `dist/` zawiera:
-  - wszystkie dokumenty z `ALL_PAGES` w `scripts/site-config.mjs`;
-  - dokładnie jeden haszowany bundle CSS i jeden JavaScript w `dist/build/`;
-  - wygenerowany `dist/service-worker.js`;
-  - `site.webmanifest`, `sitemap.xml`, `robots.txt`, `_redirects` i wymagane katalogi `dist/assets/`;
-  - screenshoty manifestu ze ścieżek `MANIFEST_SCREENSHOT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs).
-- Sprawdź, czy `dist/service-worker.js` nie zawiera placeholderów, a rewizja cache ma postać `<version z package.json>-<12 znaków fingerprintu>`.
-- Potwierdź, że `dist/` nie zawiera kanonicznych `css/`, `js/`, `scripts/`, `.vite-public/`, `assets/image-sources/`, lokalnej `.netlify/` ani raportów testowych.
-- `npm run check:pwa` sprawdza źródłowy kontrakt PWA na workerze generowanym w pamięci i nie zapisuje plików; jedynym fizycznie generowanym workerem jest `dist/service-worker.js`, sprawdzany przez `npm run check:pwa:vite`.
+- Reproduce the committed dependency graph from `package-lock.json`: `npm ci`.
+- Create the complete publish output: `npm run build`.
+- Check the twelve pages, hashed bundles, assets, and excluded paths: `npm run check:vite`.
+- Check the production manifest, precache, and Service Worker: `npm run check:pwa:vite`.
+- Check shared-shell parity and semantics: `npm run check:html`.
+- Check the integrity of public content and destinations: `npm run check:content`.
+- Check tokens, selectors, and contrast in both themes: `npm run check:css`.
+- Check routing, indexing, metadata, JSON-LD, the sitemap, and robots: `npm run check:seo`.
+- After an intentional UI change, recreate the current manifest screenshots: `npm run build:pwa-screenshots`.
+- Confirm that `dist/` contains:
+  - all documents from `ALL_PAGES` in `scripts/site-config.mjs`;
+  - exactly one hashed CSS bundle and one hashed JavaScript bundle in `dist/build/`;
+  - the generated `dist/service-worker.js`;
+  - `site.webmanifest`, `sitemap.xml`, `robots.txt`, `_redirects`, and the required `dist/assets/` directories;
+  - the manifest screenshots from the `MANIFEST_SCREENSHOT_PATHS` paths in [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs).
+- Check that `dist/service-worker.js` contains no placeholders and that the cache revision has the form `<version from package.json>-<12 fingerprint characters>`.
+- Confirm that `dist/` does not contain the canonical `css/`, `js/`, `scripts/`, `.vite-public/`, `assets/image-sources/`, the local `.netlify/`, or test reports.
+- `npm run check:pwa` checks the source PWA contract against a worker generated in memory and does not write files; the only physically generated worker is `dist/service-worker.js`, checked by `npm run check:pwa:vite`.
 
 ## Runtime assets
 
-- Otwórz każdy opublikowany dokument z `ALL_PAGES` w `scripts/site-config.mjs` (`index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html`, `contact.html`, `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html`, `cookies.html`) z serwera obsługującego `dist/` i w DevTools → Network upewnij się, że:
-  - dokument ładuje dokładnie jeden haszowany CSS i jeden moduł JavaScript z `/build/`; aktualne ścieżki należy odkrywać z outputu Vite, bez hardkodowania hashy;
-  - nie ma requestów do kanonicznych `/css/`, `/js/` ani wycofanego `/assets/build/`;
-  - współdzielone logo z `SITE.brandLogo.path` w [`scripts/site-config.mjs`](../scripts/site-config.mjs) zwraca HTTP 200 z MIME `image/svg+xml` i jest pobierane tylko raz mimo użycia w headerze i footerze;
-  - fonty z `FONT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs) ładują się jako `font/woff2`, bez odpowiedzi 404, duplikatów i zewnętrznych requestów; żaden plik z `/assets/fonts/` spoza `FONT_PATHS` nie jest requestowany, a jedyny preload wskazuje `SITE.headingFont.path` z [`scripts/site-config.mjs`](../scripts/site-config.mjs);
-  - manifest, obrazy, ikony i pozostałe zasoby z finalnego grafu zwracają właściwe statusy i MIME;
-  - konsola nie zawiera błędów modułów ani błędów ładowania zasobów.
+- Open every published document from `ALL_PAGES` in `scripts/site-config.mjs` (`index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html`, `contact.html`, `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html`, `cookies.html`) from a server that serves `dist/`, and in DevTools → Network make sure that:
+  - the document loads exactly one hashed CSS file and one JavaScript module from `/build/`; current paths must be discovered from the Vite output, without hard-coding hashes;
+  - there are no requests to the canonical `/css/` or `/js/`, or to the retired `/assets/build/`;
+  - the shared logo from `SITE.brandLogo.path` in [`scripts/site-config.mjs`](../scripts/site-config.mjs) returns HTTP 200 with the MIME type `image/svg+xml` and is fetched only once despite being used in both the header and the footer;
+  - the fonts from `FONT_PATHS` in [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs) load as `font/woff2`, without 404 responses, duplicates, or external requests; no `/assets/fonts/` file outside `FONT_PATHS` is requested, and the only preload points to `SITE.headingFont.path` from [`scripts/site-config.mjs`](../scripts/site-config.mjs);
+  - the manifest, images, icons, and remaining assets from the final graph return the correct statuses and MIME types;
+  - the console contains no module errors or asset-loading errors.
 
-## Lokalny development
+## Local development
 
-- Uruchom `npm run dev`; polecenie składa HTML, przygotowuje `.vite-public/` i startuje serwer Vite wyłącznie na `http://localhost:5173/`.
-- Potwierdź, że przypięty port (`strictPort`) zgłasza zajęty port błędem zamiast cichej zmiany adresu, a serwer pozostaje w foreground i zatrzymuje się po `Ctrl+C`.
-- Potwierdź, że serwowany jest kanoniczny root projektu, a nie `dist/`, oraz że nieznana ścieżka pozostaje prawdziwym `404` bez fallbacku SPA.
-- Zmień zwykłe źródło CSS/JS i potwierdź aktualizację w przeglądarce. Następnie zmień zależność assemblera (`scripts/shared-shell.mjs`, konfigurację strony, renderer lub kanoniczne dane) i potwierdź, że `npm run build:html` kończy się przed przeładowaniem.
-- Wymuś błąd assemblera wyłącznie w kontrolowanej lokalnej próbie: konsola serwera ma pokazać błąd, poprzedni wygenerowany HTML ma pozostać nienaruszony, a kolejna poprawna zmiana ma przywrócić workflow. Nie zostawiaj uszkodzonych źródeł.
-- Na porcie `5173` potwierdź wyrejestrowanie wyłącznie `/service-worker.js` oraz usunięcie wyłącznie cache `lauren-english-v*`; obce rejestracje i cache muszą pozostać.
+- Run `npm run dev`; the command assembles HTML, prepares `.vite-public/`, and starts the Vite server only at `http://localhost:5173/`.
+- Confirm that the pinned port (`strictPort`) reports an occupied port as an error instead of silently changing the address, and that the server stays in the foreground and stops on `Ctrl+C`.
+- Confirm that the canonical project root is served, not `dist/`, and that an unknown path remains a real `404` without an SPA fallback.
+- Change a regular CSS/JS source and confirm the update in the browser. Then change an assembler dependency (`scripts/shared-shell.mjs`, the page configuration, a renderer, or canonical data) and confirm that `npm run build:html` finishes before the reload.
+- Force an assembler error only in a controlled local trial: the server console must show the error, the previously generated HTML must remain intact, and the next valid change must restore the workflow. Do not leave broken sources behind.
+- On port `5173`, confirm that only `/service-worker.js` is unregistered and only `lauren-english-v*` caches are removed; unrelated registrations and caches must remain.
 
 ## Responsive smoke test
 
-- Sprawdź wszystkie opublikowane dokumenty z `ALL_PAGES` przy szerokości desktopowej i mobilnej.
-- Potwierdź, że przy szerokościach 320, 390, 768, 1024 i 1440 px nagłówki Literata z polskimi znakami nie powodują nowych przesunięć, nakładania treści ani poziomego overflow.
+- Check all published documents from `ALL_PAGES` at desktop and mobile widths.
+- Confirm that at widths of 320, 390, 768, 1024, and 1440 px, Literata headings with Polish characters cause no new shifts, content overlap, or horizontal overflow.
 
 ## Project Disclosure
 
-- Na stronach ze wspólną stopką sprawdź, czy pod logo i nazwą marki znajduje się jeden akapit z tym samym komunikatem co w dialogu. Potwierdź jego czytelność na desktopie i telefonie w jasnym i ciemnym motywie oraz po zamknięciu dialogu.
-- W świeżym kontekście przeglądarki potwierdź otwarcie dialogu „Informacja o projekcie” na trasach z `PROJECT_DISCLOSURE.eligiblePaths` w [`scripts/site-config.mjs`](../scripts/site-config.mjs), także pod `/` jako aliasem `/index.html`. Na trasach z `UTILITY_PAGES` dialog ma pozostać zamknięty również bez zapisanego potwierdzenia.
-- Na desktopie i urządzeniu mobilnym potwierdź, że modal ma dostępną nazwę i opis oraz odnośniki do polityki prywatności, regulaminu i kontaktu. Po otwarciu fokus ma trafić na „Przejdź do strony”, a `Tab` i `Shift+Tab` mają pozostawać w obrębie dialogu. Sprawdź blokadę przewijania strony w tle oraz to, że `Escape` i kliknięcie tła nie zamykają dialogu.
-- Wybierz „Przejdź do strony” i potwierdź zamknięcie dialogu, odblokowanie przewijania oraz zapis wartości `2` pod kluczem `laurenEnglishProjectDisclosure` w `localStorage`. Sprawdź, że dialog pozostaje zamknięty po odświeżeniu i po przejściu na inną objętą nim trasę w tym samym originie. Usuń wpis lub ustaw starszą wersję i potwierdź ponowne otwarcie dialogu na objętej nim trasie.
-- W świeżym kontekście z niedostępnym `localStorage` sprawdź, czy dialog nadal się otwiera, a przycisk go zamyka i przywraca przewijanie strony. Po odświeżeniu dialog może pojawić się ponownie, ponieważ potwierdzenie nie zostało zapisane trwale.
+- On pages with the shared footer, check that a single paragraph with the same message as the dialog appears below the logo and brand name. Confirm that it is readable on desktop and phone, in the light and dark themes, and after the dialog is closed.
+- In a fresh browser context, confirm that the “Informacja o projekcie” (Project Disclosure) dialog opens on the routes from `PROJECT_DISCLOSURE.eligiblePaths` in [`scripts/site-config.mjs`](../scripts/site-config.mjs), including `/` as an alias of `/index.html`. On routes from `UTILITY_PAGES`, the dialog must remain closed even without a stored acknowledgment.
+- On desktop and on a mobile device, confirm that the modal has an accessible name and description and links to the privacy policy, terms, and contact page. When the dialog opens, focus must move to “Przejdź do strony” (Continue to site), and `Tab` and `Shift+Tab` must stay within the dialog. Check that background page scrolling is locked and that `Escape` and clicking the backdrop do not close the dialog.
+- Select “Przejdź do strony” and confirm that the dialog closes, scrolling is unlocked, and the value `2` is stored under the `laurenEnglishProjectDisclosure` key in `localStorage`. Check that the dialog remains closed after a reload and after navigating to another eligible route on the same origin. Remove the entry or set an older version and confirm that the dialog opens again on an eligible route.
+- In a fresh context with `localStorage` unavailable, check that the dialog still opens and that the button closes it and restores page scrolling. After a reload, the dialog may appear again because the acknowledgment was not stored persistently.
 
 ## Playwright E2E
 
-- Odtwórz zatwierdzony graf zależności z `package-lock.json`: `npm ci`.
-- Zainstaluj Chromium: `npx playwright install chromium`.
-- Uruchom pełny zestaw przez `npm run test:e2e`; współdzielony serwer Playwrighta wykona `npm run build` i poda wyłącznie `dist/` przez Vite preview na porcie `4173`.
-- W razie potrzeby uruchom osobno `npm run test:e2e:smoke`, `npm run test:e2e:interactions`, `npm run test:e2e:theme` lub `npm run test:e2e:responsive`; mapowania muszą pozostać zgodne z `package.json`.
-- Routing i metadane uruchom przez `npm run test:e2e:seo`; trasy z `INDEXABLE_PAGES` i wymagane zasoby muszą zwracać `200`, a nieznane ścieżki prawdziwy HTTP `404` bez fallbacku SPA.
-- Testy dialogu uruchom przez `npm run test:e2e -- tests/e2e/project-disclosure.spec.mjs`. Ten zestaw zaczyna z pustym stanem, a domyślna konfiguracja Playwright zapisuje potwierdzenie bieżącej wersji przed uruchomieniem testu.
-- Lifecycle i offline uruchom przez `npm run test:e2e:pwa`; izolowany kontrakt Vite PWA pozostaje dostępny jako `npm run test:e2e:pwa:vite` na porcie `4274`. Oba zestawy jawnie włączają Service Workery.
-- Widoki bazowe to Chromium desktop `1440 × 900` oraz mobile `390 × 844`; responsive suite dodatkowo sprawdza szerokości 320, 768 i 1024 px.
-- Raport HTML otwórz przez `npm run test:e2e:report`; lokalne `playwright-report/`, `test-results/` i `blob-report/` pozostają poza Git.
-- Zwykłe E2E używa izolowanych kontekstów i blokuje Service Workery, aby nie korzystać ze starego cache ani zapisanego stanu; tylko zakres PWA przełącza `serviceWorkers` na `allow`.
+- Reproduce the committed dependency graph from `package-lock.json`: `npm ci`.
+- Install Chromium: `npx playwright install chromium`.
+- Run the complete suite with `npm run test:e2e`; the shared Playwright server runs `npm run build` and serves only `dist/` through Vite preview on port `4173`.
+- If needed, run `npm run test:e2e:smoke`, `npm run test:e2e:interactions`, `npm run test:e2e:theme`, or `npm run test:e2e:responsive` separately; the mappings must remain consistent with `package.json`.
+- Run the routing and metadata tests with `npm run test:e2e:seo`; routes from `INDEXABLE_PAGES` and required assets must return `200`, and unknown paths must return a real HTTP `404` without an SPA fallback.
+- Run the dialog tests with `npm run test:e2e -- tests/e2e/project-disclosure.spec.mjs`. This suite starts with empty state, while the default Playwright configuration stores the acknowledgment of the current version before a test runs.
+- Run the lifecycle and offline tests with `npm run test:e2e:pwa`; the isolated Vite PWA contract remains available as `npm run test:e2e:pwa:vite` on port `4274`. Both suites explicitly enable Service Workers.
+- The base viewports are Chromium desktop `1440 × 900` and mobile `390 × 844`; the responsive suite additionally checks widths of 320, 768, and 1024 px.
+- Open the HTML report with `npm run test:e2e:report`; the local `playwright-report/`, `test-results/`, and `blob-report/` remain outside Git.
+- Regular E2E runs use isolated contexts and block Service Workers to avoid using stale caches or stored state; only the PWA scope switches `serviceWorkers` to `allow`.
 
-## SEO i routing
+## SEO and routing
 
-- Potwierdź origin `https://ds-education-pr01-laurenenglish.netlify.app` w `scripts/site-config.mjs`.
-- Potwierdź, że canonical i `og:url` są identyczne na wszystkich sześciu stronach z `INDEXABLE_PAGES`: `index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html` i `contact.html`.
-- Potwierdź kanoniczny raster `assets/og/og.png` (`image/png`, `1200 × 630`) oraz odpowiedź HTTP `200`.
-- Potwierdź `noindex, nofollow` i brak canonical na wszystkich dokumentach z `UTILITY_PAGES`: `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html` i `cookies.html`.
-- Sprawdź spójność opisów z treścią każdej strony, w tym przykładowy charakter oferty, lokalny dziennik i kontakt z autorem. Potwierdź zgodność tytułu dokumentu potwierdzenia z jego głównym nagłówkiem.
-- Potwierdź, że `sitemap.xml` zawiera wyłącznie sześć tras z `INDEXABLE_PAGES`, bez niezweryfikowanych `lastmod`.
-- Potwierdź pojedynczy wpis `Sitemap:` w `robots.txt`. W `dist/_redirects` sprawdź siedem reguł HTTP 301 dla dawnych polskich adresów, rewrite HTTP 200 z `/thank-you` na `/thank-you.html` i brak reguł catch-all.
+- Confirm the origin `https://ds-education-pr01-laurenenglish.netlify.app` in `scripts/site-config.mjs`.
+- Confirm that the canonical link and `og:url` are identical on all six pages from `INDEXABLE_PAGES`: `index.html`, `services.html`, `packages.html`, `materials.html`, `progress.html`, and `contact.html`.
+- Confirm the canonical raster image `assets/og/og.png` (`image/png`, `1200 × 630`) and its HTTP `200` response.
+- Confirm `noindex, nofollow` and the absence of a canonical link on all documents from `UTILITY_PAGES`: `404.html`, `offline.html`, `thank-you.html`, `privacy.html`, `terms.html`, and `cookies.html`.
+- Check that descriptions are consistent with the content of each page, including the sample nature of the offer, the browser-local journal, and contact with the author. Confirm that the title of the confirmation document matches its main heading.
+- Confirm that `sitemap.xml` contains only the six routes from `INDEXABLE_PAGES`, without unverified `lastmod` values.
+- Confirm a single `Sitemap:` entry in `robots.txt`. In `dist/_redirects`, check the seven HTTP 301 rules for the former Polish URLs, the HTTP 200 rewrite from `/thank-you` to `/thank-you.html`, and the absence of catch-all rules.
 
-## Service Worker i offline
+## Service Worker and offline
 
-- `npm run build:sw:vite`, wywoływane przez `npm run build`, generuje `dist/service-worker.js` dopiero po odkryciu finalnych assetów w `dist/build/`. Precache musi dokładnie łączyć `PUBLISHED_DOCUMENT_PATHS`, odkryte haszowane assety runtime i `STATIC_PRECACHE_PATHS`, bez ścieżek źródłowych lub developerskich.
-- Oczekuj jednego bieżącego cache `lauren-english-v<version>-<fingerprint>`. Identyczne wejścia nie zmieniają rewizji; zmiana szablonu, konfiguracji lub treści precache zmienia fingerprint.
-- Instalacja jest atomowa z perspektywy aktywnego workera: `skipWaiting` następuje dopiero po pełnym precache, a błąd usuwa niekompletny nowy cache. Aktywacja przejmuje klientów i usuwa wyłącznie starsze cache zaczynające się od `lauren-english-v`; inne cache originu muszą pozostać.
-- Online wszystkie trasy z `PUBLISHED_DOCUMENT_PATHS`, wyprowadzone z `ALL_PAGES`, działają network-first. Tylko pełna, nieprzekierowana odpowiedź HTML `200` znanej trasy może odświeżyć jej wpis. Nieznana trasa online pozostaje realnym `404` i nie jest zapisywana.
-- Offline każdy znany opublikowany dokument korzysta ze swojej kopii precache. Inna nawigacja pokazuje `offline.html`; nie używaj homepage jako fallbacku.
-- Statyczne cache-first dotyczy jawnych assetów finalnego precache: haszowanych bundli Vite oraz `STATIC_PRECACHE_PATHS` z [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs), obejmujących m.in. lokalne fonty, ikony instalacyjne i skrótów, współdzielone logo oraz wszystkich kandydatów obrazów treści z `CONTENT_IMAGE_PATHS` w [`scripts/image-config.mjs`](../scripts/image-config.mjs). Screenshoty manifestu, kanoniczne `/css/` i `/js/`, `.vite-public/`, `assets/image-sources/` i wycofane `assets/build/` nie są precachowane. Zapisywane są tylko same-origin żądania `GET` HTTP(S) z pełną odpowiedzią `200`; query string jest normalizowany do jednej ścieżki. Nie zapisuj `206`, 4xx/5xx, redirectów, opaque, cross-origin ani innych metod.
+- `npm run build:sw:vite`, called by `npm run build`, generates `dist/service-worker.js` only after the final assets in `dist/build/` have been discovered. The precache must combine exactly `PUBLISHED_DOCUMENT_PATHS`, the discovered hashed runtime assets, and `STATIC_PRECACHE_PATHS`, without source or development paths.
+- Expect one current `lauren-english-v<version>-<fingerprint>` cache. Identical inputs do not change the revision; a change to the template, configuration, or precache content changes the fingerprint.
+- Installation is atomic from the perspective of the active worker: `skipWaiting` runs only after the precache is complete, and an error removes the incomplete new cache. Activation claims clients and removes only older caches whose names start with `lauren-english-v`; other caches on the origin must remain.
+- Online, all routes from `PUBLISHED_DOCUMENT_PATHS`, derived from `ALL_PAGES`, are network-first. Only a complete, non-redirected HTML `200` response for a known route may refresh its entry. An unknown route remains a real `404` online and is not stored.
+- Offline, every known published document uses its own precached copy. Any other navigation shows `offline.html`; do not use the homepage as a fallback.
+- Static cache-first handling applies to the explicit assets of the final precache: the hashed Vite bundles and `STATIC_PRECACHE_PATHS` from [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs), which include local fonts, installation and shortcut icons, the shared logo, and all content image candidates from `CONTENT_IMAGE_PATHS` in [`scripts/image-config.mjs`](../scripts/image-config.mjs), among others. Manifest screenshots, the canonical `/css/` and `/js/`, `.vite-public/`, `assets/image-sources/`, and the retired `assets/build/` are not precached. Only same-origin HTTP(S) `GET` requests with a complete `200` response are stored; the query string is normalized to a single path. Do not store `206`, 4xx/5xx, redirected, opaque, or cross-origin responses, or responses to any other methods.
 
-## Manifest i krytyczne zasoby
+## Manifest and critical assets
 
-- `/site.webmanifest` musi zwrócić `application/manifest+json` i odpowiadać źródłowemu [`site.webmanifest`](../site.webmanifest). Wymagane pola, skróty, ikony instalacyjne i screenshoty definiują ten plik oraz `MANIFEST_ICON_PATHS`, `SHORTCUT_ICON_PATHS` i `MANIFEST_SCREENSHOT_PATHS` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs); ich zgodność sprawdzają `npm run check:pwa` dla źródeł i `npm run check:pwa:vite` dla `dist/`. Wszystkie trasy skrótów i assety manifestu muszą zwracać `200`, a rozmiary i MIME muszą odpowiadać deklaracjom.
-- Nie deklaruj `maskable`, dopóki osobna ikona nie ma zweryfikowanej strefy bezpiecznej.
-- Kontrakt hero strony głównej definiuje wpis `homepage-hero` w `CONTENT_IMAGE_ASSETS` ([`scripts/image-config.mjs`](../scripts/image-config.mjs)): fallback JPEG, szerokości kandydatów, `sizes` i proporcje. `npm run check:pwa` bez zapisu sprawdza zgodność markupu `<picture>` z rejestrem (kolejność źródeł z `MODERN_IMAGE_FORMATS`, `srcset`, `sizes`, wymiary, `loading="eager"`, `fetchpriority="high"`) oraz pliki i budżety obrazów; workflow obrazów opisuje README w sekcji [Obrazy](../README.md#obrazy).
-- Na serwerze obsługującym `dist/` sprawdź hero przy szerokości desktopowej i mobilnej w DevTools → Network: przeglądarka pobiera dokładnie jeden kandydat z zestawu `homepage-hero` (por. `currentSrc` obrazu), w pierwszym obsługiwanym formacie z `<picture>` i w szerokości dopasowanej do viewportu, bez pobierania pozostałych kandydatów. Request ma wysoki priorytet i nie jest odroczony, a załadowanie obrazu nie powoduje przesunięcia layoutu.
-- Liczba requestów oraz rozmiary transferu fontów i wybranego kandydata hero muszą mieścić się w `CRITICAL_ASSET_BUDGET` w [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs). Produkcyjny request graph musi zawierać jeden haszowany CSS i jeden JavaScript z `/build/`, bez requestów do `/css/`, `/js/`, `assets/build/`, zewnętrznych fontów lub duplikatów.
+- `/site.webmanifest` must return `application/manifest+json` and match the source [`site.webmanifest`](../site.webmanifest). The required fields, shortcuts, installation icons, and screenshots are defined by that file and by `MANIFEST_ICON_PATHS`, `SHORTCUT_ICON_PATHS`, and `MANIFEST_SCREENSHOT_PATHS` in [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs); their consistency is checked by `npm run check:pwa` for the sources and by `npm run check:pwa:vite` for `dist/`. All shortcut routes and manifest assets must return `200`, and their dimensions and MIME types must match the declarations.
+- Do not declare `maskable` until a separate icon has a verified safe zone.
+- The homepage hero contract is defined by the `homepage-hero` entry in `CONTENT_IMAGE_ASSETS` ([`scripts/image-config.mjs`](../scripts/image-config.mjs)): JPEG fallback, candidate widths, `sizes`, and aspect ratio. Without writing files, `npm run check:pwa` checks that the `<picture>` markup matches the registry (source order from `MODERN_IMAGE_FORMATS`, `srcset`, `sizes`, dimensions, `loading="eager"`, `fetchpriority="high"`) and checks the image files and budgets; the image workflow is described in the [Images](../README.md#images) section of the README.
+- On a server that serves `dist/`, check the hero at desktop and mobile widths in DevTools → Network: the browser fetches exactly one candidate from the `homepage-hero` set (cf. the image's `currentSrc`), in the first supported format from `<picture>` and at a width matched to the viewport, without fetching the other candidates. The request has high priority and is not deferred, and loading the image causes no layout shift.
+- The number of requests and the transfer sizes of the fonts and the selected hero candidate must stay within `CRITICAL_ASSET_BUDGET` in [`scripts/pwa-config.mjs`](../scripts/pwa-config.mjs). The production request graph must contain one hashed CSS file and one JavaScript file from `/build/`, without requests to `/css/`, `/js/`, or `assets/build/`, external fonts, or duplicates.
 
 ## Netlify
 
-- Potwierdź, że rootowy [`netlify.toml`](../netlify.toml) definiuje komendę buildu i katalog publikacji zgodnie z sekcją [Wdrożenie](../README.md#wdrożenie) w README i nie duplikuje reguł z `_redirects`.
-- Publikuj wyłącznie zgodnie z modelem wdrożenia z sekcji [Wdrożenie](../README.md#wdrożenie) w README. Zakres automatycznej weryfikacji opisuje sekcja [Ciągła integracja](../README.md#ciągła-integracja), a jej kroki definiuje [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
-- `.netlify/` pozostaje lokalne i ignorowane; nie zapisuj w śledzonej konfiguracji identyfikatorów witryny, tokenów, credentials ani metadanych linkowania.
-- Przed publikacją potwierdź kompletność `dist/` według sekcji [Build](#build), w tym pozytywne wyniki `npm run check:vite` i `npm run check:pwa:vite`.
-- Potwierdź, że `dist/contact.html` zachowuje `data-netlify="true"`, honeypot `bot-field`, ukryte `form-name` i action `/thank-you.html`.
-- Nie publikuj rootowych źródeł, `.vite-public/`, `assets/image-sources/`, lokalnej konfiguracji, testów ani raportów przeglądarkowych.
+- Confirm that the root [`netlify.toml`](../netlify.toml) defines the build command and publish directory in accordance with the [Deployment](../README.md#deployment) section of the README and does not duplicate rules from `_redirects`.
+- Publish only in accordance with the deployment model in the [Deployment](../README.md#deployment) section of the README. The scope of automated verification is described in the [Continuous integration](../README.md#continuous-integration) section, and its steps are defined by [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+- `.netlify/` remains local and ignored; do not store site identifiers, tokens, credentials, or linking metadata in tracked configuration.
+- Before publishing, confirm that `dist/` is complete according to the [Build](#build) section, including passing results from `npm run check:vite` and `npm run check:pwa:vite`.
+- Confirm that `dist/contact.html` retains `data-netlify="true"`, the `bot-field` honeypot, the hidden `form-name`, and the `/thank-you.html` action.
+- Do not publish root sources, `.vite-public/`, `assets/image-sources/`, local configuration, tests, or browser reports.
 
-## Manualna kontrola po wdrożeniu
+## Manual post-deployment check
 
-- W bezpiecznym kontekście HTTPS otwórz DevTools → Application → Service Workers i potwierdź aktywny `/service-worker.js`, właściwy scope `/` oraz kontrolę strony po odświeżeniu.
-- Kliknij **Update**, odśwież i potwierdź, że po aktywacji pozostaje jeden cache `lauren-english-v*`; cache o innej nazwie testowej nie może zostać usunięty.
-- Przy połączeniu online potwierdź `200` wszystkich tras z `PUBLISHED_DOCUMENT_PATHS` i prawdziwy `404` dla nieznanej trasy. Sprawdź siedem przekierowań HTTP 301 i rewrite HTTP 200 dla `/thank-you`. Następnie włącz Offline i sprawdź opublikowane dokumenty oraz osobny fallback nieznanej trasy.
-- W Network potwierdź jeden haszowany CSS i JavaScript z `/build/`, budżety z `CRITICAL_ASSET_BUDGET`, fonty wyłącznie z `FONT_PATHS`, brak requestów `/css/`, `/js/` i `/assets/build/` oraz brak błędów konsoli, strony i zasobów.
-- Nie deklaruj zweryfikowanego browser install prompt na podstawie samych testów localhost; lokalnie potwierdzane są manifest, ikony, bezpieczny kontekst, rejestracja, aktywacja, kontrola i cache.
+- In a secure HTTPS context, open DevTools → Application → Service Workers and confirm an active `/service-worker.js`, the correct `/` scope, and control of the page after a reload.
+- Click **Update**, reload, and confirm that a single `lauren-english-v*` cache remains after activation; a cache with a different test name must not be removed.
+- While online, confirm `200` for all routes from `PUBLISHED_DOCUMENT_PATHS` and a real `404` for an unknown route. Check the seven HTTP 301 redirects and the HTTP 200 rewrite for `/thank-you`. Then enable Offline and check the published documents and the separate fallback for an unknown route.
+- In Network, confirm one hashed CSS file and one JavaScript file from `/build/`, the budgets from `CRITICAL_ASSET_BUDGET`, fonts only from `FONT_PATHS`, no requests to `/css/`, `/js/`, or `/assets/build/`, and no console, page, or asset errors.
+- Do not claim a verified browser install prompt based on localhost tests alone; the manifest, icons, secure context, registration, activation, control, and cache are confirmed locally.

@@ -1,59 +1,59 @@
 # CSS Architecture (token-first)
 
-## Warstwy i odpowiedzialności
+## Layers and responsibilities
 
-- **tokens/** – design tokens (CSS variables), bez selektorów komponentów.
-- **base/** – reset, globalne style elementów, bazowa typografia.
-- **utilities/** – krótkie klasy pomocnicze `.u-*` bez kontekstu.
-- **components/** – komponenty wielokrotnego użytku (np. `btn`, `card`, `form`, `tabs`).
-- **sections/** – sekcje strony (np. `hero`, `services`, `materials`, `footer`).
-- **pages/** – wyjątki specyficzne dla pojedynczej podstrony (tylko gdy potrzebne).
+- **tokens/** – design tokens (CSS variables), without component selectors.
+- **base/** – reset, global element styles, and base typography.
+- **utilities/** – short, context-free `.u-*` helper classes.
+- **components/** – reusable components (e.g. `button`, `card`, `form`, `tabs`).
+- **sections/** – page sections (e.g. `hero`, `services`, `materials`, `footer`).
+- **pages/** – exceptions specific to a single page (only when needed).
 
-## Kolejność importów w entry
+## Import order in the entry file
 
 `tokens → base → utilities → components → sections → pages`
 
 ## Naming conventions
 
-- **BEM dla komponentów:** `.component__part`, `.component--variant`.
-- **Stany:** `.is-active`, `.is-open`, `.is-disabled`.
-- **Utilities:** prefiks `.u-` (np. `.u-flow`).
-- **Zakaz:** głębokiego zagnieżdżania typu `.header .nav .btn` (utrzymuj niską specyficzność).
+- **BEM for components:** `.component__part`, `.component--variant`.
+- **States:** `.is-active`, `.is-open`, `.is-disabled`.
+- **Utilities:** `.u-` prefix (e.g. `.u-flow`).
+- **Prohibited:** deep nesting such as `.header .nav .button` (keep specificity low).
 
 ## Variant rules
 
-- Warianty tylko przez modyfikatory `--variant` lub data-attr (jeśli istnieje wzorzec).
-- Nie duplikuj komponentów jako osobnych klas typu `buttonPrimary2`.
+- Define variants only through `--variant` modifiers or data attributes (if such a pattern exists).
+- Do not duplicate components as separate classes such as `buttonPrimary2`.
 
 ## Minimal rules for future changes
 
-- **Nowe sekcje →** `sections/`.
-- **Nowe UI reużywalne →** `components/`.
-- **Krótkie helpery →** `utilities/`.
-- **Nowe tokeny →** `tokens/` (z krótkim uzasadnieniem w opisie zmiany).
+- **New sections →** `sections/`.
+- **New reusable UI →** `components/`.
+- **Short helpers →** `utilities/`.
+- **New tokens →** `tokens/` (with a brief rationale in the change description).
 
 ## Responsive layout baseline
 
-- Wspólne miary kontenera, szerokiego headera i czytelnej treści są tokenami `--layout-*` oraz `--content-measure*`.
-- Pełna, ośmioelementowa nawigacja desktopowa włącza się od `1280px`; poniżej tej szerokości działa dostępny drawer, aby etykiety i akcje headera nie były ściskane ani zawijane.
-- Siatki używają `minmax(0, 1fr)`, a komponenty o szerokiej treści wewnętrznej muszą ograniczać własny rozmiar zamiast rozszerzać dokument.
+- Shared container, wide-header, and readable-content measures are defined as `--layout-*` and `--content-measure*` tokens.
+- The full eight-item desktop navigation is enabled from `1280px`; below this width, the accessible drawer is used so that header labels and actions are neither compressed nor wrapped.
+- Grids use `minmax(0, 1fr)`, and components with wide internal content must constrain their own size instead of expanding the document.
 
-## Notatki praktyczne
+## Practical notes
 
-- Projekt posiada już klasę `.container` (utilities) – traktuj ją jako aktualny helper layoutu, bez duplikowania `.u-container`.
-- Utilities i komponenty powinny korzystać z tokenów (`var(--...)`) zamiast twardych wartości.
-- Kanoniczne klasy dostępności to `.sr-only` i `.skip-link`; nie twórz równoległych aliasów utilities.
-- `base/typography.css` pozostaje udokumentowanym punktem rozszerzenia skali typograficznej, a `components/tabs.css` opisuje współdzielenie wzorców `.filters` i `.pill--filter`.
+- The project already has a `.container` class (utilities) – treat it as the current layout helper, without duplicating it as `.u-container`.
+- Utilities and components should use tokens (`var(--...)`) instead of hard-coded values.
+- The canonical accessibility classes are `.sr-only` and `.skip-link`; do not create parallel utility aliases.
+- `base/typography.css` remains a documented extension point for the typographic scale, and `components/tabs.css` describes the shared use of the `.filters` and `.pill--filter` patterns.
 
-## Semantyczne role motywu
+## Semantic theme roles
 
-Tokeny obejmują powierzchnie hero i overlay, półprzezroczysty header, tekst na kolorze głównym, granice kontrolek, powierzchnie interaktywne i wyłączone, status sukcesu, dostęp premium oraz dwukolorowy focus ring. Każda z tych ról ma jawną wartość light i dark w `tokens/tokens.css`.
+Tokens cover hero and overlay surfaces, the translucent header, text on the primary color, control borders, interactive and disabled surfaces, success status, premium access, and the two-color focus ring. Each of these roles has an explicit light and dark value in `tokens/tokens.css`.
 
-Kolory surowe poza warstwą tokenów nie są obecnie potrzebne. Lokalnymi wyjątkami liczbowymi pozostają wyłącznie wartości zależne od geometrii konkretnego komponentu, między innymi maksymalne szerokości kontenera, hero i tabeli postępów, szerokość drawer oraz wymiary drobnych ikon.
+Raw colors outside the token layer are not currently needed. The only remaining local numeric exceptions are values that depend on the geometry of a specific component, including the maximum width of the hero, the minimum width of the progress table, the drawer width, and the dimensions of small icons.
 
-Użycia `!important` są ograniczone do wymuszenia atrybutu `[hidden]` oraz globalnego wyłączenia ruchu w `prefers-reduced-motion`; te przypadki celowo wygrywają z regułami komponentów.
+`!important` is limited to enforcing the `[hidden]` attribute and globally disabling motion under `prefers-reduced-motion`; these cases intentionally override component rules.
 
-Weryfikacja:
+Verification:
 
 ```powershell
 npm run check:css
