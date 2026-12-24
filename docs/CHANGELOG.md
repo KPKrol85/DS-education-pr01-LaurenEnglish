@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Clarified the collapsed and expanded states of FAQ items with a disclosure indicator and an emphasized open item, and unified answer typography, measure, and alignment across the homepage and Packages page.
 - Prevented the contact form's enquiry topic selector from widening the page beyond 320px viewports by constraining shared form fields to their container.
 - Aligned the homepage contact FAQ and CTA with the broader enquiry scope, corrected the homepage hero alternative text, and removed a package availability claim from the web app manifest.
 - Unified materials catalogue filter and card labels in Polish, aligned the Services page metadata with the displayed service name, and removed a reference to nonexistent prices from the homepage FAQ.

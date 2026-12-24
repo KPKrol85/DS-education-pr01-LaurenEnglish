@@ -1,4 +1,7 @@
 .accordion {
+  --accordion-inline: var(--space-md);
+  --accordion-indicator-size: 28px;
+
   display: grid;
   gap: var(--space-sm);
 }
@@ -9,25 +12,73 @@
   background: var(--color-surface);
 }
 
+/* `is-open` is set only by JavaScript, so the no-JavaScript view stays neutral. */
+.accordion__item:has(> .accordion__panel.is-open) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-soft);
+}
+
 .accordion__title {
   margin: 0;
   font-size: var(--text-md);
 }
 
 .accordion__trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-md);
   width: 100%;
   min-height: var(--control-min-size);
   text-align: left;
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--accordion-inline);
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
+  color: var(--color-text);
   font-weight: 600;
   font-size: var(--text-2sm);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Decorative disclosure indicator: both layers share an implicit second column,
+   which exists only for enabled triggers and never overlaps the question. */
+.accordion__trigger:enabled::before,
+.accordion__trigger:enabled::after {
+  grid-area: 1 / 2;
+  place-self: center;
+  content: "";
+}
+
+.accordion__trigger:enabled::before {
+  width: var(--accordion-indicator-size);
+  height: var(--accordion-indicator-size);
+  border: var(--size-1px) solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-interactive-surface);
+}
+
+.accordion__trigger:enabled::after {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--transition-fast);
 }
 
 .accordion__trigger[aria-expanded="true"] {
   border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.accordion__trigger[aria-expanded="true"]:enabled::before {
+  background: var(--color-primary);
+}
+
+.accordion__trigger[aria-expanded="true"]:enabled::after {
+  border-color: var(--color-text-on-primary);
+  transform: translateY(25%) rotate(225deg);
 }
 
 .accordion__trigger:hover:not(:disabled) {
@@ -39,18 +90,21 @@
   color: var(--color-disabled-text);
 }
 
+/* Packages panels contain plain text, so the panel owns the answer style. */
 .accordion__panel {
-  padding: 0 var(--space-lg) var(--space-md);
-  color: var(--color-text-muted);
   display: block;
+  max-width: calc(
+    var(--content-measure-narrow) + var(--accordion-inline) +
+      var(--accordion-inline)
+  );
+  padding: var(--space-xs) var(--accordion-inline) var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-2sm);
+  line-height: var(--line-height-relaxed);
 }
 
 .accordion__answer {
-  max-width: var(--content-measure-narrow);
   margin: 0;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-  font-size: var(--text-2sm);
 }
 
 .accordion__panel.is-open {
@@ -59,4 +113,10 @@
 
 .accordion__panel[hidden] {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion__trigger:enabled::after {
+    transition: none;
+  }
 }

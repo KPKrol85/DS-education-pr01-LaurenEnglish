@@ -15,18 +15,9 @@ The main opportunities concern details that this base does not yet cover: the vi
 
 ### IMP-UI-01 — Show the expanded and collapsed state of FAQ items
 
-- **Affected area:** Shared accordion component on the homepage and Packages page.
-- **Evidence:** `css/components/accordion.css:6-62`; `js/modules/accordion.js:11-16`; `index.html:518-534`; `packages.html:255-264`; `scripts/check-public-content.mjs:289-290,411,471`
-- **Current state:** Triggers contain only the question text. A collapsed item renders as an outlined rounded box without an icon, so it resembles a text field. State is exposed through `aria-expanded`, but the only visual cue is the panel itself. Answers also differ between pages: 15px text limited to 32rem on the homepage, and 16px text across the full panel width on Packages. Answer text starts 8px to the right of the question.
-- **Proposed improvement:** Add a decorative indicator at the inline end of each trigger that changes with `aria-expanded`, and apply one answer style and one inline edge to both pages. The CSS chevron used by the catalogue selects is a suitable visual precedent.
-- **Expected value:** Items are recognizable as expandable before interaction, and both FAQ sections look like the same component.
-- **Implementation scope:** `css/components/accordion.css`. Preserve markup, accessible names, ARIA state, keyboard behavior, corner radii, and the no-JavaScript presentation with disabled triggers. The content validator expects plain text inside Packages panels, so unify the answer style through the panel or update the validator in the same task.
-- **Acceptance criteria:**
-  - Every enabled trigger shows an indicator whose collapsed and expanded forms differ in both themes.
-  - The indicator does not change the trigger's accessible name and does not overlap wrapped questions at 320px.
-  - Answers on both pages share the same font size, maximum line length, and inline start edge as their question.
-  - Indicator motion is disabled under `prefers-reduced-motion`.
-  - `check:content`, `check:css`, and the existing accordion tests pass.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Enabled FAQ triggers show a decorative circular chevron that is outlined when collapsed and filled and reversed when expanded. Expanded items use a primary border and a soft surface. Answers on the homepage and Packages page share 15px text, a 32rem measure, and the inline start edge of their question.
+- **Verification:** `check:content`, `check:css`, and the interaction, responsive, theme, and PWA Playwright suites passed (47 passed, 9 project-specific skips). Both FAQ sections were measured in Chromium in light and dark themes at 320px, 800px, and 1440px, including wrapped questions, accessible names, keyboard operation, reduced motion, and the no-JavaScript view. Firefox, WebKit, and real devices were not checked.
 - **Impact:** High
 - **Effort:** Small
 
