@@ -74,7 +74,8 @@
 }
 
 .footer__brand:hover,
-.footer__list a:hover {
+.footer__list a:hover,
+.footer__attribution a:hover {
   color: var(--color-primary);
 }
 
@@ -174,6 +175,22 @@
 .footer__bottom p {
   margin: 0;
   font-size: var(--text-xs);
+}
+
+.footer__attribution {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xs);
+}
+
+.footer__attribution a {
+  display: inline-block;
+  padding-block: var(--space-2xs);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-1px);
+  text-underline-offset: var(--space-2xs);
+  transition: color var(--transition-discrete);
 }
 
 @media (prefers-reduced-motion: reduce) {

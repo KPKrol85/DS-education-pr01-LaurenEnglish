@@ -6,7 +6,7 @@ const PUBLIC_DIR = resolve(ROOT, ".vite-public");
 
 const ROOT_FILES = ["site.webmanifest", "sitemap.xml", "robots.txt", "_redirects"];
 
-const ASSET_DIRECTORIES = ["favicon", "fonts", "icons", "img", "og", "pwa"];
+const ASSET_DIRECTORIES = ["favicon", "fonts", "icons", "img", "licenses", "og", "pwa"];
 
 await rm(PUBLIC_DIR, {
   recursive: true,

@@ -9,6 +9,7 @@ import {
   FOOTER_COPYRIGHT,
   FOOTER_LEGAL_LINKS,
   FOOTER_SOCIAL_LINKS,
+  FOOTER_THEME_ICON_ATTRIBUTION,
   PROJECT_DISCLOSURE_COPY,
   PROJECT_DISCLOSURE_MARKERS,
   SHELL_MARKERS,
@@ -462,6 +463,12 @@ const validatePage = async (html, page, assembledPages) => {
       footer.indexOf('class="container footer__social"') <
         footer.indexOf('class="footer__bottom"'),
     `${page.file}: footer copyright or row order changed`,
+  );
+  assert(
+    footer.includes(
+      `<small class="footer__attribution">${FOOTER_THEME_ICON_ATTRIBUTION}</small>`,
+    ),
+    `${page.file}: footer Icons8 attribution changed`,
   );
   assert(
     (html.match(/<h1\b/g) ?? []).length === 1,

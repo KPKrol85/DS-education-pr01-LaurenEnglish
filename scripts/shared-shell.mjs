@@ -121,6 +121,10 @@ const FOOTER_ICON_ATTRIBUTION =
 export const FOOTER_COPYRIGHT =
   "© 2026 KP_Code Digital Studio | Wszelkie prawa zastrzeżone.";
 
+// The Icons8 free plan requires a visible, clickable link wherever the icons are used.
+export const FOOTER_THEME_ICON_ATTRIBUTION =
+  'Ikony motywu: <a href="https://icons8.com">Icons8</a>';
+
 export const FOOTER_BRAND_DESCRIPTION =
   "Lauren English to fikcyjna marka edukacyjna. Projekt demonstracyjny KP_Code Digital Studio. Przedstawione usługi i pakiety mają charakter przykładowy.";
 
@@ -329,6 +333,7 @@ ${renderSocialLinks()}
       <div class="footer__bottom">
         <div class="container">
           <p>${FOOTER_COPYRIGHT}</p>
+          <small class="footer__attribution">${FOOTER_THEME_ICON_ATTRIBUTION}</small>
         </div>
       </div>
     </footer>

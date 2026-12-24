@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Aligned the legal notices with pre-contractual enquiries, Netlify data transfers and spam filtering, the journal's 14-day history, and third-party asset attribution, including an Icons8 link in the shared footer.
 - Broadened the contact page, enquiry topics, submission confirmation, and legal notices to cover other KP_Code Digital Studio projects and cooperation, and extended content validation to the approved copy.
 - Identified the progress journal as a working feature of the demonstration project, disclosed its 14-day activity history, and extended content validation to the approved copy.
 - Clarified the sample status of the materials catalogue, unified its availability label with the homepage through canonical material data, refocused its contact CTA on the project author, and extended content validation to the approved copy.
@@ -55,6 +56,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Documentation
 
+- Added third-party notices covering fonts, icons, images, bundled code, and unresolved licensing and provenance matters.
 - Standardized clean setup, verification, E2E, and deployment preparation on the committed lockfile through `npm ci`, reserving `npm install` for intentional dependency maintenance.
 - Added pinned Inter OFL evidence, bilingual attribution, and complete font-license validation coverage.
 - Aligned the runtime checklist with canonical asset, route, indexing, published-page, and precache registries.
@@ -63,6 +65,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Build and Tooling
 
+- Published the MIT notices for the Vite `modulepreload` polyfill and extended the Vite build check to require all distributed license files.
 - Added regression coverage for journal recovery from malformed JSON and check-in persistence across reloads.
 - Migrated seven public routes to English filenames and preserved legacy URLs with permanent HTTP 301 redirects.
 - Migrated the twelve-page production workflow to Vite-generated `dist/` output with hashed CSS and JavaScript, a Service Worker generated and validated from the final asset graph, Playwright verification against `dist/`, and the explicit `npm run build`/`dist` contract for manual terminal deployment to Netlify.

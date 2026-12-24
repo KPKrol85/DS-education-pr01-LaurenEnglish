@@ -10,7 +10,16 @@ const BUILD_ROOT = resolve(DIST_ROOT, "build");
 
 const REQUIRED_ROOT_FILES = ["site.webmanifest", "sitemap.xml", "robots.txt", "_redirects"];
 
-const REQUIRED_ASSET_DIRECTORIES = ["favicon", "fonts", "icons", "img", "og", "pwa"];
+const REQUIRED_ASSET_DIRECTORIES = ["favicon", "fonts", "icons", "img", "licenses", "og", "pwa"];
+
+// Fonts and the emitted modulepreload polyfill require these notices in the published package.
+const REQUIRED_LICENSE_FILES = [
+  "assets/fonts/OFL-Inter.txt",
+  "assets/fonts/OFL-Literata.txt",
+  "assets/licenses/ES-Module-Shims-MIT.txt",
+  "assets/licenses/Rolldown-MIT.txt",
+  "assets/licenses/Vite-MIT.txt",
+];
 
 const FORBIDDEN_OUTPUT_PATHS = ["css", "js", "assets/build", "assets/image-sources"];
 
@@ -121,6 +130,12 @@ for (const directory of REQUIRED_ASSET_DIRECTORIES) {
   await assertDirectory(resolve(DIST_ROOT, "assets", directory), `Required runtime asset directory is missing: assets/${directory}`);
 }
 
+for (const file of REQUIRED_LICENSE_FILES) {
+  await assertFile(resolve(DIST_ROOT, file), `Required license notice is missing: ${file}`);
+  const [source, published] = await Promise.all([readFile(resolve(ROOT, file)), readFile(resolve(DIST_ROOT, file))]);
+  assert(source.equals(published), `Published license notice differs from its canonical source: ${file}`);
+}
+
 for (const outputPath of FORBIDDEN_OUTPUT_PATHS) {
   const stats = await getStats(resolve(DIST_ROOT, ...outputPath.split("/")));
 
@@ -130,5 +145,5 @@ for (const outputPath of FORBIDDEN_OUTPUT_PATHS) {
 assert(!buildFiles.some((file) => /^site-[\w-]+\.webmanifest$/.test(file)), "A hashed manifest remains inside dist/build");
 
 console.log(
-  `Verified Vite production asset graph for ${builtPageFiles.length} HTML pages: one hashed CSS bundle, one hashed JavaScript bundle, required publish assets present, and no direct-source or legacy production contracts.`,
+  `Verified Vite production asset graph for ${builtPageFiles.length} HTML pages: one hashed CSS bundle, one hashed JavaScript bundle, required publish assets and license notices present, and no direct-source or legacy production contracts.`,
 );

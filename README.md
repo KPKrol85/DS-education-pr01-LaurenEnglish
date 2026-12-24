@@ -81,7 +81,8 @@ Pliki HTML w katalogu głównym zawierają kanoniczną treść właściwą danej
 ├── netlify.toml               # build Vite i publikacja dist/
 ├── site.webmanifest
 ├── package.json
-└── LICENSE.md
+├── LICENSE.md
+└── THIRD-PARTY-NOTICES.md
 ```
 
 ### Instalacja
@@ -232,13 +233,16 @@ Stan dziennika nie jest synchronizowany z kontem, bazą danych ani zdalną kopi�
 
 Lauren English jest własnościowym projektem Kamila Króla — KP_Code. Publiczny kod można przeglądać w portfolio oraz uruchamiać lokalnie do prywatnej, niekomercyjnej oceny. Kopiowanie, redystrybucja, publiczne wdrożenie, tworzenie utworów zależnych lub wykorzystanie komercyjne wymaga uprzedniej pisemnej zgody.
 
-Pełne warunki, w których polska wersja jest rozstrzygająca, zawiera [LICENSE.md](LICENSE.md).
+Pełne warunki, w których polska wersja jest rozstrzygająca, zawiera [LICENSE.md](LICENSE.md). Materiały podmiotów trzecich podlegają własnym licencjom; ich źródła, warunki i kwestie wymagające wyjaśnienia opisuje [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ### Atrybucje
 
 - Font Inter 4.001 pochodzi z oficjalnego projektu [rsms/inter](https://github.com/rsms/inter) w rewizji [`66647c0bb`](https://github.com/rsms/inter/commit/66647c0bb) i jest dołączony na licencji SIL Open Font License 1.1; tekst licencji znajduje się w [assets/fonts/OFL-Inter.txt](assets/fonts/OFL-Inter.txt).
 - Font Literata jest dołączony na licencji SIL Open Font License 1.1; tekst licencji znajduje się w [assets/fonts/OFL-Literata.txt](assets/fonts/OFL-Literata.txt).
-- Wykorzystane inline SVG pochodzą z Font Awesome Free v7.3.1. Oryginalne komentarze licencyjne są zachowane przy ikonach, zgodnie z [warunkami Font Awesome Free](https://fontawesome.com/license/free).
+- Ikony inline SVG z komentarzem atrybucyjnym pochodzą z Font Awesome Free v7.3.1 (CC BY 4.0). Oryginalne komentarze licencyjne są zachowane przy ikonach, zgodnie z [warunkami Font Awesome Free](https://fontawesome.com/license/free).
+- Ikony jasnego i ciemnego motywu pochodzą z darmowego planu [Icons8](https://icons8.com); wymagany link znajduje się we wspólnej stopce.
+- Zdjęcia pochodzą z biblioteki Canva Pro, a logo fikcyjnej marki Lauren English powstało na bazie projektu z tej biblioteki; podlegają [licencji treści Canva](https://www.canva.com/policies/content-license-agreement/).
+- Build publikuje licencje fontów z `assets/fonts/` oraz licencje kodu dołączanego przez Vite z `assets/licenses/`.
 
 ## EN
 
@@ -321,7 +325,8 @@ Root HTML files contain canonical page-specific content, but regions marked with
 ├── netlify.toml               # Vite build and dist/ publish contract
 ├── site.webmanifest
 ├── package.json
-└── LICENSE.md
+├── LICENSE.md
+└── THIRD-PARTY-NOTICES.md
 ```
 
 ### Installation
@@ -472,10 +477,13 @@ Journal state is not synchronized with an account, database, or remote backup. T
 
 Lauren English is a proprietary project owned by Kamil Król — KP_Code. The public source may be reviewed as portfolio work and run locally for private, non-commercial evaluation. Copying, redistribution, public deployment, derivative use, or commercial use requires prior written permission.
 
-Full terms, with the Polish version prevailing, are available in [LICENSE.md](LICENSE.md).
+Full terms, with the Polish version prevailing, are available in [LICENSE.md](LICENSE.md). Third-party materials are subject to their own licenses; their sources, terms, and open questions are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ### Attributions
 
 - Inter 4.001 comes from the official [rsms/inter](https://github.com/rsms/inter) project at revision [`66647c0bb`](https://github.com/rsms/inter/commit/66647c0bb) and is included under the SIL Open Font License 1.1; the license text is available in [assets/fonts/OFL-Inter.txt](assets/fonts/OFL-Inter.txt).
 - Literata is included under the SIL Open Font License 1.1; the license text is available in [assets/fonts/OFL-Literata.txt](assets/fonts/OFL-Literata.txt).
-- Inline SVGs are sourced from Font Awesome Free v7.3.1. Original license comments are preserved next to the icons in accordance with the [Font Awesome Free terms](https://fontawesome.com/license/free).
+- Inline SVG icons with an attribution comment come from Font Awesome Free v7.3.1 (CC BY 4.0). Original license comments are preserved next to the icons in accordance with the [Font Awesome Free terms](https://fontawesome.com/license/free).
+- The light and dark theme icons come from the [Icons8](https://icons8.com) free plan; the shared footer carries the required link.
+- The photographs come from the Canva Pro library, and the logo of the fictional Lauren English brand is based on a design from that library; both are subject to the [Canva content license](https://www.canva.com/policies/content-license-agreement/).
+- The build publishes the font licenses from `assets/fonts/` and the licenses for code emitted by Vite from `assets/licenses/`.

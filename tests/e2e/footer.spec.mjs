@@ -56,6 +56,7 @@ const getFooterContrastRatios = (page) =>
       [".footer__list a", ".footer"],
       [".footer__social-link", ".footer"],
       [".footer__bottom p", ".footer__bottom"],
+      [".footer__attribution a", ".footer__bottom"],
     ];
 
     return samples.map(([textSelector, backgroundSelector]) => {
@@ -100,6 +101,7 @@ const getFooterThemeContrastPhases = (page, theme) =>
         [".footer__list a", ".footer"],
         [".footer__social-link", ".footer"],
         [".footer__bottom p", ".footer__bottom"],
+        [".footer__attribution a", ".footer__bottom"],
       ];
 
       return samples.map(([textSelector, backgroundSelector]) => {
@@ -359,6 +361,12 @@ test("shared footer exposes the approved responsive, legal, and social contract"
     await expect(footer.locator(".footer__bottom p")).toHaveText(
       "© 2026 KP_Code Digital Studio | Wszelkie prawa zastrzeżone.",
     );
+    const attribution = footer.locator(".footer__attribution");
+    await expect(attribution).toBeVisible();
+    await expect(attribution).toHaveText("Ikony motywu: Icons8");
+    await expect(
+      attribution.getByRole("link", { name: "Icons8", exact: true }),
+    ).toHaveAttribute("href", "https://icons8.com");
     const columnCount = await footer
       .locator(".footer__grid")
       .evaluate(

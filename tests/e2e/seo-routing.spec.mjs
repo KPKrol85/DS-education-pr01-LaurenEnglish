@@ -33,7 +33,7 @@ const CONTACT_TOPICS = [
 const LEGAL_UPDATE_DATES = {
   privacy: "2026-12-23",
   terms: "2026-12-23",
-  cookies: "2026-12-20",
+  cookies: "2026-12-23",
 };
 
 const expectSingleMeta = async (page, selector, expected) => {
