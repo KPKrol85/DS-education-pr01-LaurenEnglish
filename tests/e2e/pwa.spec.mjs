@@ -507,6 +507,37 @@ test("serves all published documents offline and uses offline.html for unknown n
   expectCleanDiagnostics(diagnostics);
 });
 
+test("filters the materials catalogue on its first offline visit", async ({
+  page,
+  context,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto(MANIFEST_PATH, { waitUntil: "domcontentloaded" });
+  await registerAndControl(page);
+  await context.setOffline(true);
+
+  const response = await page.goto("/materials.html", { waitUntil: "load" });
+  expect(response?.status()).toBe(200);
+  expect(response?.fromServiceWorker()).toBe(true);
+
+  // The form stays hidden in static markup until the catalogue module runs.
+  await expect(
+    page.getByRole("form", { name: "Filtry katalogu materiałów" }),
+  ).toBeVisible();
+
+  await page.getByLabel("Kategoria").selectOption("business");
+  await page.getByLabel("Poziom").selectOption("B2");
+  await page.getByLabel("Dostępność").selectOption("premium");
+
+  const cards = page.locator("[data-material-id]");
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveAttribute("data-material-id", "business-meetings");
+  await expect(page.locator("[data-materials-count]")).toHaveText(
+    "Znaleziono 1 materiał",
+  );
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("uses the Vite runtime graph without duplicates or source bundles", async ({
   page,
 }) => {

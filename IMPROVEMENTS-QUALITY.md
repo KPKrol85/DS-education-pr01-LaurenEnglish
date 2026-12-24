@@ -37,13 +37,9 @@ The Playwright suites already check journal persistence, keyboard navigation, ca
 
 ### IMP-QUALITY-04 — Exercise catalogue filtering offline
 
-- **Affected area:** Service worker delivery of interactive catalogue assets.
-- **Evidence:** `js/modules/materialsCatalog.js:117-136`, `js/modules/materialsCatalog.js:163-184`, `tests/e2e/pwa.spec.mjs:476-507`, `tests/e2e/materials-catalog.spec.mjs:12-36`, `playwright.config.mjs:42-43`.
-- **Current implementation:** The offline route loop checks response status, main content and fallback headings. Catalogue filtering runs separately with service workers blocked by default. Static cards can render before enhancement.
-- **Proposed improvement:** Verify one filter combination on the first offline visit to the catalogue after service worker control.
-- **Expected quality value:** Detect missing offline JavaScript that document-level assertions could overlook.
-- **Implementation scope:** Reuse the PWA suite's registration helper and offline context. Keep the existing route loop, cache policy and online filter matrix unchanged.
-- **Acceptance criteria:** Go offline before opening `/materials.html`. The filter form becomes visible. Selecting business, B2 and premium leaves only `business-meetings` and announces a count of one. Restore connectivity during cleanup.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added regression coverage confirming that the materials catalogue filters interactively on its first offline visit after Service Worker activation, leaving only `business-meetings` and announcing a count of one.
+- **Verification:** The focused PWA test passed on desktop and mobile Chromium, including three repeated runs per project, with clean runtime diagnostics. It failed as expected on desktop against temporary copies whose Service Worker did not serve the runtime JavaScript or served it empty. The full E2E suite was not run.
 - **Impact:** Medium
 - **Effort:** Small
 
