@@ -57,6 +57,7 @@ body.has-open-navigation {
   width: var(--header-logo-size);
   height: var(--header-logo-size);
   object-fit: contain;
+  filter: var(--brand-logo-filter);
   transition:
     width var(--transition-base),
     height var(--transition-base);

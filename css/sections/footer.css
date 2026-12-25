@@ -35,6 +35,7 @@
   width: var(--brand-logo-size-footer);
   height: var(--brand-logo-size-footer);
   object-fit: contain;
+  filter: var(--brand-logo-filter);
 }
 
 .footer__brand-text {
