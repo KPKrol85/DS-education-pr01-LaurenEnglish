@@ -1,8 +1,16 @@
-.eyebrow {
+/* Margin label: one treatment for every short label placed above a heading. */
+.eyebrow,
+.about__eyebrow,
+.materials-access__eyebrow,
+.pricing__eyebrow,
+.pricing__package-label,
+.progress-section__eyebrow,
+.services__eyebrow,
+.services-process__eyebrow {
+  margin: 0 0 var(--space-sm);
   color: var(--color-primary);
+  font-size: var(--text-label);
   font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: var(--text-xs);
-  margin: 0 0 var(--space-lg);
 }

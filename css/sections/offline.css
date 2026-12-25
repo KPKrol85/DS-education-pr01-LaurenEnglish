@@ -36,7 +36,7 @@
 
 .status-page__title {
   margin: 0;
-  font-size: var(--text-2xl);
+  font-size: var(--text-title);
   overflow-wrap: break-word;
 }
 
@@ -65,9 +65,5 @@
 @media (min-width: 780px) {
   .status-page {
     padding: var(--space-2xl);
-  }
-
-  .status-page__title {
-    font-size: var(--text-3xl);
   }
 }

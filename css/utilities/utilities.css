@@ -16,10 +16,16 @@
   margin-bottom: var(--space-xl);
 }
 
+/* Supporting level by default; the key level marks the sections that carry the page's main content. */
 .section__title {
-  font-size: var(--text-xl);
-  line-height: 1.2;
+  font-size: var(--text-heading);
+  line-height: 1.25;
   margin: 0 0 var(--space-sm);
+}
+
+.section__title--key {
+  font-size: var(--text-heading-key);
+  line-height: 1.2;
 }
 
 .section__title[data-anchor-focus-target] {
@@ -38,7 +44,22 @@
   margin: var(--space-sm) 0 0;
   max-width: var(--content-measure-narrow);
   color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
+}
+
+/* Editorial lead: one statement per primary page in the heading font. Literata ships only in bold, so emphasis
+   comes from a modest size and measure. The modifier variants cover intros whose class list is a content contract. */
+.u-lead,
+.section__header--lead > .section__subtitle,
+.hero__content--lead > .hero__subtitle {
+  margin-block-start: var(--space-md);
+  max-width: var(--content-measure);
+  color: var(--color-text);
+  font-family: var(--font-family-heading);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
 .section__actions {
@@ -75,10 +96,6 @@
 
   .section__header {
     margin-bottom: var(--space-2xl);
-  }
-
-  .section__title {
-    font-size: var(--text-2xl);
   }
 
   .grid--cards,

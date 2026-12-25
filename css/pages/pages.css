@@ -244,14 +244,6 @@
   font-weight: 600;
 }
 
-.progress-section__eyebrow {
-  margin: 0 0 var(--space-sm);
-  color: var(--color-primary);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
 .progress-tools__note {
   margin: var(--space-sm) 0 0;
   color: var(--color-text-muted);

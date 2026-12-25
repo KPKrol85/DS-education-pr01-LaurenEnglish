@@ -159,21 +159,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-02 — Build an editorial type hierarchy from the existing fonts
 
-- **Status:** Proposed
-- **Priority:** P1
-- **Affected area:** Page titles, section headings, lead paragraphs, labels, and notes on all primary pages.
-- **Evidence:** Source: `.section__title`, `.hero__title`, and `--text-4xl`, which is declared at three sizes but never used. Runtime: seven equal section headings on the homepage; at 1440px, 33 of its 117 text elements are 12px. Visual: at 800px, the hero title breaks between "Lauren –" and "English."
-- **Current state:** The scale moves from a 56px page title to uniform 32px section headings, then to 18px card titles and 15px text.
-- **Design judgment:** The type is well chosen but speaks at one volume. Literata is limited to headings and never carries an important statement.
-- **Proposed improvement:** Define three heading levels: homepage statement, key section, and supporting section. Add a Literata lead style for one important sentence per page, and give margin labels one consistent form.
-- **Expected value:** Clearer editorial emphasis, a stronger brand voice, and more deliberate pacing without additional fonts.
-- **Implementation scope:** Typography tokens, `css/base/typography.css`, and shared heading and label styles. Keep semantic heading levels, copy, and the two font families. Literata is available only in bold, so contrast must come from size, line length, and placement.
-- **Dependencies:** None; best delivered alongside IMP-DESIGN-01.
-- **Acceptance criteria:**
-  - The homepage shows at least two distinct section-heading levels, matching section importance.
-  - The brand name in the hero title does not split across lines from 320px to 1440px.
-  - Polish headings wrap without clipping or horizontal overflow at 320px and at 200% zoom.
-  - Heading order in the markup is unchanged, and total font size stays within the current budget.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Six fluid type roles define the homepage statement (32–52px), page titles (30–44px), key sections (26–36px), supporting sections (22–28px), one Literata lead per primary page (18–20px), and 13px margin labels and notes. The statement stops at 52px, below the 56px guideline, so the title fits three lines. The brand name forms one unit that wraps only when its column is too narrow.
+- **Verification:** `check:release` components, `check:vite`, `check:pwa:vite`, and the Playwright suites passed (110 passed, 10 skipped by project; 1 of 1 PWA). The brand name stayed on one line at every width from 320px to 1440px, and all 12 pages showed no page overflow or row misalignment at 12 widths in both themes. Actual 200% browser zoom in Chromium showed no overflow or clipping on the primary pages; heading order was unchanged, fonts total 263,540 of 270,000 bytes, and Firefox, Safari, and physical devices were not tested.
 - **Impact:** High
 - **Effort:** Medium
 

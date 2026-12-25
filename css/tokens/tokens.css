@@ -82,8 +82,21 @@
   --text-lg: 1.125rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-3xl: 2.5rem;
+  --text-3xl: 2.75rem;
   --text-4xl: 3.25rem;
+
+  /* Editorial roles: fluid between a mobile and a desktop size, with rem parts that follow user font settings.
+     The statement slope keeps the brand name on one line beside the hero visual from 780px. */
+  --text-statement: clamp(
+    var(--text-2xl),
+    calc(0.625rem + 3.5vw),
+    var(--text-4xl)
+  );
+  --text-title: clamp(1.875rem, calc(1rem + 2.2vw), var(--text-3xl));
+  --text-heading-key: clamp(1.625rem, calc(1.125rem + 1.5vw), 2.25rem);
+  --text-heading: clamp(1.375rem, calc(1.125rem + 0.85vw), 1.75rem);
+  --text-lead: clamp(1.125rem, calc(1rem + 0.35vw), 1.25rem);
+  --text-label: 0.8125rem;
 
   /* Z-index */
   --z-header: 1000;
@@ -139,25 +152,6 @@
   /* Inverts the brand mark tones: main shapes to about #83e5d5, detail to about #1f3b33 */
   --brand-logo-filter: invert(0.9) hue-rotate(180deg) saturate(1.2)
     brightness(1.25);
-}
-
-@media (min-width: 480px) {
-  :root {
-    --text-3xl: 2.75rem;
-  }
-}
-
-@media (min-width: 780px) {
-  :root {
-    --text-3xl: 3rem;
-    --text-4xl: 3.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --text-4xl: 4rem;
-  }
 }
 
 @media (min-width: 1280px) {

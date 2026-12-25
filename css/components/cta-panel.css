@@ -12,10 +12,6 @@
   max-inline-size: var(--content-measure);
 }
 
-.cta-panel__eyebrow {
-  margin-block-end: var(--space-sm);
-}
-
 .cta-panel__title {
   margin: 0;
 }

@@ -9,7 +9,7 @@
 
 .legal-page__title {
   margin: 0 0 var(--space-sm);
-  font-size: clamp(var(--text-2xl), 7vw, var(--text-3xl));
+  font-size: var(--text-title);
 }
 
 .legal-page__lead {
@@ -36,7 +36,7 @@
 
 .legal-document__heading {
   margin: 0 0 var(--space-md);
-  font-size: var(--text-xl);
+  font-size: min(var(--text-heading), var(--text-xl));
 }
 
 .legal-document p {

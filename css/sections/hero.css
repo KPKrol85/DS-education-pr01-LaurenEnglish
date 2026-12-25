@@ -18,10 +18,21 @@
 
 .hero__title {
   max-width: 18ch;
-  font-size: clamp(var(--text-2xl), 8vw, var(--text-3xl));
-  line-height: 1.12;
+  font-size: var(--text-title);
+  line-height: 1.15;
   text-wrap: balance;
   margin: 0 0 var(--space-lg);
+}
+
+.hero__title--statement {
+  font-size: var(--text-statement);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* Stays on one line while it fits its column and still wraps inside it at high zoom or enlarged text. */
+.hero__title-brand {
+  display: inline-block;
 }
 
 .hero__subtitle {
@@ -369,15 +380,5 @@
   .hero--services .hero__services-list {
     gap: var(--space-sm);
     margin-top: var(--space-md);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero__title {
-    font-size: clamp(
-      var(--text-3xl),
-      calc(var(--text-2xl) + 2vw),
-      calc(var(--text-3xl) + var(--space-xs))
-    );
   }
 }

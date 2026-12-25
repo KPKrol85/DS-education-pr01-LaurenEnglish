@@ -17,16 +17,6 @@
 
 .about__heading {
   display: grid;
-  gap: var(--space-xs);
-}
-
-.about__eyebrow {
-  margin: 0;
-  color: var(--color-primary);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .about__text {
@@ -38,12 +28,6 @@
 .about__text {
   margin: 0;
   max-width: var(--content-measure-narrow);
-}
-
-.about__intro {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.5;
 }
 
 .about__text,

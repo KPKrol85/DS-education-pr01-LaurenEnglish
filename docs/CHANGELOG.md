@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Established a responsive editorial type scale with separate homepage, page-title, key-section, and supporting-section levels, one Literata lead per primary page, a uniform margin label, and a homepage title that keeps the brand name on one line.
 - Established three shared surface roles in both themes, moving explanatory content from cards onto the open page, reserving raised surfaces for packages, materials, forms, and the journal, and limiting the amber accent to learning steps, key points, and the current journal day.
 
 ### Fixed
