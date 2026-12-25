@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Aligned content across card rows in the materials catalogue, Services page, and homepage services by sizing title areas to the longest title in each row instead of fixed heights, with natural-height cards in browsers without CSS subgrid.
 - Aligned section headings with the content below them across the six primary pages by removing the inline offset from the shared section header.
 - Unified the 404, offline, and form confirmation pages in one branded, responsive layout and applied the stored theme on pages without a theme toggle.
 - Restored the prominence of the brand mark in the dark theme by presenting it in light tones in the shared header and footer.

@@ -187,16 +187,28 @@
     padding: var(--space-xl);
   }
 
-  .services__audience-title {
-    min-block-size: 4.05em;
-  }
-
   .services__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .services__title {
-    min-block-size: 2.7em;
+  /* Row tracks are shared with the parent grid, so the longest title in a row sets the title height. */
+  @supports (grid-template-rows: subgrid) {
+    .services__audience-card {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    /* The list item passes the shared tracks on to the card it contains. */
+    .services__item,
+    .services__card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .services__scope {
+      align-self: end;
+    }
   }
 }
 

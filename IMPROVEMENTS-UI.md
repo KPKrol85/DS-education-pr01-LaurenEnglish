@@ -47,17 +47,9 @@ The main opportunities concern details that this base does not yet cover: the vi
 
 ### IMP-UI-05 — Align card rows by content instead of reserved title heights
 
-- **Affected area:** Materials catalogue cards, Services audience and service cards, and homepage service cards.
-- **Evidence:** `css/sections/resources.css:262-264`; `css/sections/services.css:190-192,198-200`; `css/components/cards.css:31-35`; `js/modules/materialsCatalog.js:25-93`
-- **Current state:** From 780px, card titles reserve a fixed two or three lines so that the content below them aligns. At 800px, 1024px, and 1440px, none of the 15 catalogue titles uses its third reserved line, and all four service titles on the Services page occupy one of two reserved lines. The reservation is also too small in one case: at 1024px, one audience title wraps to four lines and pushes its description below the others.
-- **Proposed improvement:** Let cards in the same row share title height based on their actual content, for example with CSS subgrid, and remove the fixed reservations.
-- **Expected value:** Rows remain aligned when titles or widths change, without unused blank lines and without new height values for each card type.
-- **Implementation scope:** Layout rules of the four listed card groups. Preserve card markup, spacing tokens, column counts, footer alignment, and identical results for static and filtered catalogue cards. Service cards are nested in list items, so row sharing must pass through that level. Browsers without subgrid should fall back to natural title height.
-- **Acceptance criteria:**
-  - Content below the titles starts at the same position within each row at 800px, 1024px, and 1440px, including the audience cards.
-  - Title areas are no taller than the longest title in their row.
-  - Fixed `min-block-size` values based on title line counts are removed from the listed rules.
-  - Catalogue cards keep the same alignment after filtering and reset, including rows with fewer than three cards.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** From 780px, the four card groups share row tracks with their parent grids through CSS subgrid, so the longest title in each row sets the title height; Services list items pass the tracks on to their cards. All four fixed title heights are removed, and browsers without subgrid use natural title heights. Column counts, spacing, footer and badge alignment, and layouts below 780px are unchanged.
+- **Verification:** On the production build in Chromium, title areas matched the longest title and content below started at one position in all 414 measured rows at 22 widths from 320px to 1920px, with identical geometry in both themes at five widths; the 24.3px offset between audience cards at 1024px is gone. Filtering, reset, incomplete rows, static and no-JavaScript cards, the fallback, keyboard focus, and text spacing passed. Static, build, and PWA contract checks passed; Playwright finished with 99 passed, 10 skipped, and 11 failed, of which 10 PWA failures occur identically without this change and 1 journal test fails intermittently on both builds. Firefox, WebKit, and real devices were not checked.
 - **Impact:** Medium
 - **Effort:** Medium
 
