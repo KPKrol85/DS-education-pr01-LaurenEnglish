@@ -24,9 +24,9 @@ const runInitializer = (name, initializer) => {
   }
 };
 
-const initThemeToggle = () => {
+const initTheme = () => {
+  // Pages without a toggle, such as the status pages, still apply the stored theme.
   const toggles = Array.from(document.querySelectorAll("[data-theme-toggle]"));
-  if (!toggles.length) return;
 
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
@@ -97,7 +97,7 @@ const registerServiceWorker = () => {
   ["Materials catalogue", initMaterialsCatalog],
   ["Anchor focus", initAnchorFocus],
   ["Project disclosure", initProjectDisclosure],
-  ["Theme toggle", initThemeToggle],
+  ["Theme", initTheme],
   ["Progress page", initProgressPage],
   ["Service worker", registerServiceWorker],
 ].forEach(([name, initializer]) => runInitializer(name, initializer));

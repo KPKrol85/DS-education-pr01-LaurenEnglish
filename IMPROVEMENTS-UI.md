@@ -23,18 +23,9 @@ The main opportunities concern details that this base does not yet cover: the vi
 
 ### IMP-UI-02 — Bring the standalone status pages into the shared visual identity
 
-- **Affected area:** `404.html`, `offline.html`, and `thank-you.html`.
-- **Evidence:** `404.html:24-30`; `offline.html:22-28`; `thank-you.html:24-37`; `css/sections/offline.css:1-6`; `css/base/base.css:171-176`; `js/main.js:27-42`; `scripts/pwa-config.mjs:162,174-182`
-- **Current state:** The pages contain a heading, one sentence, and buttons on a plain background, without the brand mark or a surface. Headings use the browser default size (32px). The single button on the 404 and offline pages stretches to 420px, while the confirmation page aligns its buttons left under centered text. Theme initialization exits when a page has no theme toggle, so these pages render light even when the dark theme is stored.
-- **Proposed improvement:** Define one centered status-page composition with the brand mark, a shared surface, token-based heading and text styles, and one action layout. Apply the stored theme on these pages without adding a toggle.
-- **Expected value:** Visitors who submit the form, lose the connection, or follow a wrong address stay within the same visual identity and theme.
-- **Implementation scope:** The three documents, `css/sections/offline.css`, and theme initialization in `js/main.js`. Preserve approved copy, destinations, `noindex` metadata, the Netlify confirmation route, and offline availability. The brand mark is already precached, so no new asset is needed.
-- **Acceptance criteria:**
-  - All three pages show the brand mark and use the same surface, heading size, and action alignment.
-  - With the dark theme stored, each page renders with dark-theme tokens; without a stored preference, it remains light.
-  - The composition does not overflow at 320px.
-  - The offline page renders completely, including the brand mark, without a network connection.
-  - `check:content`, `check:seo`, and `check:pwa` pass.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The 404, offline, and confirmation pages share one centered surface with the brand mark and name, token-based heading and text styles, and one action layout: full-width buttons on narrow screens and a centered row from 480px. The stored theme is applied on every page, with or without a theme toggle; light remains the default.
+- **Verification:** On the production build, all three pages rendered identically styled surfaces, headings, and marks at 320px, 800px, and 1440px in both themes in Chromium and WebKit, without horizontal overflow. Stored, missing, invalid, and unavailable preferences, keyboard focus, the no-JavaScript view, and the offline fallback with the server stopped passed in Chromium. Static and PWA checks passed; Playwright finished with 107 passed, 10 skipped, and 3 failed under high external CPU load, and all 3 passed when rerun alone. Firefox and real devices were not checked.
 - **Impact:** Medium
 - **Effort:** Medium
 

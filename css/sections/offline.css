@@ -1,6 +1,73 @@
-.offline {
-  max-width: 420px;
-  text-align: center;
+/* Shared composition of the standalone status pages: 404, offline, and form confirmation. */
+.status-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  inline-size: 100%;
+  max-inline-size: var(--content-measure-narrow);
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--size-1px) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.status-page__brand {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.status-page__logo {
+  inline-size: var(--brand-logo-size-footer);
+  block-size: var(--brand-logo-size-footer);
+  object-fit: contain;
+  filter: var(--brand-logo-filter);
+}
+
+.status-page__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
+}
+
+.status-page__title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  overflow-wrap: break-word;
+}
+
+.status-page__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: var(--line-height-relaxed);
+  text-wrap: balance;
+}
+
+.status-page__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (min-width: 480px) {
+  .status-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 780px) {
+  .status-page {
+    padding: var(--space-2xl);
+  }
+
+  .status-page__title {
+    font-size: var(--text-3xl);
+  }
 }

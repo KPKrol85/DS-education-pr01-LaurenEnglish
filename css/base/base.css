@@ -172,5 +172,11 @@ textarea {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: var(--space-2xl);
+  padding: var(--space-md);
+}
+
+@media (min-width: 780px) {
+  .page--center {
+    padding: var(--space-2xl);
+  }
 }
