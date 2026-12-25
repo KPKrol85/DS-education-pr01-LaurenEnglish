@@ -14,7 +14,6 @@
 .section__header {
   max-width: var(--content-measure);
   margin-bottom: var(--space-xl);
-  padding-inline: var(--space-sm);
 }
 
 .section__title {
