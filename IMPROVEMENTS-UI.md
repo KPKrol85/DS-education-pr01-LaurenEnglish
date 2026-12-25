@@ -55,17 +55,9 @@ The main opportunities concern details that this base does not yet cover: the vi
 
 ### IMP-UI-04 — Provide a dark-theme presentation of the brand mark
 
-- **Affected area:** Shared header and footer on nine pages.
-- **Evidence:** `assets/img/logo/logo.svg`; `scripts/shared-shell.mjs:243,290`; `css/components/navigation.css:54-63`; `css/sections/footer.css:32-38`; `css/tokens/tokens.css:99-101`; `scripts/pwa-config.mjs:197`
-- **Current state:** Both themes use the same SVG. Its main shapes are filled with `#116254`, which has a calculated contrast of 6.76:1 against the light page background, 2.58:1 against the dark page background, and 2.39:1 against the dark footer surface. In the dark theme the figure and ring recede, while the small light detail becomes the most prominent part of the mark.
-- **Proposed improvement:** Add a dark-theme presentation that keeps the geometry of the mark, using either a light-toned variant or a consistent light backing shape.
-- **Expected value:** The brand mark keeps comparable prominence in both themes beside the site name.
-- **Implementation scope:** Brand asset or its shared styling, generated through `scripts/shared-shell.mjs`. The owner should approve the visual variant. Preserve logo dimensions, header shrink behavior, empty alternative text, favicons, and social images. The PWA budget allows one brand logo request, so a second file requires a deliberate update of the budget and precache contract.
-- **Acceptance criteria:**
-  - In the dark theme, the main shapes reach at least 3:1 against both the header and footer backgrounds.
-  - The light-theme mark is unchanged.
-  - Switching themes updates the header and footer marks without layout shift.
-  - The mark is available offline in both themes, and `check:html` and `check:pwa` pass.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The shared header and footer marks use one theme token, `--brand-logo-filter`, which renders the existing SVG in light tones in the dark theme and leaves the light theme unchanged. No asset, markup, or PWA budget change was required.
+- **Verification:** On the production build in Chromium, the main shapes measured 12.58:1 against the dark header (11.41:1 minimum while scrolling) and 11.68:1 against the dark footer on all nine pages; theme switching caused no layout shift, and the mark loaded offline in both themes. Static and PWA checks passed; Playwright finished with 108 passed, 10 skipped, and 2 failed, both from one PWA routing test that fails identically without this change in the same environment. Firefox, WebKit, and real devices were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 
