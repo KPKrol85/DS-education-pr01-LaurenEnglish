@@ -28,9 +28,14 @@
   justify-self: start;
 }
 
+/* Row tracks are shared with the parent grid, so the longest title in a row sets the title height. */
 @media (min-width: 780px) {
-  .card--service > .card__title {
-    min-block-size: 2.7em;
+  @supports (grid-template-rows: subgrid) {
+    .card--service {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
   }
 }
 
