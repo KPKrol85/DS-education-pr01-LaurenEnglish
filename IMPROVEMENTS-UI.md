@@ -31,16 +31,9 @@ The main opportunities concern details that this base does not yet cover: the vi
 
 ### IMP-UI-03 — Align section headings with the content below them
 
-- **Affected area:** Shared section header on all six primary pages.
-- **Evidence:** `css/utilities/utilities.css:14-18`; `index.html:213,271,322,362,428,511`; `services.html:235,355`; `packages.html:198,250`; `materials.html:256,642`; `progress.html:250,275,293`; `contact.html:184,254`
-- **Current state:** `.section__header` adds 12px of inline padding, so 13 headings start 12px to the right of the cards, filters, table, or accordion below them. Four other headings outside panels do not use this padding and start on the container edge: "O mnie", "W czym mogę Ci pomóc?", "Jak interpretować oznaczenia materiałów?", and "Napisz do autora". Both alignments appear on the homepage, Services, Materials, and Contact pages. The offsets are identical at 375px and 1440px.
-- **Proposed improvement:** Use the container edge as the single inline start for section headings outside panels.
-- **Expected value:** Headings, cards, and section actions share one vertical line, giving long pages a more consistent scanning edge.
-- **Implementation scope:** The inline padding of `.section__header`. Preserve text measures, vertical spacing, the wider pricing container, anchor offsets, and the internal padding of `.cta-panel` and `.services-process__surface`.
-- **Acceptance criteria:**
-  - Every section heading outside a panel starts at the same inline position as its container at 375px, 800px, and 1440px.
-  - Heading and subtitle line lengths do not exceed their current measure tokens.
-  - The focus outline on anchor-target headings remains fully visible at 320px.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The shared section header no longer adds inline padding, so all 13 affected headings start on the container edge together with their subtitles, notes, content, and section actions. Text measures, vertical spacing, the wider pricing container, anchor offsets, and panel padding are unchanged.
+- **Verification:** On the production build in Chromium, heading offsets changed from 12px to 0px on all six primary pages at 320px, 375px, 800px, 1024px, and 1440px in both themes, without horizontal overflow; focus outlines on headings of offset anchor targets were fully visible at 320px. Static, build, and PWA contract checks passed; Playwright finished with 99 passed, 10 skipped, and 11 failed, of which 10 PWA failures occur identically without this change in the same environment and 1 journal test passed when rerun alone. Firefox, WebKit, and real devices were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 
