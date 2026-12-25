@@ -97,7 +97,7 @@ const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
         : "Brak ustawionego celu";
 
     return `
-      <article class="card card--soft progress-card">
+      <article class="card progress-card">
         <div class="progress-card__header">
           <h3 class="card__title">${track.label}</h3>
           <p class="card__text">${track.description}</p>
@@ -213,7 +213,7 @@ const renderStats = ({ weeklyTracks, checkIns }) => {
     const detail = formatCompletedGoal(weekCount, goal);
 
     return `
-      <article class="card card--soft progress-stat">
+      <article class="card progress-stat">
         <h3 class="card__title">${track.label}</h3>
         ${
           percent === null
@@ -235,7 +235,7 @@ const renderStats = ({ weeklyTracks, checkIns }) => {
   return `
     <div class="grid grid--cards">
       ${trackCards}
-      <article class="card card--soft progress-stat">
+      <article class="card progress-stat">
         <h3 class="card__title">Seria nauki</h3>
         <p class="progress-stat__value">${formatStreak(streak)}</p>
         <p class="card__text">Kolejne dni z przynajmniej jedną wykonaną sesją.</p>

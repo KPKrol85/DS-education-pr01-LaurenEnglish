@@ -57,9 +57,9 @@
   max-width: 520px;
   overflow: hidden;
   border: var(--size-1px) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sheet);
 }
 
 .hero__image {
@@ -83,9 +83,9 @@
   background: var(--color-surface-overlay);
   color: var(--color-text);
   border: var(--size-1px) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: var(--space-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sheet);
 }
 
 .hero__card--process {

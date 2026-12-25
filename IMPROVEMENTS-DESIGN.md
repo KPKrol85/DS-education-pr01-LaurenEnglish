@@ -151,21 +151,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-01 — Establish a notebook material language with three clear roles
 
-- **Status:** Proposed
-- **Priority:** P1
-- **Affected area:** Shared surfaces, borders, shadows, and accent use in both themes.
-- **Evidence:** Source: `css/tokens/tokens.css`, `.card`, `.card--soft`, `.timeline`, `.cta-panel`, `.badge`, and `.pill`; `--color-accent` is used only in `css/components/lists.css` and `css/sections/about.css`. Runtime: 22 bordered containers on the homepage. Visual: in the light theme, the hero labels blend into the background.
-- **Current state:** Information, choices, process steps, and closing panels use closely related rounded containers. In the light theme, the soft surface and page background have a contrast ratio of 1.02:1.
-- **Design judgment:** Because nearly everything is a card, cards no longer convey meaning. The mint surface is pleasant but does not separate roles.
-- **Proposed improvement:** Apply the Page, Sheet, and Mark roles from section 6. Move explanatory content onto the open page, reserve raised sheets for objects people choose or use, and give amber one clear job as the teacher's mark.
-- **Expected value:** A recognizable material identity, less visual repetition, and a clearer difference between reading and choosing.
-- **Implementation scope:** Tokens and shared component styles first, then the sections that use them. Keep both themes, focus styles, access badge meanings, and the rule that raw colors exist only as tokens. The "Dostęp i statusy" section is a useful existing model for the Page role.
-- **Dependencies:** None; the direction is approved.
-- **Acceptance criteria:**
-  - Each surface on the primary pages maps to one of the three roles.
-  - Explanatory lists and process descriptions no longer use raised cards.
-  - Amber is not used for text on light surfaces, where its contrast with the page is 1.72:1, and never carries meaning alone.
-  - Both themes express the same roles and pass the project's contrast check, with new color pairs added to it.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Explanations, service descriptions, processes, FAQ items, contact details, and closing panels are open Page content under thin rules, while packages, materials, forms, journal content, and hero cards are Sheets with one restrained border, radius, and elevation. Amber marks numbered learning steps, key points, and the current journal day; teal marks selected, open, and completed states.
+- **Verification:** `check:release`, `check:vite`, `check:pwa:vite`, and the complete Playwright suite passed; one journal test failed once under parallel load and passed 10 of 10 repeated runs. The contrast check covers four additional color pairs in both themes. At 1440px, fully bordered containers on the homepage fell from 23 to 7, and all 12 pages showed no overflow or row misalignment at eight widths from 320px to 1440px in both themes, including widths equivalent to 200% zoom.
 - **Impact:** High
 - **Effort:** Medium
 

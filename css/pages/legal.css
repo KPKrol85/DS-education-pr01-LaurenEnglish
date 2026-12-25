@@ -23,9 +23,9 @@
 .legal-document {
   padding: var(--space-lg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sheet);
 }
 
 .legal-document__section + .legal-document__section {

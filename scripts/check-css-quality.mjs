@@ -211,6 +211,7 @@ const themeTokens = [
   "color-hero-surface-start",
   "color-hero-surface-end",
   "color-text-on-primary",
+  "color-text-on-accent",
   "color-control-border",
   "color-interactive-surface",
   "color-disabled-surface",

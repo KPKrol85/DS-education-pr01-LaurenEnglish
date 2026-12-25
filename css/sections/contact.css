@@ -21,7 +21,7 @@
 .contact__methods-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-md);
+  gap: var(--space-lg) var(--space-xl);
 }
 
 .contact__method {
@@ -30,7 +30,6 @@
   gap: var(--space-sm);
   min-inline-size: 0;
   block-size: 100%;
-  border-block-start-color: var(--color-primary);
 }
 
 .contact__method .card__title,

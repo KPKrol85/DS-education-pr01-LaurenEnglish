@@ -1,11 +1,10 @@
+/* Page: the closing invitation is an open note under a rule. */
 .cta-panel {
   display: grid;
   gap: var(--space-xl);
   min-inline-size: 0;
-  padding: var(--space-lg);
-  border: var(--size-1px) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-soft);
+  padding-block-start: var(--space-xl);
+  border-block-start: var(--size-1px) solid var(--color-border);
 }
 
 .cta-panel__content {
@@ -41,10 +40,6 @@
 }
 
 @media (min-width: 780px) {
-  .cta-panel {
-    padding: var(--space-xl);
-  }
-
   .cta-panel__actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -55,7 +50,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--space-2xl);
-    padding: var(--space-2xl);
+    padding-block-start: var(--space-2xl);
   }
 
   .cta-panel__actions {
@@ -63,8 +58,14 @@
   }
 }
 
+/* Sheet: the journal data controls are something to use, not a closing note. */
 .cta-panel--tools {
   gap: var(--space-lg);
+  padding: var(--space-lg);
+  border: var(--size-1px) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
 }
 
 @media (min-width: 480px) {

@@ -23,6 +23,10 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ## [Unreleased]
 
+### Changed
+
+- Established three shared surface roles in both themes, moving explanatory content from cards onto the open page, reserving raised surfaces for packages, materials, forms, and the journal, and limiting the amber accent to learning steps, key points, and the current journal day.
+
 ### Fixed
 
 - Aligned content across card rows in the materials catalogue, Services page, and homepage services by sizing title areas to the longest title in each row instead of fixed heights, with natural-height cards in browsers without CSS subgrid.

@@ -1,6 +1,6 @@
-.how__grid {
-  display: grid;
-  gap: var(--space-lg);
+.how__list {
+  margin-block-start: var(--space-md);
+  font-size: var(--text-2sm);
 }
 
 @media (min-width: 780px) {

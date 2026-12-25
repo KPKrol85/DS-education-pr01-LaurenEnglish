@@ -2,8 +2,8 @@
   background: var(--color-surface);
   border: var(--size-1px) solid var(--color-border);
   padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sheet);
 }
 
 @media (min-width: 480px) {

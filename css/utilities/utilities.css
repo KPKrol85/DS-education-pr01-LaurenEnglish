@@ -53,6 +53,11 @@
   gap: var(--space-lg);
 }
 
+/* Open content has no inner padding, so its columns need a wider gutter. */
+.grid--open {
+  column-gap: var(--space-xl);
+}
+
 .grid--cards {
   grid-template-columns: minmax(0, 1fr);
 }

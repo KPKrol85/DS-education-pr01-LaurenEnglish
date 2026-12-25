@@ -41,7 +41,7 @@
 .services__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-lg) var(--space-2xl);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -77,14 +77,6 @@
   padding-inline-start: var(--space-md);
   color: var(--color-text-muted);
   font-size: var(--text-2sm);
-}
-
-.services-process__surface {
-  padding: var(--space-lg);
-  border: var(--size-1px) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
 }
 
 .services-process__header {
@@ -148,6 +140,7 @@
   transform: rotate(45deg);
 }
 
+/* Mark: the step number carries the meaning; the accent only emphasizes it. */
 .services-process__number {
   position: relative;
   z-index: 2;
@@ -156,10 +149,9 @@
   place-items: center;
   inline-size: calc(var(--space-xl) + var(--space-2xs));
   block-size: calc(var(--space-xl) + var(--space-2xs));
-  border: var(--size-1px) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-interactive-surface);
-  color: var(--color-primary-dark);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -183,10 +175,6 @@
 }
 
 @media (min-width: 780px) {
-  .services-process__surface {
-    padding: var(--space-xl);
-  }
-
   .services__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

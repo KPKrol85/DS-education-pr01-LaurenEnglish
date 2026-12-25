@@ -11,21 +11,6 @@
   list-style: none;
 }
 
-.timeline {
-  background: var(--color-surface);
-  border: var(--size-1px) solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-}
-
-.timeline__title {
-  font-size: var(--text-lg);
-  margin: 0;
-  padding-bottom: var(--space-sm);
-  border-bottom: var(--size-1px) solid var(--color-border);
-}
-
 .hero__process-list,
 .timeline__list {
   display: grid;
@@ -45,6 +30,7 @@
   counter-increment: process-step;
 }
 
+/* Mark: a learning step is always identified by its number, not by the accent. */
 .hero__process-item::before,
 .timeline__item::before {
   content: counter(process-step);
@@ -53,58 +39,41 @@
   width: var(--space-lg);
   height: var(--space-lg);
   border-radius: var(--radius-pill);
-  background: var(--color-interactive-surface);
-  color: var(--color-primary-dark);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
   font-size: var(--text-xs);
   font-weight: 700;
 }
 
-.how__list {
+/* Mark: decorative amber dots for the key points of an explanation. */
+.list--marked {
   display: grid;
   gap: var(--space-sm);
-  margin: 0;
-  margin-block-start: var(--space-md);
   padding: 0;
   list-style: none;
-  font-size: var(--text-2sm);
 }
 
-.how__list li {
+.list--marked > li {
   position: relative;
   padding-inline-start: var(--space-lg);
 }
 
-.how__list li::before {
+.list--marked > li::before {
   position: absolute;
-  inset-block-start: 0.45em;
+  inset-block-start: 0.55em;
   inset-inline-start: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
+  inline-size: var(--space-xs);
+  block-size: var(--space-xs);
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   content: "";
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .timeline__list {
+  margin-block-start: var(--space-md);
+  padding-block: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  margin-top: var(--space-sm);
 }
 
 .timeline__item {

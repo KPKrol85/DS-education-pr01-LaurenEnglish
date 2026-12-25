@@ -62,6 +62,8 @@ const contrast = (foreground, background) => {
 const pairs = [
   ["body text / page", "color-text", "color-bg", 4.5],
   ["muted text / page", "color-text-muted", "color-bg", 4.5],
+  ["primary text / page", "color-primary", "color-bg", 4.5],
+  ["link text / page", "color-primary-dark", "color-bg", 4.5],
   ["body text / card", "color-text", "color-surface", 4.5],
   ["muted text / card", "color-text-muted", "color-surface", 4.5],
   ["muted text / soft surface", "color-text-muted", "color-surface-soft", 4.5],
@@ -76,6 +78,7 @@ const pairs = [
   ["muted text / hero end", "color-text-muted", "color-hero-surface-end", 4.5],
   ["body text / hero overlay", "color-text", "color-surface-overlay", 4.5],
   ["primary control text", "color-text-on-primary", "color-primary", 4.5],
+  ["step number / mark", "color-text-on-accent", "color-accent", 4.5],
   [
     "disabled control text",
     "color-disabled-text",
@@ -98,6 +101,7 @@ const pairs = [
   ["focus guard / primary", "color-focus-guard", "color-primary", 3],
   ["control boundary / card", "color-control-border", "color-surface", 3],
   ["primary boundary / page", "color-primary", "color-bg", 3],
+  ["primary boundary / card", "color-primary", "color-surface", 3],
   [
     "success boundary",
     "color-status-success-border",

@@ -1,21 +1,38 @@
+/* Page: questions are open rows under thin rules; only an expanded item gains an outline. */
 .accordion {
   --accordion-inline: var(--space-md);
+  --accordion-gap: var(--space-xs);
   --accordion-indicator-size: 28px;
 
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--accordion-gap);
 }
 
 .accordion__item {
-  border: var(--size-1px) solid var(--color-control-border);
+  position: relative;
+  border: var(--size-1px) solid transparent;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+}
+
+/* The rule sits in the gap above the item, clear of its rounded hover and open surfaces. */
+.accordion__item::before {
+  position: absolute;
+  inset-block-start: calc(var(--accordion-gap) / -2 - var(--size-1px));
+  inset-inline: calc(var(--size-1px) * -1);
+  border-block-start: var(--size-1px) solid var(--color-border);
+  content: "";
 }
 
 /* `is-open` is set only by JavaScript, so the no-JavaScript view stays neutral. */
 .accordion__item:has(> .accordion__panel.is-open) {
   border-color: var(--color-primary);
-  background: var(--color-surface-soft);
+  background: var(--color-surface);
+}
+
+/* The outline of an open item replaces the rules above and below it. */
+.accordion__item:has(> .accordion__panel.is-open)::before,
+.accordion__item:has(> .accordion__panel.is-open) + .accordion__item::before {
+  content: none;
 }
 
 .accordion__title {
