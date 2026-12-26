@@ -35,6 +35,9 @@ const HOME_MATERIAL_CATEGORIES = Object.freeze([
   "business",
 ]);
 
+// Opens the homepage shelf as its largest sheet; the emphasis is visual and says nothing about access.
+const HOME_LEAD_MATERIAL_ID = "grammar-clarity-pack";
+
 const escapeHtml = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -118,17 +121,22 @@ const renderMaterialAction = ({ action }, teaserTitle) => {
   return `<a class="button ${escapeHtml(buttonClass)}" href="${escapeHtml(action.href)}"${ariaLabel}>${escapeHtml(action.label)}</a>`;
 };
 
+const getHomeMaterialCardClass = (item) =>
+  `card card--resource resources__teaser-card resources__teaser-card--${item.id === HOME_LEAD_MATERIAL_ID ? "lead" : "compact"}`;
+
 const renderHomeMaterialCard = (item) => {
   const presentation = getMaterialPresentation(item, { surface: "home" });
-  return `            <article class="card card--resource resources__teaser-card" data-material-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-reveal>
-              <h3 class="card__title">${escapeHtml(item.homeTeaser.title)}</h3>
-              <p class="card__text">${escapeHtml(item.homeTeaser.description)}</p>
-              <div class="card__tags">
+  return `            <article class="${getHomeMaterialCardClass(item)}" data-material-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-reveal>
+              <h3 class="card__title resources__teaser-title">${escapeHtml(item.homeTeaser.title)}</h3>
+              <p class="card__text resources__teaser-text">${escapeHtml(item.homeTeaser.description)}</p>
+              <div class="card__tags resources__teaser-tags">
                 <span class="badge">${escapeHtml(presentation.formatLabel)}</span>
                 <span class="badge">${escapeHtml(presentation.categoryLabel)}</span>
                 ${renderAccessBadge(item, presentation)}
               </div>
-              ${renderMaterialAction(presentation, item.homeTeaser.title)}
+              <div class="resources__teaser-action">
+                ${renderMaterialAction(presentation, item.homeTeaser.title)}
+              </div>
             </article>`;
 };
 
@@ -324,6 +332,10 @@ export const validateContentData = () => {
     JSON.stringify(featuredMaterials.map((item) => item.category)) ===
       JSON.stringify(HOME_MATERIAL_CATEGORIES),
     "Homepage material categories must match the teaser order",
+  );
+  assert(
+    featuredMaterials[0].id === HOME_LEAD_MATERIAL_ID,
+    "The lead homepage material must open the featured selection",
   );
   featuredMaterials.forEach((item) => {
     assert(

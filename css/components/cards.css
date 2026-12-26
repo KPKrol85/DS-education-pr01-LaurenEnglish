@@ -65,16 +65,14 @@
   margin-bottom: var(--space-md);
 }
 
-.card--pricing > .button,
-.card--resource > .button {
+.card--pricing > .button {
   align-self: end;
   justify-self: start;
   margin-top: auto;
 }
 
 @media (max-width: 479px) {
-  .card--pricing > .button,
-  .card--resource > .button {
+  .card--pricing > .button {
     justify-self: stretch;
   }
 }

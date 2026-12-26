@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Rebuilt the homepage materials section as a shelf led by one larger sheet beside three compact horizontal sheets, removing the isolated fourth card and shortening the section by about a quarter on wide screens.
 - Rebuilt the homepage offer as an open, numbered service index in place of four equal cards and an asymmetric pricing section led by the Regular package sheet, with quieter supporting notes beside it from 780px.
 - Rebuilt the homepage "Jak uczę" section around one connected four-step learning path, horizontal from 1024px and vertical below, with the method and values as two quieter margin notes in place of three equally weighted columns.
 - Replaced the remaining flag and telephone-box imagery with matching lesson-themed artwork for Lauren's portrait, the contact page, and the shared-link preview, reducing contact hero-image transfers by more than half.
