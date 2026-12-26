@@ -175,30 +175,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-04 — Replace flag symbolism with one imagery system based on lessons
 
-- **Status:** IN PROGRESS — all four images integrated and verified; one acceptance criterion awaits an owner decision.
-- **Progress:** On 2026-12-26, four owner-approved AI-generated images replaced the assets described below: an open study plan on the homepage, a teacher portrait, a lesson conversation on the contact page, and a new Open Graph graphic at 1200 × 630. The existing pipeline generates the photograph variants from PNG masters, and `THIRD-PARTY-NOTICES.md` records sources, terms, and open matters.
-- **Open criterion:** The shared-link graphic matches the palette and is readable at 300px, but its generated lettering is not set in Literata or Inter. The owner either accepts this deviation or requests new artwork.
-- **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 107 tests passed, 10 were skipped by project, and 3 failed; the same two tests also fail on the base revision with the available Chromium 159, one of them intermittently. Both photographs showed no distortion, clipping, or overflow at 375px, 800px, and 1440px in both themes. Firefox, Safari, and physical devices were not tested.
-- **Priority:** P1
-- **Affected area:** Homepage hero image, Lauren's portrait, contact image, and Open Graph graphic.
-- **Evidence:** Source: `scripts/image-config.mjs` and `SITE.socialImage` in `scripts/site-config.mjs`. Visual: `hero-01.jpg` is a distressed flag, `lauren.jpg` uses a flag backdrop, `hero-08.jpg` shows a red telephone box, and `og.png` combines a painted flag with graffiti lettering. Runtime: the portrait appears 3,879px down a 6,239px homepage at 1440px.
-- **Current state:** Four images use different styles and share only British symbols. Their saturated reds and blues sit outside the site's palette.
-- **Design judgment:** The images say "English" but not "Lauren", "lesson", or "calm". The shared-link graphic looks like a different brand.
-- **Proposed improvement:** Define one art direction and apply it to all four uses:
-  - **Subjects:** notes, a planner, books, hands, or a conversation at a table; one portrait of Lauren.
-  - **Light and color:** soft daylight, natural materials, and muted colors that sit well with teal and amber.
-  - **Crop:** one clear focal point with quiet space around it, tested separately for narrow and wide layouts.
-  - **Themes:** images that do not glare against the dark theme.
-  - **Shared-link graphic:** the site's own typography, colors, and plan motif.
-- **Expected value:** A coherent visual story, a recognizable shared link, and imagery that supports the calm message.
-- **Implementation scope:** New image masters processed by the existing pipeline, updated alternative text, and a new Open Graph graphic. Keep the fictional-persona caption. The portrait test in `tests/e2e/about.spec.mjs` fixes the current 420 × 480px format and needs a deliberate update only if that format changes. Possible slices: hero, portrait, contact, and shared-link graphic.
-- **Dependencies:** Owner selection and confirmed rights for every image. Sourcing and generation are separate authorized tasks.
-- **Acceptance criteria:**
-  - All four images follow the approved subject, light, color, and crop rules when viewed side by side.
-  - No primary image relies on a flag to communicate the subject.
-  - Focal points remain visible at 375px, 800px, and 1440px in both themes.
-  - The shared-link graphic uses the site's typefaces and palette and is readable at preview size.
-  - Rights and sources for every new asset are recorded in `THIRD-PARTY-NOTICES.md`.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Four owner-approved AI-generated images with one lesson-based art direction replaced the flag, telephone-box, and graffiti imagery on the homepage, in Lauren's portrait, on the contact page, and in the 1200 × 630 Open Graph graphic. `THIRD-PARTY-NOTICES.md` records their sources, terms, and open matters. **Accepted deviation:** the Open Graph lettering is part of the generated artwork and is not set in Literata or Inter; the owner accepted it on 2026-12-26.
+- **Verification:** GitHub Actions passed on the implementation commit `c6d594b`, covering the static gate, image tests, Vite and PWA checks, and the complete Playwright suite (110 passed, 10 skipped by project). Both new photographs showed no distortion, clipping, or overflow at 375px, 800px, and 1440px in both themes, and the Open Graph text is readable at 300px. Firefox, Safari, and physical devices were not tested.
 - **Impact:** High
 - **Effort:** Large
 
