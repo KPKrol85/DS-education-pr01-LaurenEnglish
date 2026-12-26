@@ -99,32 +99,79 @@
   box-shadow: var(--shadow-sheet);
 }
 
+/* Sheet: the learning plan and its photograph share one surface, and the plan leads. */
 .hero__card--process {
+  justify-self: start;
+  width: 100%;
+  max-width: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero__process-body {
   display: grid;
   gap: var(--space-md);
+  padding: var(--space-lg);
 }
 
 .hero__process-title,
-.hero__process-description,
-.hero__process-list {
+.hero__process-description {
   margin: 0;
 }
 
 .hero__process-title {
-  font-size: var(--text-lg);
+  font-size: var(--text-heading);
+  line-height: 1.25;
 }
 
 .hero__process-description {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-2sm);
 }
 
 .hero__process-list {
+  gap: var(--space-lg);
+}
+
+/* The mark is taller than its text, so the first line sits on the baseline of the number. */
+.hero__process-item {
+  position: relative;
+  grid-template-columns: var(--space-xl) minmax(0, 1fr);
+  align-items: baseline;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.hero__process-item::before {
+  width: var(--space-xl);
+  height: var(--space-xl);
   font-size: var(--text-sm);
+}
+
+/* Decorative rule joining the marks into one sequence. */
+.hero__process-item:not(:last-child)::after {
+  position: absolute;
+  inset-block: var(--space-xl) calc(var(--space-lg) * -1);
+  inset-inline-start: calc(var(--space-xl) / 2 - var(--size-1px));
+  inline-size: calc(var(--size-1px) * 2);
+  background: var(--color-border);
+  content: "";
 }
 
 .hero__process-link {
   justify-self: start;
+}
+
+/* The frame crops the photograph to a supporting band; the image itself keeps its proportions. */
+.hero__media--process {
+  display: grid;
+  align-content: center;
+  max-width: none;
+  aspect-ratio: 5 / 2;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .hero--services .hero__services-summary {
@@ -373,6 +420,10 @@
     align-items: center;
   }
 
+  .hero__card--process {
+    justify-self: center;
+  }
+
   .hero--contact .hero__visual--contact {
     justify-items: end;
   }
@@ -380,5 +431,11 @@
   .hero--services .hero__services-list {
     gap: var(--space-sm);
     margin-top: var(--space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__process-body {
+    padding: var(--space-xl);
   }
 }

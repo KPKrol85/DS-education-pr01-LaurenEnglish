@@ -167,27 +167,16 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-03 — Make the learning plan the visual anchor of the homepage hero
 
-- **Status:** Proposed
-- **Priority:** P1
-- **Affected area:** Homepage hero composition on desktop, tablet, and mobile.
-- **Evidence:** Source: `#hero`, `.hero__media`, and `.hero__card--process` in `index.html`. Runtime: at 1440px, the flag is 520 × 391px and the plan card below it is 536 × 312px; at 375px, the plan card begins below the first screen. Visual: the flag is the strongest element in both themes, especially in the dark theme.
-- **Current state:** The right column stacks two separate rounded boxes: a flag image and a card titled "Od celu do postępu".
-- **Design judgment:** The heading promises a clear plan, but the flag receives the attention. The two boxes compete instead of forming one image.
-- **Proposed improvement:** Compose one hero object: a plan sheet built from the existing three steps, supported by a smaller lesson photograph. The plan should dominate at every width and introduce the visual motif used later on the site.
-- **Expected value:** A first screen specific to this brand, and direct agreement between message and image.
-- **Implementation scope:** Hero markup and styles only. Keep the heading, both main actions, the journal link, the existing step copy, and one eagerly loaded hero image, which `scripts/check-pwa.mjs` requires. Possible slices: desktop composition, mobile sequence, and final image integration.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02. Final approval depends on the photograph from IMP-DESIGN-04.
-- **Acceptance criteria:**
-  - The plan is the single dominant visual element at 375px, 800px, and 1440px in both themes.
-  - At 375 × 812px, the heading, primary action, and beginning of the plan are visible without scrolling.
-  - Reading and keyboard order follow heading, introduction, actions, plan, and image.
-  - The composition remains usable at 320px and 200% zoom, and the image stays within the existing size limits.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** One learning sheet now holds the plan heading, the three connected steps, the journal link, and a cropped band of the new study-plan photograph. The plan covers 1.8 to 3.8 times the area of the photograph, depending on width, and narrow screens show the introduction and actions first.
+- **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 107 tests passed, 10 were skipped by project, and 3 unrelated tests exceeded their time limits on a loaded machine; each passed when run alone, one of them in 5 of 6 attempts. At 375 × 812px the heading, primary action, and first step are visible without scrolling; 19 widths from 320px to 1920px in both themes and actual 200% browser zoom showed no overflow or clipping. Firefox, Safari, and physical devices were not tested.
 - **Impact:** High
 - **Effort:** Large
 
 ### IMP-DESIGN-04 — Replace flag symbolism with one imagery system based on lessons
 
-- **Status:** Proposed
+- **Status:** IN PROGRESS — homepage photograph integrated; Lauren's portrait, the contact image, and the Open Graph graphic remain.
+- **Progress:** On 2026-12-26, an owner-approved photograph of an open study plan replaced the flag `hero-01.jpg` described below. The existing pipeline generates its variants from `hero.png`, and `THIRD-PARTY-NOTICES.md` records its origin.
 - **Priority:** P1
 - **Affected area:** Homepage hero image, Lauren's portrait, contact image, and Open Graph graphic.
 - **Evidence:** Source: `scripts/image-config.mjs` and `SITE.socialImage` in `scripts/site-config.mjs`. Visual: `hero-01.jpg` is a distressed flag, `lauren.jpg` uses a flag backdrop, `hero-08.jpg` shows a red telephone box, and `og.png` combines a painted flag with graffiti lettering. Runtime: the portrait appears 3,879px down a 6,239px homepage at 1440px.

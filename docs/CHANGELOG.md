@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Rebuilt the homepage hero around one learning sheet that combines the three-step plan, the journal link, and a new lesson photograph in place of the British flag, making the plan the leading element at every width in both themes.
 - Established a responsive editorial type scale with separate homepage, page-title, key-section, and supporting-section levels, one Literata lead per primary page, a uniform margin label, and a homepage title that keeps the brand name on one line.
 - Established three shared surface roles in both themes, moving explanatory content from cards onto the open page, reserving raised surfaces for packages, materials, forms, and the journal, and limiting the amber accent to learning steps, key points, and the current journal day.
 

@@ -32,7 +32,7 @@ const CONTACT_TOPICS = [
 
 const LEGAL_UPDATE_DATES = {
   privacy: "2026-12-23",
-  terms: "2026-12-23",
+  terms: "2026-12-26",
   cookies: "2026-12-23",
 };
 

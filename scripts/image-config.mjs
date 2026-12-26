@@ -46,12 +46,12 @@ export const HERO_IMAGE_SIZES = [
 export const CONTENT_IMAGE_ASSETS = Object.freeze([
   createImageAsset({
     key: "homepage-hero",
-    fallbackPath: "/assets/img/hero/hero-01-1080.jpg",
-    width: 1600,
-    height: 1200,
+    fallbackPath: "/assets/img/hero/hero-1080.jpg",
+    width: 1448,
+    height: 1086,
     responsiveWidths: [540, 720, 1080],
     sizes: HERO_IMAGE_SIZES,
-    sourcePath: "/assets/image-sources/hero/hero-01.jpg",
+    sourcePath: "/assets/image-sources/hero/hero.png",
   }),
   createImageAsset({
     key: "contact-hero",
