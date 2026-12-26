@@ -55,18 +55,20 @@ export const CONTENT_IMAGE_ASSETS = Object.freeze([
   }),
   createImageAsset({
     key: "contact-hero",
-    fallbackPath: "/assets/img/hero/hero-08-1080.jpg",
-    width: 1600,
-    height: 1200,
+    fallbackPath: "/assets/img/hero/hero-contact-1080.jpg",
+    width: 1448,
+    height: 1086,
     responsiveWidths: [540, 720, 1080],
     sizes: HERO_IMAGE_SIZES,
-    sourcePath: "/assets/image-sources/hero/hero-08.jpg",
+    sourcePath: "/assets/image-sources/hero/hero-contact.png",
   }),
   createImageAsset({
     key: "about-portrait",
     fallbackPath: "/assets/img/about/lauren.jpg",
-    width: 420,
-    height: 480,
+    width: 1173,
+    height: 1341,
+    responsiveWidths: [420],
+    sourcePath: "/assets/image-sources/about/lauren.png",
   }),
 ]);
 

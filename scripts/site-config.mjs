@@ -28,7 +28,7 @@ export const SITE = Object.freeze({
     type: "image/png",
     width: 1200,
     height: 630,
-    alt: "Lauren English — nauka angielskiego w spokojnym rytmie.",
+    alt: "Lauren English — Jasny plan nauki języka angielskiego. Projekt demonstracyjny, KP_Code Digital Studio. Obok napisów notatnik z celami nauki, książka i kubek kawy na biurku.",
   }),
 });
 

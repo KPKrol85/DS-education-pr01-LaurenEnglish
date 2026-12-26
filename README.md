@@ -241,8 +241,8 @@ Pełne warunki, w których polska wersja jest rozstrzygająca, zawiera [LICENSE.
 - Font Literata jest dołączony na licencji SIL Open Font License 1.1; tekst licencji znajduje się w [assets/fonts/OFL-Literata.txt](assets/fonts/OFL-Literata.txt).
 - Ikony inline SVG z komentarzem atrybucyjnym pochodzą z Font Awesome Free v7.3.1 (CC BY 4.0). Oryginalne komentarze licencyjne są zachowane przy ikonach, zgodnie z [warunkami Font Awesome Free](https://fontawesome.com/license/free).
 - Ikony jasnego i ciemnego motywu pochodzą z darmowego planu [Icons8](https://icons8.com); wymagany link znajduje się we wspólnej stopce.
-- Główne zdjęcie na stronie głównej zostało wygenerowane przez AI i nie pochodzi z biblioteki Canva Pro; szczegóły opisuje [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-- Portret Lauren i zdjęcie na stronie kontaktowej pochodzą z biblioteki Canva Pro, a logo fikcyjnej marki Lauren English powstało na bazie projektu z tej biblioteki; podlegają [licencji treści Canva](https://www.canva.com/policies/content-license-agreement/).
+- Zdjęcia na stronie głównej i kontaktowej, portret Lauren oraz grafika Open Graph zostały wygenerowane przez AI w OpenAI ImageGen; szczegóły opisuje [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Logo fikcyjnej marki Lauren English powstało na bazie projektu z biblioteki Canva Pro i podlega [licencji treści Canva](https://www.canva.com/policies/content-license-agreement/).
 - Build publikuje licencje fontów z `assets/fonts/` oraz licencje kodu dołączanego przez Vite z `assets/licenses/`.
 
 ## EN
@@ -486,6 +486,6 @@ Full terms, with the Polish version prevailing, are available in [LICENSE.md](LI
 - Literata is included under the SIL Open Font License 1.1; the license text is available in [assets/fonts/OFL-Literata.txt](assets/fonts/OFL-Literata.txt).
 - Inline SVG icons with an attribution comment come from Font Awesome Free v7.3.1 (CC BY 4.0). Original license comments are preserved next to the icons in accordance with the [Font Awesome Free terms](https://fontawesome.com/license/free).
 - The light and dark theme icons come from the [Icons8](https://icons8.com) free plan; the shared footer carries the required link.
-- The homepage hero photograph is AI-generated and does not come from the Canva Pro library; details are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-- The Lauren portrait and the contact page photograph come from the Canva Pro library, and the logo of the fictional Lauren English brand is based on a design from that library; all three are subject to the [Canva content license](https://www.canva.com/policies/content-license-agreement/).
+- The homepage and contact photographs, the Lauren portrait, and the Open Graph graphic are AI-generated with OpenAI ImageGen; details are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- The logo of the fictional Lauren English brand is based on a design from the Canva Pro library and is subject to the [Canva content license](https://www.canva.com/policies/content-license-agreement/).
 - The build publishes the font licenses from `assets/fonts/` and the licenses for code emitted by Vite from `assets/licenses/`.
