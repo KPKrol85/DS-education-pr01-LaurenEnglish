@@ -97,8 +97,9 @@ html[data-theme="dark"] {
   *:not(.theme-toggle__icon)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
+    /* A near-zero duration still transitions every property, which leaves the layout
+       stale for a frame after a style change and can misplace an anchor scroll. */
+    transition: none !important;
   }
 }
 

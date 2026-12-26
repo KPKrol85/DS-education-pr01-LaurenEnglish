@@ -366,6 +366,62 @@ test("project anchor targets clear the sticky header", async ({ page }) => {
   expectCleanDiagnostics(diagnostics);
 });
 
+test("FAQ anchor holds its position when styles resolve before the stylesheet", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  // A held timeline settles the race deterministically: the anchor scroll
+  // happens before any transition could advance.
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send("Animation.enable");
+  await devtools.send("Animation.setPlaybackRate", { playbackRate: 0 });
+
+  let releaseStylesheet;
+  const stylesheetReleased = new Promise((resolve) => {
+    releaseStylesheet = resolve;
+  });
+  await page.route("**/*.css", async (route) => {
+    await stylesheetReleased;
+    await route.continue();
+  });
+
+  await page.goto("/index.html#faq", { waitUntil: "commit" });
+  await page.waitForFunction(() => document.querySelector(".footer"), null, {
+    polling: 50,
+  });
+
+  // A trace recorder or browser extension reading layout this early resolves
+  // every element's style without the stylesheet.
+  const appliedStylesheets = await page.evaluate(() => {
+    document.body.getBoundingClientRect();
+    return document.styleSheets.length;
+  });
+  expect(appliedStylesheets).toBe(0);
+
+  releaseStylesheet();
+  await page.waitForLoadState("load");
+  await expectCompactHomepageAnchorFocus(page, "faq");
+
+  await devtools.send("Animation.setPlaybackRate", { playbackRate: 1 });
+  const position = await page.evaluate(async () => {
+    await Promise.allSettled(
+      document.getAnimations().map((animation) => animation.finished),
+    );
+    const section = document.getElementById("faq");
+
+    return {
+      offset: Number.parseFloat(getComputedStyle(section).scrollMarginTop),
+      top: section.getBoundingClientRect().top,
+    };
+  });
+
+  expect(Math.abs(position.top - position.offset)).toBeLessThanOrEqual(1);
+  await expectAnchorToClearHeader(page, "faq");
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("mobile drawer is inert when closed and contains keyboard focus when open", async ({
   page,
 }, testInfo) => {

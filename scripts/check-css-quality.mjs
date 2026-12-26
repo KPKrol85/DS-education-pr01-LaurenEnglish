@@ -250,7 +250,7 @@ for (const [file, source] of nonTokenSources) {
 }
 
 const importantAllowlist = new Map([
-  ["base/base.css", 5],
+  ["base/base.css", 4],
   ["sections/reveal.css", 1],
 ]);
 for (const [file, source] of sources) {

@@ -36,6 +36,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Prevented anchor navigation in reduced-motion mode from intermittently scrolling past targets such as the homepage FAQ, by disabling CSS transitions instead of shortening them to a near-zero duration.
 - Aligned content across card rows in the materials catalogue, Services page, and homepage services by sizing title areas to the longest title in each row instead of fixed heights, with natural-height cards in browsers without CSS subgrid.
 - Aligned section headings with the content below them across the six primary pages by removing the inline offset from the shared section header.
 - Unified the 404, offline, and form confirmation pages in one branded, responsive layout and applied the stored theme on pages without a theme toggle.
