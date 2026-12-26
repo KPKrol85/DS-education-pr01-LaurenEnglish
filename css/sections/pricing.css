@@ -1,5 +1,10 @@
+/* The homepage teaser keeps the shared container, so its edges match the neighbouring sections. */
+.pricing--home {
+  --pricing-container-max: var(--layout-container-max);
+}
+
 .pricing__teaser {
-  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-xl);
 }
 
 .pricing__header {
@@ -67,28 +72,73 @@
   transform: rotate(-45deg);
 }
 
+/* Page: the supporting note stays quieter than the package sheet and is set apart by one margin rule. */
 .pricing__overview {
-  display: grid;
-  gap: var(--space-md);
-  align-content: start;
+  min-inline-size: 0;
+  padding-inline-start: var(--space-lg);
+  border-inline-start: var(--size-1px) solid var(--color-border);
 }
 
-.pricing__overview > .card__title {
-  margin-bottom: 0;
+.pricing__overview-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.pricing__overview-list {
+  font-size: var(--text-2sm);
+  text-wrap: pretty;
+}
+
+/* Sheet: the featured package leads the section through its width, inner spacing, and larger title. */
+.pricing__package {
+  gap: var(--space-md);
+}
+
+.pricing__package-title {
+  margin: 0;
+  font-size: var(--text-heading);
+  line-height: 1.25;
+}
+
+.pricing__package-description {
+  margin: 0;
+}
+
+.pricing__package-benefits {
+  margin: 0;
+  padding-block-start: var(--space-md);
+  border-block-start: var(--size-1px) solid var(--color-border);
+  text-wrap: pretty;
 }
 
 @media (min-width: 780px) {
   .pricing__teaser {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    column-gap: var(--space-2xl);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-xl);
+  }
+
+  /* The note shares the block padding of the sheet, so both headings start on one line. */
+  .pricing__overview {
+    padding-block: var(--space-xl);
+  }
+
+  .pricing__overview-title {
+    line-height: calc(var(--text-heading) * 1.25);
+  }
+
+  .pricing__package {
+    padding: var(--space-xl);
   }
 }
 
 @media (min-width: 1024px) {
   .pricing > .container {
     width: min(
-      calc(var(--layout-container-max) + var(--space-3xl)),
+      var(
+        --pricing-container-max,
+        calc(var(--layout-container-max) + var(--space-3xl))
+      ),
       calc(100% - var(--space-xl))
     );
   }

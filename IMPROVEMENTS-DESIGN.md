@@ -183,10 +183,13 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-05 — Reshape the homepage into one continuous plan
 
-- **Status:** IN PROGRESS — slice 05A implemented and verified; slices 05B, 05C, and 05D pending.
+- **Status:** IN PROGRESS — slices 05A and 05B implemented and verified; slices 05C and 05D pending.
 - **Slice 05A — The Learning Path (completed 2026-12-26):**
   - **Result:** "Jak uczę" now leads with the four-step process as one connected path with marks 01–04, horizontal from 1024px and vertical below. Methods and values follow as two margin notes, and all existing copy is unchanged.
   - **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 98 tests passed, 10 were skipped by project, and 12 failed under parallel load; each of the 12 passed when rerun. At 320, 375, 800, 1024, and 1440px in both themes, the section showed no overflow or clipping, and the rest of the homepage showed no visual differences. Firefox, Safari, and physical devices were not tested.
+- **Slice 05B — The Learning Offer (completed 2026-12-26):**
+  - **Result:** "Usługi" is now an open index of four ruled rows numbered 01–04, with the description beside the title from 780px and the badge in its own column from 1024px. In "Regularny rytm nauki", the Regular package sheet leads at about 42:58 beside a quieter margin note from 780px, and the two stack below that width. All copy, badges, package data, and links are unchanged.
+  - **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 109 tests passed, 10 were skipped by project, and one unrelated journal export test failed under parallel load, then passed in each of 6 reruns. Both sections showed no overflow, clipping, or overlap at 17 widths from 320px to 1920px or with doubled text size at five widths, and were reviewed in both themes. The rest of the homepage and the other 11 pages matched the previous version pixel for pixel at 320, 375, 800, 1024, and 1440px in both themes. Firefox, Safari, and physical devices were not tested.
 - **Priority:** P1
 - **Affected area:** Homepage sections "Jak uczę", "Usługi", "Regularny rytm nauki", "Materiały do nauki", and "O mnie".
 - **Evidence:** Source: the hero, "Jak uczę", "W ramach współpracy", and "Jak pracuję" lists repeatedly cover goals, planning, materials, and feedback. Runtime: at 1440px, four material cards in three columns leave a single card in the second row, and that section is 1,045px tall. Visual: consecutive card rows have similar weight.

@@ -25,28 +25,6 @@
     var(--shadow-sheet);
 }
 
-.card--service {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  height: 100%;
-}
-
-.card--service > .badge {
-  align-self: end;
-  justify-self: start;
-}
-
-/* Row tracks are shared with the parent grid, so the longest title in a row sets the title height. */
-@media (min-width: 780px) {
-  @supports (grid-template-rows: subgrid) {
-    .card--service {
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-  }
-}
-
 .card--pricing,
 .card--resource {
   display: grid;

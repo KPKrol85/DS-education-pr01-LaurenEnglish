@@ -66,9 +66,9 @@ const getPackageButtonClass = (packageRecord) =>
 
 const renderHomePackageCard = (packageRecord) =>
   `            <article class="card card--pricing card--highlight pricing__package" data-package-key="${escapeHtml(packageRecord.key)}" data-reveal>
-              <h3 class="card__title">Pakiet ${escapeHtml(packageRecord.label)}</h3>
-              <p class="card__text">${escapeHtml(packageRecord.homeTeaser.description)}</p>
-              <ul class="list pricing__package-list" role="list">
+              <h3 class="card__title pricing__package-title">Pakiet ${escapeHtml(packageRecord.label)}</h3>
+              <p class="card__text pricing__package-description">${escapeHtml(packageRecord.homeTeaser.description)}</p>
+              <ul class="pricing__benefits pricing__package-benefits" role="list">
 ${renderBenefits(packageRecord.homeTeaser.benefits)}
               </ul>
             </article>`;

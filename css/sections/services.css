@@ -71,6 +71,52 @@
   font-size: var(--text-2sm);
 }
 
+/* Page: the homepage index lists the services as open rows under thin rules, without steps or containers. */
+.services-index {
+  border-block-end: var(--size-1px) solid var(--color-border);
+}
+
+.services-index__item {
+  display: grid;
+  grid-template-columns: minmax(var(--space-lg), max-content) minmax(0, 1fr);
+  gap: var(--space-xs) var(--space-sm);
+  align-items: baseline;
+  padding-block: var(--space-lg);
+  border-block-start: var(--size-1px) solid var(--color-border);
+}
+
+.services-index__number {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The badge ends the title line and drops below it only when enlarged text leaves no room for both. */
+.services-index__heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+.services-index__title {
+  flex: 1 1 9rem;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+}
+
+.services-index__description {
+  grid-column: 2;
+  max-inline-size: var(--content-measure);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2sm);
+}
+
 .services-process__header {
   max-inline-size: 46rem;
   margin-block-end: var(--space-xl);
@@ -163,6 +209,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* The description starts at the middle of the container, in line with the second margin note above. */
+  .services-index__item {
+    grid-template-columns:
+      minmax(var(--space-xl), max-content) minmax(0, 1fr)
+      calc(50% - var(--space-xl) / 2);
+    column-gap: var(--space-lg);
+    padding-block: var(--space-md);
+  }
+
+  .services-index__heading {
+    flex-direction: column;
+    margin-inline-end: var(--space-xs);
+  }
+
+  .services-index__title {
+    flex: none;
+  }
+
+  .services-index__description {
+    grid-column: auto;
+  }
+
   /* Row tracks are shared with the parent grid, so the longest title in a row sets the title height. */
   @supports (grid-template-rows: subgrid) {
     .services__audience-card {
@@ -181,6 +249,17 @@
     .services__scope {
       align-self: end;
     }
+  }
+}
+
+/* The badges form their own column where the longest title fits beside them on one line. */
+@media (min-width: 1024px) {
+  .services-index__heading {
+    flex-direction: row;
+  }
+
+  .services-index__title {
+    flex: 0 1 19rem;
   }
 }
 
