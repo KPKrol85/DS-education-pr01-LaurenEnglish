@@ -183,35 +183,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-05 — Reshape the homepage into one continuous plan
 
-- **Status:** IN PROGRESS — slices 05A, 05B, and 05C implemented and verified; slice 05D pending.
-- **Slice 05A — The Learning Path (completed 2026-12-26):**
-  - **Result:** "Jak uczę" now leads with the four-step process as one connected path with marks 01–04, horizontal from 1024px and vertical below. Methods and values follow as two margin notes, and all existing copy is unchanged.
-  - **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 98 tests passed, 10 were skipped by project, and 12 failed under parallel load; each of the 12 passed when rerun. At 320, 375, 800, 1024, and 1440px in both themes, the section showed no overflow or clipping, and the rest of the homepage showed no visual differences. Firefox, Safari, and physical devices were not tested.
-- **Slice 05B — The Learning Offer (completed 2026-12-26):**
-  - **Result:** "Usługi" is now an open index of four ruled rows numbered 01–04, with the description beside the title from 780px and the badge in its own column from 1024px. In "Regularny rytm nauki", the Regular package sheet leads at about 42:58 beside a quieter margin note from 780px, and the two stack below that width. All copy, badges, package data, and links are unchanged.
-  - **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 109 tests passed, 10 were skipped by project, and one unrelated journal export test failed under parallel load, then passed in each of 6 reruns. Both sections showed no overflow, clipping, or overlap at 17 widths from 320px to 1920px or with doubled text size at five widths, and were reviewed in both themes. The rest of the homepage and the other 11 pages matched the previous version pixel for pixel at 320, 375, 800, 1024, and 1440px in both themes. Firefox, Safari, and physical devices were not tested.
-- **Slice 05C — The Learning Shelf (completed 2026-12-26):**
-  - **Result:** "Materiały do nauki" is now a complete shelf: the grammar material leads as the largest sheet beside three compact horizontal sheets, at about 38:62 from a section width of 64rem. Below that the lead sheet spans the full width above the compact sheets, which stack their content below 40rem. The breakpoints follow the section width in rem, so enlarged text returns to the narrower layouts. All copy, badges, material data, and links are unchanged.
-  - **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 106 tests passed, 10 were skipped by project, and 4 tests outside this section failed on a loaded machine; each passed in all 4 isolated reruns. The section fell from 1,051px to 802px at 1440px and is no taller at 320, 375, 800, and 1024px. It showed no overlap or content outside its sheets at 31 widths from 320px to 1920px, or with text enlarged up to 200%. The other homepage sections and the other 11 pages showed no visual differences at 320, 375, 800, 1024, and 1440px in both themes. Firefox, Safari, and physical devices were not tested.
-- **Priority:** P1
-- **Affected area:** Homepage sections "Jak uczę", "Usługi", "Regularny rytm nauki", "Materiały do nauki", and "O mnie".
-- **Evidence:** Source: the hero, "Jak uczę", "W ramach współpracy", and "Jak pracuję" lists repeatedly cover goals, planning, materials, and feedback. Runtime: at 1440px, four material cards in three columns leave a single card in the second row, and that section is 1,045px tall. Visual: consecutive card rows have similar weight.
-- **Current state:** Eight lists appear in four homepage sections. The method is described in the hero and in three later sections, each time as a list inside or beside a card.
-- **Design judgment:** The method is the brand's strongest idea, but repetition weakens it. Services, packages, and materials then arrive with no change of pace.
-- **Proposed improvement:** Give each section one role and a matching form:
-  - **Jak uczę:** the signature section, with the four-step process as one connected plan and methods and values as margin notes.
-  - **Usługi:** an open, scannable index instead of four equal cards.
-  - **Regularny rytm nauki:** one featured package sheet with quieter supporting text.
-  - **Materiały do nauki:** a complete shelf with one lead item and three smaller ones, without a stray card.
-  - **O mnie:** a quiet, personal pause led by the portrait and Lauren's opening sentence.
-- **Expected value:** A clear narrative, a memorable centre, and deliberate alternation between emphasis and quiet.
-- **Implementation scope:** Homepage markup and section styles. Keep section order, IDs, navigation targets, focus behavior, and links. Package and material cards are generated by `scripts/content-renderers.mjs`, so changes begin there. Possible slices: method, services and package, materials, and about.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02. Shortening repeated copy is an owner decision; the composition must also work with the current text.
-- **Acceptance criteria:**
-  - The method has one dominant presentation after the hero.
-  - No two adjacent sections use the same equal-card layout.
-  - The materials section forms a complete composition at 375px, 800px, 1024px, and 1440px.
-  - Existing anchors, focus movement, content order, and both themes work as before.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Each homepage section now has one role and form: a connected four-step path in "Jak uczę" (05A), an open service index and a leading Regular package sheet (05B), a shelf with one lead and three compact material sheets (05C), and a personal pause led by Lauren's opening statement and portrait (05D). In "O mnie", the two stand side by side above two quieter notes from a section width of 48.75rem (780px); below it, the portrait directly follows the introduction. All copy, data, images, disclosures, anchors, and links are unchanged.
+- **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed for every slice; the last complete Playwright run passed (110 passed, 10 skipped by project), while the `#faq` anchor test fails intermittently, also on the version before 05D, and other failures in earlier runs did not recur in repeated runs. All four sections showed no overflow or clipping at 320, 375, 800, 1024, and 1440px in both themes, and neither the rest of the homepage nor, in 05B–05D, the other 11 pages showed visual differences; at 1440px the materials section fell from 1,051px to 802px and "O mnie" grew from 832px to 911px. With text at 200%, one word in "O mnie" extends 8px into the page margin at 320px, as before; Firefox, Safari, and physical devices were not tested.
 - **Impact:** High
 - **Effort:** Large
 
