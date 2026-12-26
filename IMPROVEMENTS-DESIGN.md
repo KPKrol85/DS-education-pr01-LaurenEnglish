@@ -183,7 +183,10 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-05 — Reshape the homepage into one continuous plan
 
-- **Status:** Proposed
+- **Status:** IN PROGRESS — slice 05A implemented and verified; slices 05B, 05C, and 05D pending.
+- **Slice 05A — The Learning Path (completed 2026-12-26):**
+  - **Result:** "Jak uczę" now leads with the four-step process as one connected path with marks 01–04, horizontal from 1024px and vertical below. Methods and values follow as two margin notes, and all existing copy is unchanged.
+  - **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 98 tests passed, 10 were skipped by project, and 12 failed under parallel load; each of the 12 passed when rerun. At 320, 375, 800, 1024, and 1440px in both themes, the section showed no overflow or clipping, and the rest of the homepage showed no visual differences. Firefox, Safari, and physical devices were not tested.
 - **Priority:** P1
 - **Affected area:** Homepage sections "Jak uczę", "Usługi", "Regularny rytm nauki", "Materiały do nauki", and "O mnie".
 - **Evidence:** Source: the hero, "Jak uczę", "W ramach współpracy", and "Jak pracuję" lists repeatedly cover goals, planning, materials, and feedback. Runtime: at 1440px, four material cards in three columns leave a single card in the second row, and that section is 1,045px tall. Visual: consecutive card rows have similar weight.

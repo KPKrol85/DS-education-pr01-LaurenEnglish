@@ -1,10 +1,120 @@
+/* Page: the learning path is one connected sequence set directly on the page, and it leads the section. */
+.timeline__heading {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--text-heading);
+  line-height: 1.25;
+}
+
+.timeline__list {
+  --timeline-mark-size: calc(var(--space-xl) + var(--space-xs));
+  --timeline-gap: var(--space-lg);
+
+  gap: var(--timeline-gap);
+  padding: 0;
+}
+
+/* The mark is taller than its text, so the title sits on the baseline of the number. */
+.timeline__item {
+  position: relative;
+  grid-template-columns: var(--timeline-mark-size) minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-md);
+  align-items: baseline;
+}
+
+/* The list already announces each position, so the visible number has empty alternative text. */
+.timeline__item::before {
+  grid-row: 1 / span 2;
+  width: var(--timeline-mark-size);
+  height: var(--timeline-mark-size);
+  font-size: var(--text-sm);
+  content: counter(process-step, decimal-leading-zero);
+  content: counter(process-step, decimal-leading-zero) / "";
+}
+
+/* Decorative rule joining each mark to the next one. */
+.timeline__item:not(:last-child)::after {
+  position: absolute;
+  inset-block: var(--timeline-mark-size) calc(var(--timeline-gap) * -1);
+  inset-inline-start: calc(var(--timeline-mark-size) / 2 - var(--size-1px));
+  inline-size: calc(var(--size-1px) * 2);
+  background: var(--color-border);
+  content: "";
+}
+
+.timeline__title {
+  font-family: var(--font-family-heading);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.timeline__text {
+  grid-column: 2;
+  color: var(--color-text-muted);
+  font-size: var(--text-2sm);
+  text-wrap: pretty;
+}
+
+/* Margin notes: quieter than the path, set apart by space and one thin rule each. */
+.how__notes {
+  display: grid;
+  gap: var(--space-lg);
+  margin-block-start: var(--space-xl);
+}
+
+.how__note {
+  min-inline-size: 0;
+  padding-inline-start: var(--space-lg);
+  border-inline-start: var(--size-1px) solid var(--color-border);
+}
+
 .how__list {
-  margin-block-start: var(--space-md);
   font-size: var(--text-2sm);
 }
 
+/* The path stays vertical, and each step reads as one line of the plan: number, title, description. */
 @media (min-width: 780px) {
-  .how__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .timeline__item {
+    grid-template-columns: var(--timeline-mark-size) 14rem minmax(0, 1fr);
+  }
+
+  .timeline__item::before {
+    grid-row: auto;
+  }
+
+  .timeline__text {
+    grid-column: auto;
+  }
+
+  .how__notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+    margin-block-start: var(--space-2xl);
+  }
+}
+
+/* Four columns start where the longest step title fits on one line. */
+@media (min-width: 1024px) {
+  .timeline__list {
+    --timeline-gap: var(--space-xl);
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .timeline__item::before {
+    margin-block-end: var(--space-sm);
+  }
+
+  .timeline__item:not(:last-child)::after {
+    inset-block: calc(var(--timeline-mark-size) / 2 - var(--size-1px)) auto;
+    inset-inline: var(--timeline-mark-size) calc(var(--timeline-gap) * -1);
+    inline-size: auto;
+    block-size: calc(var(--size-1px) * 2);
   }
 }

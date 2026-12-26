@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Rebuilt the homepage "Jak uczę" section around one connected four-step learning path, horizontal from 1024px and vertical below, with the method and values as two quieter margin notes in place of three equally weighted columns.
 - Replaced the remaining flag and telephone-box imagery with matching lesson-themed artwork for Lauren's portrait, the contact page, and the shared-link preview, reducing contact hero-image transfers by more than half.
 - Rebuilt the homepage hero around one learning sheet that combines the three-step plan, the journal link, and a new lesson photograph in place of the British flag, making the plan the leading element at every width in both themes.
 - Established a responsive editorial type scale with separate homepage, page-title, key-section, and supporting-section levels, one Literata lead per primary page, a uniform margin label, and a homepage title that keeps the brand name on one line.
