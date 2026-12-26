@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { ALL_PAGES, LEGAL_PAGES, SHARED_SHELL_PAGES } from "./site-config.mjs";
+import { ALL_PAGES, LEGAL_PAGES, SHARED_SHELL_PAGES, SITE } from "./site-config.mjs";
 import { FOOTER_BRAND_DESCRIPTION, FOOTER_CONTACT, FOOTER_COPYRIGHT, FOOTER_LEGAL_LINKS, FOOTER_SOCIAL_LINKS } from "./shared-shell.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -341,7 +341,10 @@ for (const { file, description } of ALL_PAGES) {
     .replace(PROJECT_DISCLOSURE_REGION, "")
     .replace(FOOTER_REGION, (footer) => footer.replace(FOOTER_DISCLOSURE, ""));
   if (description) {
-    productHtml = productHtml.replace(SEO_REGION, (head) => head.replaceAll(description, ""));
+    // Only the exact approved description and social image text, within the metadata, may name the demonstration.
+    productHtml = productHtml.replace(SEO_REGION, (head) =>
+      head.replaceAll(description, "").replaceAll(SITE.socialImage.alt, ""),
+    );
   }
   if (file === "index.html") {
     for (const notice of HOME_TRANSPARENCY_NOTICES) {

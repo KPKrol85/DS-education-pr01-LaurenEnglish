@@ -49,15 +49,34 @@ The check mark in [services.html](services.html) is a single three-point stroke 
 
 ## Images and Graphics
 
-- **Photography.** The project owner confirms that the Lauren portrait and the contact photograph were selected from the Canva Pro library. Their masters, `lauren.jpg` and `hero-08.jpg`, contain Canva export metadata dated July 2026. The metadata identifies Canva designs, not the individual library assets. The photographs are licensed, not owned by KP_Code, and other Canva users may use the same content. [Image masters](assets/image-sources/) · [Canva Content License Agreement](https://www.canva.com/policies/content-license-agreement/)
-- **Homepage photograph.** `hero.png` (1448 × 1086) is an AI-generated image, not a library photograph. Its embedded C2PA Content Credentials name ChatGPT with `gpt-image` as the generator and record its creation on 2026-12-26; the credential signature was not validated. It replaced the Canva Pro photograph `hero-01.jpg` on the same day. The generated variants do not carry the credentials. [Homepage master](assets/image-sources/hero/hero.png)
-- **Lauren portrait.** The portrait is one of the Canva Pro photographs above and illustrates the fictional Lauren persona.
-- **Image variants.** The AVIF, WebP, and JPEG files in `assets/img/about/` and `assets/img/hero/` are generated from the three masters. Only these variants are published; the build check rejects the masters in `dist/`. [Image pipeline](scripts/optimize-images.mjs)
+### AI-generated imagery
+
+The project owner confirms that the four images below were generated with OpenAI ImageGen. This confirmation is consistent with the C2PA Content Credentials embedded in all four originals, which name ChatGPT with `gpt-image` as the generator and record creation on 2026-12-26. The credentials were read, but their signatures were not validated.
+
+| Image               | Canonical file                                                 | Dimensions  | Published files                                                                   |
+| ------------------- | -------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| Homepage photograph | [hero.png](assets/image-sources/hero/hero.png)                 | 1448 × 1086 | `hero-540`, `hero-720`, `hero-1080` in `assets/img/hero/`                         |
+| Contact photograph  | [hero-contact.png](assets/image-sources/hero/hero-contact.png) | 1448 × 1086 | `hero-contact-540`, `hero-contact-720`, `hero-contact-1080` in `assets/img/hero/` |
+| Lauren portrait     | [lauren.png](assets/image-sources/about/lauren.png)            | 1173 × 1341 | `lauren` (420 × 480) in `assets/img/about/`                                       |
+| Open Graph graphic  | [og.png](assets/og/og.png)                                     | 1200 × 630  | The canonical file itself                                                         |
+
+- **Image variants.** The AVIF, WebP, and JPEG files in `assets/img/about/` and `assets/img/hero/` are generated from the three masters in `assets/image-sources/`. Only these variants are published; the build check rejects the masters in `dist/`. The variants do not carry the credentials. [Image pipeline](scripts/optimize-images.mjs)
+- **Open Graph graphic.** `og.png` was scaled once from the 1733 × 908 original to 1200 × 630, with about one pixel trimmed from the left and right edges and lossless PNG output. It does not carry the credentials; the original that does remains in Git history at commit `04914eb`. Its lettering is part of the generated image and does not use the project font files.
+- **Lauren portrait.** The portrait illustrates the fictional Lauren persona.
+
+### Other graphics
+
 - **Logo.** The project owner confirms that the Lauren English logo is based on an existing Canva Pro library design. `logo.png` contains Canva export metadata, and `logo.svg` renders the same artwork. The logo identifies a fictional demonstration brand. The project claims no exclusive ownership of the logo and no trademark rights in it. [Logo files](assets/img/logo/) · [Canva guidance on logos](https://www.canva.com/help/trademarks-logo/)
 - **Favicons and app icons.** The PNG files and the SVG favicon credit RealFaviconGenerator and show the project logo. The SVG favicon embeds a byte-identical copy of `logo.png`. [Favicon files](assets/favicon/) · [RealFaviconGenerator](https://realfavicongenerator.net/)
-- **Open Graph graphic.** `og.png` contains Canva export metadata and combines the Canva-based logo, decorative lettering, and a Union Jack graphic. The sources of the lettering and flag are unverified. [Open Graph graphic](assets/og/og.png)
 - **PWA shortcuts.** The three SVG sources use basic shapes in the project color palette and contain no third-party metadata. The PNG files are renders of these sources. [Shortcut icons](assets/pwa/shortcuts/)
-- **PWA screenshots.** Both images are generated from the current project homepage. They show the Canva-based logo and the AI-generated homepage photograph described above; the desktop image also shows the Icons8 sun icon. [Screenshots](assets/pwa/screenshots/) · [Capture script](scripts/capture-pwa-screenshots.mjs)
+- **PWA screenshots.** Both images are generated from the current project homepage. They show the Canva-based logo and the AI-generated homepage photograph, but not the portrait or the contact photograph; the desktop image also shows the Icons8 sun icon. [Screenshots](assets/pwa/screenshots/) · [Capture script](scripts/capture-pwa-screenshots.mjs)
+
+### Retired images
+
+These files were replaced on 2026-12-26 and are no longer used, but they remain in the public Git history.
+
+- **Canva Pro photographs.** The project owner confirms that `lauren.jpg`, `hero-01.jpg`, and `hero-08.jpg` were selected from the Canva Pro library. The masters contain Canva export metadata dated July 2026, which identifies Canva designs, not the individual library assets. The photographs are licensed, not owned by KP_Code, and other Canva users may use the same content. [Canva Content License Agreement](https://www.canva.com/policies/content-license-agreement/)
+- **Previous Open Graph graphic.** The earlier `og.png` contains Canva export metadata and combines the Canva-based logo, decorative lettering, and a Union Jack graphic. The sources of the lettering and flag are unverified.
 
 ## Development Dependencies
 
@@ -67,11 +86,11 @@ The production JavaScript bundle contains one third-party helper: the `modulepre
 
 ## Open Licensing Matters
 
-The provenance of these assets is confirmed, but the following license conditions remain unresolved. Attribution alone does not settle them.
+The following license conditions remain unresolved. Attribution alone does not settle them, and removing retired files from the current version does not resolve matters arising from their earlier publication.
 
-- **Hero image resolution.** Canva limits unedited Pro Content in online publications to 480,000 pixels per file. The three published 1080 × 810 contact hero variants contain 874,800 pixels each. The 540 and 720 pixel variants and the Lauren portrait are within the limit. Whether the photograph was edited in Canva is not recorded.
-- **Hero masters in the public repository.** `hero-08.jpg` and the retired `hero-01.jpg` measure 1600 × 1200 (1,920,000 pixels). The build publishes neither, but `hero-08.jpg` remains downloadable from the public GitHub repository and `hero-01.jpg` from its history. Canva prohibits distributing Pro Content as standalone files.
-- **Homepage photograph.** The terms that apply to this AI-generated image have not been reviewed.
+- **Retired hero image resolution.** Canva limits unedited Pro Content in online publications to 480,000 pixels per file. The six previously published 1080 × 810 variants of `hero-01.jpg` and `hero-08.jpg` contain 874,800 pixels each. The 540 and 720 pixel variants and the retired Lauren portrait are within the limit. Whether the photographs were edited in Canva is not recorded.
+- **Retired masters in the public repository.** `hero-01.jpg` and `hero-08.jpg` measure 1600 × 1200 (1,920,000 pixels). The build does not publish image masters, but these files and `lauren.jpg` remain downloadable from the public GitHub repository history. Canva prohibits distributing Pro Content as standalone files.
+- **AI-generated imagery.** OpenAI's Europe Terms of Use state that, between the user and OpenAI and to the extent permitted by law, the user owns the output and is assigned any rights OpenAI holds in it. OpenAI's general Terms of Use add that output may not be unique. These statements come from search extracts of the official pages retrieved on 2026-12-26; the full documents were not reviewed. Which terms governed the generating account, and whether copyright protects the images, is unconfirmed. This document asserts no exclusive rights in them. [Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) · [Terms of Use](https://openai.com/policies/row-terms-of-use/)
 - **Logo.** Canva does not permit its content, except fonts, in a trademark, design mark, trade name, business name, or service mark. Canva also states that rights to template-based logos are non-exclusive and that such logos cannot be registered. Whether these terms permit the logo to identify a fictional brand is unconfirmed.
 - **Icons8 files.** The theme icons are available as separate files on the website and in the public repository. Whether this access, and the SVG container around each unmodified PNG, meet the free-plan terms is unconfirmed.
 
@@ -79,5 +98,5 @@ The provenance of these assets is confirmed, but the following license condition
 
 The following points require confirmation from the project owner:
 
-- **Open Graph graphic.** The sources of the decorative lettering and the Union Jack graphic.
+- **Previous Open Graph graphic.** The sources of the decorative lettering and the Union Jack graphic in the retired file.
 - **Check mark and shortcut icons.** Whether these simple graphics are original KP_Code work.
