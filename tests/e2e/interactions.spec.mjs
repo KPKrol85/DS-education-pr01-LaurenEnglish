@@ -529,6 +529,116 @@ test("navigation state and focus follow the desktop breakpoint in both direction
   expectCleanDiagnostics(diagnostics);
 });
 
+test("breakpoint focus handling does not depend on when hidden focus is dropped", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop");
+  const mobileViewport = { width: 1279, height: 900 };
+  const desktopViewport = { width: 1280, height: 900 };
+  const diagnostics = collectRuntimeDiagnostics(page);
+
+  // Browsers may drop focus from a hidden control before or after the media
+  // query listener runs. The flag forces the "before" order deterministically.
+  await page.addInitScript(() => {
+    const matchMedia = window.matchMedia.bind(window);
+
+    window.matchMedia = (query) => {
+      const list = matchMedia(query);
+      const addEventListener = list.addEventListener.bind(list);
+
+      list.addEventListener = (type, listener, options) =>
+        addEventListener(
+          type,
+          (event) => {
+            const active = document.activeElement;
+            if (
+              window.dropHiddenFocusFirst &&
+              active !== document.body &&
+              (active.getClientRects().length === 0 ||
+                getComputedStyle(active).visibility === "hidden")
+            ) {
+              active.blur();
+            }
+            listener(event);
+          },
+          options,
+        );
+      return list;
+    };
+  });
+  await page.goto("/index.html", { waitUntil: "networkidle" });
+
+  const drawer = page.locator("[data-drawer]");
+  const toggle = page.locator(".nav__toggle");
+  const firstLink = drawer.locator(".nav__link").first();
+  const sharedLink = drawer.locator('.nav__link[href="/packages.html"]');
+  const outsideLink = page.locator(".hero__actions a").first();
+
+  const resizeTo = async (viewport) => {
+    await page.setViewportSize(viewport);
+    if (viewport === desktopViewport) {
+      await expect(drawer).not.toHaveAttribute("aria-hidden");
+    } else {
+      await expect(drawer).toHaveAttribute("aria-hidden", "true");
+    }
+  };
+
+  const openDrawer = async () => {
+    await toggle.click();
+    await expect(firstLink).toBeFocused();
+  };
+
+  const transfers = [
+    { from: desktopViewport, source: page.locator(".header__cta") },
+    {
+      from: desktopViewport,
+      source: page.locator(".header__actions [data-theme-toggle]"),
+    },
+    { from: desktopViewport, source: sharedLink },
+    { from: mobileViewport, source: toggle },
+    { from: mobileViewport, source: drawer.locator(".nav__cta"), open: true },
+    { from: mobileViewport, source: drawer.locator(".nav__theme"), open: true },
+  ];
+
+  for (const dropHiddenFocusFirst of [false, true]) {
+    await page.evaluate((value) => {
+      window.dropHiddenFocusFirst = value;
+    }, dropHiddenFocusFirst);
+
+    for (const { from, source, open } of transfers) {
+      const toDesktop = from === mobileViewport;
+      await resizeTo(from);
+      if (open) await openDrawer();
+      await source.focus();
+      await expect(source).toBeFocused();
+
+      await resizeTo(toDesktop ? desktopViewport : mobileViewport);
+      await expect(toDesktop ? firstLink : toggle).toBeFocused();
+    }
+
+    await resizeTo(mobileViewport);
+    await openDrawer();
+    await sharedLink.focus();
+    await resizeTo(desktopViewport);
+    await expect(sharedLink).toBeFocused();
+
+    await outsideLink.focus();
+    await resizeTo(mobileViewport);
+    await expect(outsideLink).toBeFocused();
+    await resizeTo(desktopViewport);
+    await expect(outsideLink).toBeFocused();
+
+    // Focus the user has already moved away from must not be reclaimed.
+    await sharedLink.focus();
+    await page.mouse.click(5, 450);
+    await expect(sharedLink).not.toBeFocused();
+    await resizeTo(mobileViewport);
+    await expect(page.locator("body")).toBeFocused();
+  }
+
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("homepage FAQ presents the project, its functionality, and its author", async ({
   page,
 }) => {

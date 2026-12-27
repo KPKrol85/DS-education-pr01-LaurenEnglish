@@ -14,6 +14,36 @@ export const initMobileNav = () => {
   const desktopQuery = window.matchMedia(desktopNavigationQuery);
   if (!desktopQuery) return;
   let lastFocused = null;
+  let navigationFocus = null;
+
+  const isNavigationControl = (element) =>
+    navigation.contains(element) || Boolean(desktopActions?.contains(element));
+
+  const isRendered = (element) =>
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility !== "hidden";
+
+  const trackNavigationFocus = (element) => {
+    navigationFocus = isNavigationControl(element) ? element : null;
+  };
+
+  // A blur on a still-rendered control is intentional. A blur caused by the
+  // layout hiding the control keeps it as the pending focus transfer source.
+  const releaseNavigationFocus = ({ target }) => {
+    if (
+      target === navigationFocus &&
+      document.activeElement !== target &&
+      isRendered(target)
+    ) {
+      navigationFocus = null;
+    }
+  };
+
+  // Browsers may drop focus to the body before the breakpoint change event.
+  const getFocusedControl = () =>
+    document.activeElement === document.body
+      ? navigationFocus
+      : document.activeElement;
 
   const getFocusableElements = () =>
     Array.from(drawer.querySelectorAll(focusableSelectors)).filter(
@@ -59,10 +89,10 @@ export const initMobileNav = () => {
   };
 
   const exposeDesktopNavigation = () => {
-    const activeElement = document.activeElement;
-    const mobileOnlyControlHasFocus =
-      activeElement === toggle ||
-      activeElement === drawer.querySelector(".nav__cta");
+    const focusedControl = getFocusedControl();
+    const mobileOnlyControlHadFocus =
+      focusedControl === toggle ||
+      (drawer.contains(focusedControl) && !isRendered(focusedControl));
 
     drawer.classList.remove("is-open");
     drawer.removeAttribute("aria-hidden");
@@ -71,16 +101,16 @@ export const initMobileNav = () => {
     setToggleState(false);
     lastFocused = null;
 
-    if (mobileOnlyControlHasFocus) {
+    if (mobileOnlyControlHadFocus) {
       drawer.querySelector(".nav__link")?.focus();
     }
   };
 
   const hideMobileNavigation = () => {
-    const activeElement = document.activeElement;
+    const focusedControl = getFocusedControl();
     if (
-      drawer.contains(activeElement) ||
-      desktopActions?.contains(activeElement)
+      drawer.contains(focusedControl) ||
+      desktopActions?.contains(focusedControl)
     ) {
       toggle.focus();
     }
@@ -146,6 +176,11 @@ export const initMobileNav = () => {
   });
 
   document.addEventListener("keydown", onKeydown);
+  document.addEventListener("focusin", ({ target }) =>
+    trackNavigationFocus(target),
+  );
+  document.addEventListener("focusout", releaseNavigationFocus);
+  trackNavigationFocus(document.activeElement);
   if (typeof desktopQuery.addEventListener === "function") {
     desktopQuery.addEventListener("change", syncNavigationMode);
   } else if (typeof desktopQuery.addListener === "function") {
