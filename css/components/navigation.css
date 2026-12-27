@@ -13,6 +13,13 @@
     background var(--transition-base);
 }
 
+/* Without enhancement the mobile menu stays expanded, so the header must scroll away instead of covering anchor targets. */
+@media not all and (min-width: 1280px) {
+  .header:not(:has(.nav.is-enhanced)) {
+    position: relative;
+  }
+}
+
 .header.is-scrolled {
   --header-logo-size: calc(var(--brand-logo-size) - var(--space-2xs));
 
