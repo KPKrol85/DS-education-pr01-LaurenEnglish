@@ -101,7 +101,8 @@
   /* Z-index */
   --z-header: 1000;
   --transition-fast: 160ms ease;
-  --transition-base: 240ms ease;
+  --duration-base: 240ms;
+  --transition-base: var(--duration-base) ease;
   --transition-discrete: 160ms step-start;
   --size-1px: 1px;
   --control-min-size: 44px;

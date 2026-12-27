@@ -67,6 +67,7 @@ export const initMobileNav = () => {
   const openDrawer = () => {
     if (desktopQuery.matches) return;
     lastFocused = document.activeElement;
+    drawer.classList.add("is-animated");
     setMobileDrawerState(true);
     getFocusableElements()[0]?.focus();
   };
@@ -120,6 +121,7 @@ export const initMobileNav = () => {
   const syncNavigationMode = () => {
     if (!navigation.classList.contains("is-enhanced")) return;
 
+    drawer.classList.remove("is-animated");
     if (desktopQuery.matches) {
       exposeDesktopNavigation();
     } else {

@@ -478,6 +478,121 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
   expectCleanDiagnostics(diagnostics);
 });
 
+test("mobile drawer fades on user toggles and switches instantly otherwise", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop");
+  const mobileViewport = { width: 1279, height: 900 };
+  const desktopViewport = { width: 1280, height: 900 };
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.setViewportSize(mobileViewport);
+
+  // A held timeline keeps every transition at its start until finished here.
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send("Animation.enable");
+  await devtools.send("Animation.setPlaybackRate", { playbackRate: 0 });
+  await page.goto("/index.html", { waitUntil: "networkidle" });
+
+  const drawer = page.locator("[data-drawer]");
+  const toggle = page.locator(".nav__toggle");
+  const firstLink = drawer.locator(".nav__link").first();
+
+  const readDrawer = () =>
+    drawer.evaluate((element) => {
+      const style = getComputedStyle(element);
+
+      return {
+        visibility: style.visibility,
+        opacity: style.opacity,
+        pointerEvents: style.pointerEvents,
+        transitions: element
+          .getAnimations()
+          .map((animation) => {
+            const { delay, duration } = animation.effect.getTiming();
+            return `${animation.transitionProperty} ${duration}ms after ${delay}ms`;
+          })
+          .sort(),
+      };
+    });
+  const finishTransitions = () =>
+    drawer.evaluate((element) => {
+      for (const animation of element.getAnimations()) animation.finish();
+    });
+
+  const hidden = {
+    visibility: "hidden",
+    opacity: "0",
+    pointerEvents: "none",
+    transitions: [],
+  };
+  const shown = {
+    visibility: "visible",
+    opacity: "1",
+    pointerEvents: "auto",
+    transitions: [],
+  };
+  const fadingIn = {
+    ...shown,
+    opacity: "0",
+    transitions: ["opacity 240ms after 0ms"],
+  };
+
+  expect(await readDrawer()).toEqual(hidden);
+
+  await toggle.click();
+  expect(await readDrawer()).toEqual(fadingIn);
+  await expect(drawer).toHaveCSS("transition-timing-function", "ease, linear");
+  await expect(firstLink).toBeFocused();
+  await finishTransitions();
+  expect(await readDrawer()).toEqual(shown);
+
+  await toggle.click();
+  expect(await readDrawer()).toEqual({
+    visibility: "visible",
+    opacity: "1",
+    pointerEvents: "none",
+    transitions: ["opacity 240ms after 0ms", "visibility 0ms after 240ms"],
+  });
+  await expect(drawer).toHaveJSProperty("inert", true);
+  await finishTransitions();
+  expect(await readDrawer()).toEqual(hidden);
+
+  // Reopening in the middle of the closing fade.
+  await toggle.click();
+  await finishTransitions();
+  await toggle.click();
+  await toggle.click();
+  await expect(firstLink).toBeFocused();
+  await finishTransitions();
+  expect(await readDrawer()).toEqual(shown);
+  await page.keyboard.press("Escape");
+  await finishTransitions();
+
+  for (const leaveClosing of [false, true]) {
+    await page.setViewportSize(mobileViewport);
+    await expect(drawer).toHaveJSProperty("inert", true);
+    expect(await readDrawer()).toEqual(hidden);
+    await toggle.click();
+    if (leaveClosing) await toggle.click();
+
+    await page.setViewportSize(desktopViewport);
+    await expect(drawer).not.toHaveAttribute("aria-hidden");
+    expect(await readDrawer()).toEqual(shown);
+    await firstLink.focus();
+    await expect(firstLink).toBeFocused();
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(mobileViewport);
+  await expect(drawer).toHaveJSProperty("inert", true);
+  await toggle.click();
+  expect(await readDrawer()).toEqual(shown);
+  await toggle.click();
+  expect(await readDrawer()).toEqual(hidden);
+
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("navigation state and focus follow the desktop breakpoint in both directions", async ({
   page,
 }, testInfo) => {
@@ -982,8 +1097,8 @@ test("accordion preserves state and interactive corner geometry", async ({
   const trigger = triggers.first();
   const panelId = await trigger.getAttribute("aria-controls");
   const panel = page.locator(`#${panelId}`);
-  const supportsHover = await page.evaluate(() =>
-    matchMedia("(any-hover: hover)").matches,
+  const supportsHover = await page.evaluate(
+    () => matchMedia("(any-hover: hover)").matches,
   );
 
   const expectHoverBackground = async () => {
@@ -1104,9 +1219,9 @@ test("homepage resources teaser links keyboard users to the catalogue", async ({
 
   await expect(resources).toBeVisible();
   await expect(teaser).toBeVisible();
-  expect(await teaser.locator(".resources__teaser-card").count()).toBeGreaterThan(
-    0,
-  );
+  expect(
+    await teaser.locator(".resources__teaser-card").count(),
+  ).toBeGreaterThan(0);
   await expect(catalogueLink).toHaveCount(1);
   await expect(catalogueLink).toBeVisible();
   await expect(catalogueLink).toHaveAccessibleName(/\S/u);

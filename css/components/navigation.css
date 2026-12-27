@@ -179,9 +179,6 @@ body.has-open-navigation {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition:
-    opacity var(--transition-base),
-    visibility 0s linear var(--transition-base);
   box-shadow: var(--shadow-md);
   padding: var(--space-lg) var(--space-xl);
 }
@@ -190,7 +187,19 @@ body.has-open-navigation {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  transition-delay: 0s;
+}
+
+/* Only a menu the user has toggled animates, so page load and breakpoint changes apply instantly. */
+@media not all and (min-width: 1280px) {
+  .nav.is-enhanced .nav__drawer.is-animated {
+    transition:
+      opacity var(--transition-base),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .nav.is-enhanced .nav__drawer.is-animated.is-open {
+    transition-delay: 0s;
+  }
 }
 
 .nav__drawer-header {
@@ -276,6 +285,7 @@ body.has-open-navigation {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
+    transition: none;
     width: auto;
     height: auto;
     overflow-y: visible;

@@ -36,6 +36,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Restored the mobile navigation drawer's fade on user opening and closing, keeping page load and breakpoint changes instant, by replacing an invalid CSS transition declaration.
 - Prevented the expanded mobile header from covering anchor destinations when navigation is not enhanced by JavaScript, by letting it scroll away with the page.
 - Prevented keyboard focus from being lost when the navigation switches between desktop and mobile layouts, regardless of when the browser drops focus from a hidden control.
 - Prevented anchor navigation in reduced-motion mode from intermittently scrolling past targets such as the homepage FAQ, by disabling CSS transitions instead of shortening them to a near-zero duration.
