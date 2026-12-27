@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Rebuilt the Services page hero summary as a connected three-step learning path, using an ordered list with numbered marks in place of identical checkmarks.
 - Rebuilt the homepage "O mnie" section around the opening statement and Lauren's portrait, side by side from 780px, with the learning highlights and working principles as quieter notes below and the portrait directly after the introduction on narrow screens.
 - Rebuilt the homepage materials section as a shelf led by one larger sheet beside three compact horizontal sheets, removing the isolated fourth card and shortening the section by about a quarter on wide screens.
 - Rebuilt the homepage offer as an open, numbered service index in place of four equal cards and an asymmetric pricing section led by the Regular package sheet, with quieter supporting notes beside it from 780px.

@@ -191,7 +191,10 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-06 — Give each main page an opening that shows its subject
 
-- **Status:** Proposed
+- **Status:** IN PROGRESS — slice 06A (Services) implemented and verified; the Packages, Materials, and Progress openings are pending.
+- **Slice 06A — Services learning path (completed 2026-12-27):**
+  - **Result:** The Services summary card now presents its three stages as one connected path with amber marks 01–03 in place of identical checkmarks. The path reuses the homepage hero pattern in a more compact sheet; all copy, links, and the two-column layout from 780px are unchanged.
+  - **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run on four workers, 112 tests passed, 16 were skipped by project, and 6 exceeded their time limits; each of the 6 passed when rerun on one worker. The hero showed no overflow or clipping at nine widths from 320px to 1440px, or at four widths with text at 200%, in both themes, and the rest of the page and the other 11 pages showed no visual differences at 375px and 1440px. At 375 × 812px the title and primary action are visible without scrolling. Firefox, Safari, screen readers, and physical devices were not tested.
 - **Priority:** P2
 - **Affected area:** Opening sections of the Services, Packages, Materials, and Progress pages.
 - **Evidence:** Source: four parallel hero-card patterns in `css/sections/hero.css`. Runtime: all four pages use a 56px title at 1440px, set on three or four lines. Visual: each places text on the left and a white card with three listed points on the right.

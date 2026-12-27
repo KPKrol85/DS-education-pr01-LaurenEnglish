@@ -182,8 +182,7 @@
 }
 
 .hero--services .hero__services-title,
-.hero--services .hero__services-description,
-.hero--services .hero__services-list {
+.hero--services .hero__services-description {
   margin: 0;
 }
 
@@ -196,27 +195,29 @@
   font-size: var(--text-sm);
 }
 
-.hero--services .hero__services-list {
-  display: grid;
-  gap: var(--space-xs);
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-sm);
+/* Sheet: the learning path is the subject of this opening and closes the card.
+   The mark grows partly with the user's font size, so its two digits stay inside it. */
+.hero--services .hero__process-list {
+  --hero-mark-size: calc(1rem + var(--space-md));
+
+  padding-block-end: 0;
 }
 
-.hero--services .hero__services-item {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-sm);
-  min-width: 0;
+.hero--services .hero__process-item {
+  grid-template-columns: var(--hero-mark-size) minmax(0, 1fr);
 }
 
-.hero--services .hero__services-icon {
-  display: block;
-  width: 20px;
-  height: 20px;
-  color: var(--color-primary);
+/* The list already announces each position, so the visible number has empty alternative text. */
+.hero--services .hero__process-item::before {
+  width: var(--hero-mark-size);
+  height: var(--hero-mark-size);
+  content: counter(process-step, decimal-leading-zero);
+  content: counter(process-step, decimal-leading-zero) / "";
+}
+
+.hero--services .hero__process-item:not(:last-child)::after {
+  inset-block-start: var(--hero-mark-size);
+  inset-inline-start: calc(var(--hero-mark-size) / 2 - var(--size-1px));
 }
 
 .hero--packages,
@@ -428,9 +429,8 @@
     justify-items: end;
   }
 
-  .hero--services .hero__services-list {
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
+  .hero--services .hero__process-list {
+    margin-block-start: var(--space-xs);
   }
 }
 
