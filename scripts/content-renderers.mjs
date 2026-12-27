@@ -14,15 +14,16 @@ import {
 } from "../js/data/packages.js";
 import { INDEXABLE_PAGES } from "./site-config.mjs";
 
-const createMarkers = (name) =>
+const createMarkers = (name, indent = 12) =>
   Object.freeze({
-    start: `            <!-- ${name}:start -->`,
-    end: `            <!-- ${name}:end -->`,
+    start: `${" ".repeat(indent)}<!-- ${name}:start -->`,
+    end: `${" ".repeat(indent)}<!-- ${name}:end -->`,
   });
 
 export const CONTENT_MARKERS = Object.freeze({
   homePackages: createMarkers("package-cards:home"),
   homePackagesLink: createMarkers("package-link:home"),
+  packageRhythms: createMarkers("package-rhythms:hero", 16),
   packagePage: createMarkers("package-cards:page"),
   homeMaterials: createMarkers("materials-home"),
   materialsCatalog: createMarkers("materials-catalog"),
@@ -97,6 +98,21 @@ export const renderHomePackagesLink = () =>
   wrapRegion(
     CONTENT_MARKERS.homePackagesLink,
     `            <a class="button button--secondary" href="${escapeHtml(packagesPageHref)}">Porównaj wszystkie pakiety</a>`,
+  );
+
+const renderPackageRhythm = (packageRecord) =>
+  `                <li class="hero__rhythm-item hero__rhythm-item--${escapeHtml(packageRecord.key)}">
+                  <span class="hero__rhythm-pattern" aria-hidden="true"></span>
+                  <div class="hero__rhythm-content">
+                    <p class="hero__rhythm-name">${escapeHtml(packageRecord.label)}</p>
+                    <p class="hero__rhythm-label">${escapeHtml(packageRecord.comparisonLabel)}</p>
+                  </div>
+                </li>`;
+
+export const renderPackageRhythms = () =>
+  wrapRegion(
+    CONTENT_MARKERS.packageRhythms,
+    packageList.map(renderPackageRhythm).join("\n"),
   );
 
 export const renderPackagePageCards = () =>

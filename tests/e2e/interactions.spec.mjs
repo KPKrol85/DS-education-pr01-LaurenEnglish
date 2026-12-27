@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { packageList } from "../../js/data/packages.js";
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
@@ -925,6 +926,19 @@ test("packages page presents sample packages and an accessible project FAQ", asy
       exact: true,
     }),
   ).toBeVisible();
+  const rhythms = hero.locator(".hero__rhythm-list").getByRole("listitem");
+  await expect(rhythms).toHaveCount(packageList.length);
+  for (const [index, { comparisonLabel, label }] of packageList.entries()) {
+    const rhythm = rhythms.nth(index);
+    await expect(rhythm.getByText(label, { exact: true })).toBeVisible();
+    await expect(
+      rhythm.getByText(comparisonLabel, { exact: true }),
+    ).toBeVisible();
+    await expect(rhythm.locator(".hero__rhythm-pattern")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  }
   await expect(hero.locator(".hero__decision-item-title")).toHaveText([
     "Rytm spotkań",
     "Zakres materiałów",

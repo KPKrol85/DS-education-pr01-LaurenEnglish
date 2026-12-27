@@ -23,6 +23,7 @@ import {
   renderHomePackagesLink,
   renderMaterialsCatalog,
   renderPackagePageCards,
+  renderPackageRhythms,
   validateContentData,
 } from "./content-renderers.mjs";
 import {
@@ -160,6 +161,13 @@ const assemblePage = (source, page) => {
   }
 
   if (page.key === "packages") {
+    withContent = replaceRegion(
+      withContent,
+      CONTENT_MARKERS.packageRhythms.start,
+      CONTENT_MARKERS.packageRhythms.end,
+      renderPackageRhythms(),
+      page.file,
+    );
     withContent = replaceRegion(
       withContent,
       CONTENT_MARKERS.packagePage.start,
@@ -596,11 +604,18 @@ const validatePage = async (html, page, assembledPages) => {
     );
   }
   if (page.key === "packages") {
-    generatedRegions.push({
-      label: "package-page cards",
-      markers: CONTENT_MARKERS.packagePage,
-      expected: renderPackagePageCards(),
-    });
+    generatedRegions.push(
+      {
+        label: "package rhythms",
+        markers: CONTENT_MARKERS.packageRhythms,
+        expected: renderPackageRhythms(),
+      },
+      {
+        label: "package-page cards",
+        markers: CONTENT_MARKERS.packagePage,
+        expected: renderPackagePageCards(),
+      },
+    );
   }
   if (page.key === "materials") {
     generatedRegions.push({

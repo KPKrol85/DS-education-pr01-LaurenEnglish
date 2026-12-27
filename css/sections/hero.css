@@ -220,7 +220,6 @@
   inset-inline-start: calc(var(--hero-mark-size) / 2 - var(--size-1px));
 }
 
-.hero--packages,
 .hero--materials,
 .hero--progress {
   --hero-guide-icon-size: 26px;
@@ -231,13 +230,17 @@
   width: 100%;
   max-width: 520px;
   gap: var(--space-md);
+  container-type: inline-size;
 }
 
 .hero--packages .hero__decision-title,
 .hero--packages .hero__decision-description,
 .hero--packages .hero__decision-list,
 .hero--packages .hero__decision-item-title,
-.hero--packages .hero__decision-item-description {
+.hero--packages .hero__decision-item-description,
+.hero--packages .hero__rhythm-list,
+.hero--packages .hero__rhythm-name,
+.hero--packages .hero__rhythm-label {
   margin: 0;
 }
 
@@ -251,39 +254,116 @@
   font-size: var(--text-sm);
 }
 
-.hero--packages .hero__decision-list {
+/* Sheet: the three learning rhythms are the subject of this opening and carry equal weight. */
+.hero--packages .hero__rhythm-list {
   display: grid;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
   padding: 0;
   list-style: none;
 }
 
-.hero--packages .hero__decision-item {
-  display: grid;
-  grid-template-columns: var(--hero-guide-icon-size) minmax(0, 1fr);
-  align-items: start;
+/* The text sits beside its pattern while both fit in one row and moves below it otherwise. */
+.hero--packages .hero__rhythm-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: start;
   gap: var(--space-sm);
   min-width: 0;
-  padding-block: var(--space-xs);
 }
 
-.hero--packages .hero__decision-icon {
-  display: block;
-  width: var(--hero-guide-icon-size);
-  height: var(--hero-guide-icon-size);
-  color: var(--color-primary);
-  flex-shrink: 0;
+/* Mark: decorative ripples in which only the relative density differs. Two crossing sets start outside
+   the frame, are cropped by it, and fade out, so there is no first or last line to read as a count. */
+.hero--packages .hero__rhythm-pattern {
+  --hero-rhythm-accent-gap: calc(var(--hero-rhythm-gap) * 1.45);
+
+  flex: 2 1 6rem;
+  block-size: var(--space-3xl);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(100deg, transparent 40%, var(--color-interactive-surface)),
+    repeating-radial-gradient(
+      circle at -14% 150%,
+      transparent 0 calc(var(--hero-rhythm-gap) - 2.25px),
+      var(--color-primary) calc(var(--hero-rhythm-gap) - 1.65px)
+        calc(var(--hero-rhythm-gap) - 0.6px),
+      transparent var(--hero-rhythm-gap)
+    ),
+    repeating-radial-gradient(
+      circle at 30% -120%,
+      transparent 0 calc(var(--hero-rhythm-accent-gap) - 2.25px),
+      var(--color-accent) calc(var(--hero-rhythm-accent-gap) - 1.65px)
+        calc(var(--hero-rhythm-accent-gap) - 0.6px),
+      transparent var(--hero-rhythm-accent-gap)
+    ),
+    var(--color-interactive-surface);
 }
 
-.hero--packages .hero__decision-content {
+.hero--packages .hero__rhythm-item--start {
+  --hero-rhythm-gap: 17px;
+}
+
+.hero--packages .hero__rhythm-item--regular {
+  --hero-rhythm-gap: 10px;
+}
+
+.hero--packages .hero__rhythm-item--intensive {
+  --hero-rhythm-gap: 5.5px;
+}
+
+.hero--packages .hero__rhythm-content {
   display: grid;
+  flex: 3 1 8rem;
   gap: var(--space-2xs);
   min-width: 0;
 }
 
-.hero--packages .hero__decision-item-title {
-  font-size: var(--text-sm);
+.hero--packages .hero__rhythm-name {
+  font-family: var(--font-family-heading);
+  font-weight: 700;
   line-height: 1.35;
+}
+
+.hero--packages .hero__rhythm-label {
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Supporting notes: quieter than the rhythms and set apart by one thin rule. */
+.hero--packages .hero__decision-list {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0 0;
+  border-block-start: var(--size-1px) solid var(--color-border);
+  list-style: none;
+}
+
+.hero--packages .hero__decision-item {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  min-width: 0;
+}
+
+.hero--packages .hero__decision-item-title {
+  flex: 0 1 8.5rem;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.hero--packages .hero__decision-item-description {
+  flex: 1 1 14rem;
+}
+
+/* Three columns start where the longest word of a label stays clear of the next column at any font size. */
+@container (min-width: 19rem) {
+  .hero--packages .hero__rhythm-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 3cqi;
+  }
 }
 
 .hero--materials .hero__materials-guide {
