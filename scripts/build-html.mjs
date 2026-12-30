@@ -21,6 +21,7 @@ import {
   renderHomeMaterialCards,
   renderHomePackageCards,
   renderHomePackagesLink,
+  renderLevelScale,
   renderMaterialsCatalog,
   renderPackagePageCards,
   renderPackageRhythms,
@@ -178,6 +179,13 @@ const assemblePage = (source, page) => {
   }
 
   if (page.key === "materials") {
+    withContent = replaceRegion(
+      withContent,
+      CONTENT_MARKERS.levelScale.start,
+      CONTENT_MARKERS.levelScale.end,
+      renderLevelScale(),
+      page.file,
+    );
     withContent = replaceRegion(
       withContent,
       CONTENT_MARKERS.materialsCatalog.start,

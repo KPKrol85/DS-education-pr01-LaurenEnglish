@@ -77,6 +77,25 @@ test("presents sample materials consistently in static and filtered cards", asyn
     "Dopasuj poziom",
     "Sprawdź dostępność",
   ]);
+  // Five equal rises show order only; general materials stay outside the scale.
+  const levels = hero
+    .getByRole("list", { name: "Skala od A1 do C1" })
+    .getByRole("listitem");
+  await expect(levels).toHaveText(["A1", "A2", "B1", "B2", "C1"]);
+  const rises = await levels.evaluateAll((steps) => {
+    const tops = steps.map((step) => step.getBoundingClientRect().top);
+    return tops.slice(1).map((top, index) => Math.round(tops[index] - top));
+  });
+  expect(new Set(rises).size).toBe(1);
+  expect(rises[0]).toBeGreaterThan(0);
+  await expect(
+    hero.getByText("Materiały ogólne", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    hero
+      .getByRole("complementary")
+      .locator("a, button, input, select, [tabindex]"),
+  ).toHaveCount(0);
   await expect(
     hero.getByRole("link", { name: "Zobacz pakiety", exact: true }),
   ).toHaveAttribute("href", "/packages.html");

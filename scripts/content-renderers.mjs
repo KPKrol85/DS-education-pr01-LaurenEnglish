@@ -24,6 +24,7 @@ export const CONTENT_MARKERS = Object.freeze({
   homePackages: createMarkers("package-cards:home"),
   homePackagesLink: createMarkers("package-link:home"),
   packageRhythms: createMarkers("package-rhythms:hero", 16),
+  levelScale: createMarkers("level-scale:hero", 14),
   packagePage: createMarkers("package-cards:page"),
   homeMaterials: createMarkers("materials-home"),
   materialsCatalog: createMarkers("materials-catalog"),
@@ -38,6 +39,16 @@ const HOME_MATERIAL_CATEGORIES = Object.freeze([
 
 // Opens the homepage shelf as its largest sheet; the emphasis is visual and says nothing about access.
 const HOME_LEAD_MATERIAL_ID = "grammar-clarity-pack";
+
+// "All" marks general materials: they accompany every level and are not a level of their own.
+const GENERAL_LEVEL = "All";
+
+// Level codes sort in proficiency order, so the catalogue data alone defines the scale.
+const materialLevels = Object.freeze(
+  [...new Set(materials.map((item) => item.level))]
+    .filter((level) => level !== GENERAL_LEVEL)
+    .sort(),
+);
 
 const escapeHtml = (value) =>
   String(value)
@@ -113,6 +124,20 @@ export const renderPackageRhythms = () =>
   wrapRegion(
     CONTENT_MARKERS.packageRhythms,
     packageList.map(renderPackageRhythm).join("\n"),
+  );
+
+const renderLevel = (level) =>
+  `                  <li class="hero__level hero__level--${escapeHtml(level.toLowerCase())}">${escapeHtml(level)}</li>`;
+
+export const renderLevelScale = () =>
+  wrapRegion(
+    CONTENT_MARKERS.levelScale,
+    `              <div class="hero__level-scale">
+                <ol class="hero__level-list" role="list" aria-label="Skala od ${escapeHtml(materialLevels[0])} do ${escapeHtml(materialLevels.at(-1))}">
+${materialLevels.map(renderLevel).join("\n")}
+                </ol>
+                <p class="hero__level-general">Materiały ogólne</p>
+              </div>`,
   );
 
 export const renderPackagePageCards = () =>
@@ -283,6 +308,17 @@ export const validateContentData = () => {
   assert(
     packages.regular.homeTeaser?.benefits.length > 0,
     "regular: missing homepage teaser benefits",
+  );
+
+  // The catalogue guidance and the level scale styles both describe exactly this range.
+  assert(
+    JSON.stringify(materialLevels) ===
+      JSON.stringify(["A1", "A2", "B1", "B2", "C1"]),
+    "Material levels must cover A1 to C1",
+  );
+  assert(
+    materials.some((item) => item.level === GENERAL_LEVEL),
+    "The level scale requires general materials",
   );
 
   const materialIds = materials.map((item) => item.id);

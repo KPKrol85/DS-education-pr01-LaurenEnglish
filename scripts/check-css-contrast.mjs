@@ -77,6 +77,12 @@ const pairs = [
   ],
   ["muted text / hero end", "color-text-muted", "color-hero-surface-end", 4.5],
   ["body text / hero overlay", "color-text", "color-surface-overlay", 4.5],
+  [
+    "body text / interactive surface",
+    "color-text",
+    "color-interactive-surface",
+    4.5,
+  ],
   ["primary control text", "color-text-on-primary", "color-primary", 4.5],
   ["step number / mark", "color-text-on-accent", "color-accent", 4.5],
   [

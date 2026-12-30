@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Rebuilt the Materials page hero card around a stepped scale of levels A1–C1 generated from the catalogue data, with general materials as a base layer under all levels and the catalogue guidance as quieter notes in place of icons.
 - Rebuilt the Packages page hero card around three decorative rhythm patterns of increasing density for Start, Regular, and Intensive, with names and labels generated from the canonical package data and the comparison guidance as quieter notes in place of icons.
 - Rebuilt the Services page hero summary as a connected three-step learning path, using an ordered list with numbered marks in place of identical checkmarks.
 - Rebuilt the homepage "O mnie" section around the opening statement and Lauren's portrait, side by side from 780px, with the learning highlights and working principles as quieter notes below and the portrait directly after the introduction on narrow screens.

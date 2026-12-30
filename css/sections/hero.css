@@ -220,7 +220,6 @@
   inset-inline-start: calc(var(--hero-mark-size) / 2 - var(--size-1px));
 }
 
-.hero--materials,
 .hero--progress {
   --hero-guide-icon-size: 26px;
 }
@@ -371,14 +370,94 @@
   width: 100%;
   max-width: 520px;
   gap: var(--space-md);
+  container-type: inline-size;
 }
 
+.hero--materials .hero__level-list,
+.hero--materials .hero__level-general,
 .hero--materials .hero__materials-guide-title,
 .hero--materials .hero__materials-guide-description,
 .hero--materials .hero__materials-guide-list,
 .hero--materials .hero__materials-guide-item-title,
 .hero--materials .hero__materials-guide-item-description {
   margin: 0;
+}
+
+/* Sheet: the level scale is the subject of this opening and leads the card. Each step is its code
+   plus equal increments of padding, so the rises stay equal at any text size. */
+.hero--materials .hero__level-list {
+  --hero-level-rise: var(--space-sm);
+  --hero-level-line: calc(var(--size-1px) * 3);
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mark: one stepped line joins the levels. Every step looks the same, so height shows order only. */
+.hero--materials .hero__level {
+  position: relative;
+  padding-block: var(--space-xs)
+    calc(var(--space-xs) + var(--hero-level-step) * var(--hero-level-rise));
+  border-block-start: var(--hero-level-line) solid var(--color-primary);
+  background: var(--color-interactive-surface);
+  font-family: var(--font-family-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Riser that continues the line up from the previous step; a border, so forced colors keep it. */
+.hero--materials .hero__level + .hero__level::before {
+  position: absolute;
+  inset-block-start: calc(var(--hero-level-line) * -1);
+  inset-inline-start: 0;
+  block-size: calc(var(--hero-level-rise) + var(--hero-level-line));
+  border-inline-start: var(--hero-level-line) solid var(--color-primary);
+  content: "";
+}
+
+.hero--materials .hero__level--a1 {
+  --hero-level-step: 0;
+}
+
+.hero--materials .hero__level--a2 {
+  --hero-level-step: 1;
+}
+
+.hero--materials .hero__level--b1 {
+  --hero-level-step: 2;
+}
+
+.hero--materials .hero__level--b2 {
+  --hero-level-step: 3;
+}
+
+.hero--materials .hero__level--c1 {
+  --hero-level-step: 4;
+}
+
+/* General materials form one base layer under the whole scale, not a step of their own. */
+.hero--materials .hero__level-general {
+  padding: var(--space-xs) var(--space-sm);
+  border-block-start: calc(var(--size-1px) * 3) solid var(--color-accent);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--color-interactive-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Supporting guidance: quieter than the scale and set apart by one thin rule. */
+.hero--materials .hero__materials-guide-notes {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--size-1px) solid var(--color-border);
 }
 
 .hero--materials .hero__materials-guide-title {
@@ -393,37 +472,34 @@
 
 .hero--materials .hero__materials-guide-list {
   display: grid;
-  gap: var(--space-xs);
-  padding: 0;
+  gap: var(--space-sm);
+  padding: var(--space-2xs) 0 0;
   list-style: none;
 }
 
+/* The description sits beside its topic while both fit in one row and moves below it otherwise. */
 .hero--materials .hero__materials-guide-item {
-  display: grid;
-  grid-template-columns: var(--hero-guide-icon-size) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-sm);
-  min-width: 0;
-  padding-block: var(--space-xs);
-}
-
-.hero--materials .hero__materials-guide-icon {
-  display: block;
-  width: var(--hero-guide-icon-size);
-  height: var(--hero-guide-icon-size);
-  flex-shrink: 0;
-  color: var(--color-primary);
-}
-
-.hero--materials .hero__materials-guide-content {
-  display: grid;
-  gap: var(--space-2xs);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
   min-width: 0;
 }
 
 .hero--materials .hero__materials-guide-item-title {
+  flex: 0 1 9rem;
   font-size: var(--text-sm);
-  line-height: 1.35;
+  line-height: 1.6;
+}
+
+.hero--materials .hero__materials-guide-item-description {
+  flex: 1 1 14rem;
+}
+
+/* Larger codes start where five columns have room for them at any font size. */
+@container (min-width: 16rem) {
+  .hero--materials .hero__level {
+    font-size: var(--text-xl);
+  }
 }
 
 .hero--progress .hero__progress-guide {
