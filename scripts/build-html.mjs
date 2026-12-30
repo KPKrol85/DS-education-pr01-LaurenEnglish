@@ -21,6 +21,7 @@ import {
   renderHomeMaterialCards,
   renderHomePackageCards,
   renderHomePackagesLink,
+  renderLearningWeek,
   renderLevelScale,
   renderMaterialsCatalog,
   renderPackagePageCards,
@@ -191,6 +192,16 @@ const assemblePage = (source, page) => {
       CONTENT_MARKERS.materialsCatalog.start,
       CONTENT_MARKERS.materialsCatalog.end,
       renderMaterialsCatalog(),
+      page.file,
+    );
+  }
+
+  if (page.key === "progress") {
+    withContent = replaceRegion(
+      withContent,
+      CONTENT_MARKERS.learningWeek.start,
+      CONTENT_MARKERS.learningWeek.end,
+      renderLearningWeek(),
       page.file,
     );
   }
@@ -630,6 +641,13 @@ const validatePage = async (html, page, assembledPages) => {
       label: "materials catalogue",
       markers: CONTENT_MARKERS.materialsCatalog,
       expected: renderMaterialsCatalog(),
+    });
+  }
+  if (page.key === "progress") {
+    generatedRegions.push({
+      label: "learning week",
+      markers: CONTENT_MARKERS.learningWeek,
+      expected: renderLearningWeek(),
     });
   }
 

@@ -191,34 +191,12 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-06 — Give each main page an opening that shows its subject
 
-- **Status:** IN PROGRESS — slices 06A (Services), 06B (Packages), and 06C (Materials) implemented and verified; the Progress opening (06D) is pending.
-- **Slice 06A — Services learning path (completed 2026-12-27):**
-  - **Result:** The Services summary card now presents its three stages as one connected path with amber marks 01–03 in place of identical checkmarks. The path reuses the homepage hero pattern in a more compact sheet; all copy, links, and the two-column layout from 780px are unchanged.
-  - **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run on four workers, 112 tests passed, 16 were skipped by project, and 6 exceeded their time limits; each of the 6 passed when rerun on one worker. The hero showed no overflow or clipping at nine widths from 320px to 1440px, or at four widths with text at 200%, in both themes, and the rest of the page and the other 11 pages showed no visual differences at 375px and 1440px. At 375 × 812px the title and primary action are visible without scrolling. Firefox, Safari, screen readers, and physical devices were not tested.
-- **Slice 06B — Packages learning rhythms (completed 2026-12-27):**
-  - **Result:** The Packages comparison card now leads with Start, Regular, and Intensive as three decorative teal and amber ripple patterns that differ only in relative density, each with its package name and comparison label generated from the canonical package data. The patterns are cropped and fade out, so they show no countable quantity. The three guidance notes follow below a thin rule without icons; approved copy, links, and the two-column layout from 780px are unchanged.
-  - **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed, and the complete Playwright run on one worker passed (118 passed, 16 skipped by project). The hero showed no overflow or clipping at 11 widths from 320px to 1440px, or at four widths with text at 200%, in both themes; the rest of the page and the other 11 pages were pixel-identical at 375px in the light theme and at 1440px in both themes. The rhythms stand side by side where the inside of the card is at least 19rem wide and otherwise form rows, including at 375px. At 375 × 812px the title and primary action are visible without scrolling. Firefox, Safari, screen readers, and physical devices were not tested.
-- **Slice 06C — Materials learning scale (completed 2026-12-30):**
-  - **Result:** The Materials guidance card now leads with a stepped scale of A1, A2, B1, B2, and C1 generated from the catalogue data, with general materials as one base layer labelled "Materiały ogólne" under all five levels. The heading, introduction, and three guidance topics follow below a thin rule without icons; approved copy, links, and the two-column layout from 780px are unchanged. At 375px, 800px, and 1440px the card is 47px taller than before.
-  - **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (118 passed, 16 skipped by project). The hero showed no overflow or clipping at 14 widths from 320px to 1920px, or at six widths with text at 200%, in both themes; the other 11 pages were pixel-identical at 375px and 1440px, as was the rest of the Materials page when compared at an equal hero height. At 375 × 812px the title and primary action are visible without scrolling; Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
-- **Priority:** P2
-- **Affected area:** Opening sections of the Services, Packages, Materials, and Progress pages.
-- **Evidence:** Source: four parallel hero-card patterns in `css/sections/hero.css`. Runtime: all four pages use a 56px title at 1440px, set on three or four lines. Visual: each places text on the left and a white card with three listed points on the right.
-- **Current state:** The four openings share one composition and differ mainly in text and icons.
-- **Design judgment:** The consistency is useful, but the pages are hard to tell apart at a glance. Most cards explain the page instead of showing it.
-- **Proposed improvement:** Keep one shared opening structure and give each page its own visual subject:
-  - **Services:** the path from first conversation to regular lessons.
-  - **Packages:** three relative learning rhythms side by side.
-  - **Materials:** the scale of levels from A1 to C1.
-  - **Progress:** a compact view of the learning week.
-- **Expected value:** Stronger page identity and an immediate link between title and content.
-- **Implementation scope:** Opening-section markup and styles on four pages, with a title size one step below the homepage. Keep approved titles, introductions, links, and useful guidance. The rhythm visual must not imply specific lesson counts because the package data contains none. Deliver one page at a time.
-- **Dependencies:** IMP-DESIGN-01, IMP-DESIGN-02, and the motif approved in IMP-DESIGN-03.
-- **Acceptance criteria:**
-  - Each page can be identified from its opening visual without reading the title.
-  - All four openings share alignment, spacing, and title treatment.
-  - Decorative visuals are hidden from assistive technology, and their meaning is also available as text.
-  - At 375 × 812px, the title and primary action are visible without scrolling.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Within one shared structure, each opening now leads with its own subject: a connected three-step path on Services (06A), three decorative rhythm patterns of increasing density on Packages (06B), a stepped A1–C1 scale above a base layer of general materials on Materials (06C), and an open weekly planner on Progress (06D). The planner shows seven identical blank day blocks on two facing pages and names the three learning areas beside their line styles; both come from the journal definitions, and no date, status, or stored activity is shown. Approved copy, links, and the two-column layout from 780px are unchanged on all four pages, and the Packages, Materials, and Progress guidance follows as quieter notes without icons.
+- **Verification:**
+  - **Slices 06A and 06B (2026-12-27) and 06C (2026-12-30), as recorded at their completion:** The `check:release` components, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed for every slice. Complete Playwright runs on one worker passed for 06B and 06C (118 passed, 16 skipped by project); for 06A, on four workers, 112 passed, 16 were skipped, and 6 exceeded their time limits but passed when rerun on one worker. The heroes showed no overflow or clipping at 9 to 14 widths from 320px, or with text at 200%, in both themes, and the rest of each page and the other 11 pages showed no visual differences at the compared widths.
+  - **Slice 06D and closure (2026-12-30):** The same checks and the complete Playwright run on one worker passed (120 passed, 16 skipped by project). The Progress hero showed no overflow or clipping at 17 widths from 280px to 1920px, or at seven widths with text at 200%, in both themes; the journal, empty and with sample data, was pixel-identical when compared at an equal hero height, as were the other 11 pages at 375px and 1440px. All four openings share title size, column alignment, card width, and card padding at 375, 800, and 1440px, expose their meaning as text, and show the title and primary action at 375 × 812px without scrolling.
+  - **Limitations:** That each page can be recognized from its visual alone is a design judgment based on reviewed screenshots. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
 - **Impact:** Medium
 - **Effort:** Large
 

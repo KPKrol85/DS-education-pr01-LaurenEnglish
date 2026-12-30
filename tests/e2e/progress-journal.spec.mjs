@@ -1,6 +1,6 @@
 import { expect, test as base } from "@playwright/test";
 
-import { DEFAULT_GOALS, STORAGE_KEY } from "../../js/data/progress.js";
+import { DEFAULT_GOALS, STORAGE_KEY, TRACKS } from "../../js/data/progress.js";
 import { PROJECT_DISCLOSURE_COPY } from "../../scripts/shared-shell.mjs";
 import {
   collectRuntimeDiagnostics,
@@ -44,6 +44,52 @@ test.beforeEach(async ({ page, frozenTimestamp }) => {
   await freezeDate(page, frozenTimestamp);
   await page.goto("/index.html", { waitUntil: "domcontentloaded" });
   await page.evaluate((key) => localStorage.removeItem(key), STORAGE_KEY);
+});
+
+test("opens with an illustrative week that ignores the date and stored activity", async ({
+  page,
+}) => {
+  await seedProgress(page, {
+    goals: { grammar: 1, speaking: 1, vocab: 1 },
+    checkIns: { [TODAY_KEY]: { grammar: true, speaking: true, vocab: true } },
+  });
+  await openJournal(page);
+  await expect(
+    page.locator('[data-progress-week] [aria-current="date"]'),
+  ).toHaveText(["Nd 26.07"]);
+
+  const planner = page
+    .locator(".hero")
+    .getByRole("complementary", { name: "Jak działa dziennik?" });
+  const days = planner
+    .getByRole("list", { name: "Tydzień od poniedziałku do niedzieli" })
+    .getByRole("listitem");
+  await expect(days).toHaveText(["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"]);
+  await expect(
+    planner.getByRole("list", { name: "Obszary nauki" }).getByRole("listitem"),
+  ).toHaveText(TRACKS.map(({ label }) => label));
+  await expect(planner.getByRole("heading", { level: 3 })).toHaveText([
+    "Cele tygodnia",
+    "Codzienna aktywność",
+    "Statystyki i regularność",
+  ]);
+
+  // Every day is drawn the same way, so none can read as current, completed, or missed.
+  const dayStyles = await days.evaluateAll((items) =>
+    items.map((item) =>
+      JSON.stringify([
+        item.getAttributeNames(),
+        item.className,
+        getComputedStyle(item).backgroundColor,
+        getComputedStyle(item).color,
+        getComputedStyle(item, "::after").backgroundImage,
+      ]),
+    ),
+  );
+  expect(new Set(dayStyles).size).toBe(1);
+  await expect(
+    planner.locator("a, button, input, select, [tabindex], [aria-current]"),
+  ).toHaveCount(0);
 });
 
 test("persists goal and check-in changes while preserving focus and live status", async ({

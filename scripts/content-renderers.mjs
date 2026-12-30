@@ -12,6 +12,7 @@ import {
   packagesPageHref,
   packagesSectionHref,
 } from "../js/data/packages.js";
+import { TRACKS, WEEKDAY_LABELS } from "../js/data/progress.js";
 import { INDEXABLE_PAGES } from "./site-config.mjs";
 
 const createMarkers = (name, indent = 12) =>
@@ -25,6 +26,7 @@ export const CONTENT_MARKERS = Object.freeze({
   homePackagesLink: createMarkers("package-link:home"),
   packageRhythms: createMarkers("package-rhythms:hero", 16),
   levelScale: createMarkers("level-scale:hero", 14),
+  learningWeek: createMarkers("learning-week:hero", 14),
   packagePage: createMarkers("package-cards:page"),
   homeMaterials: createMarkers("materials-home"),
   materialsCatalog: createMarkers("materials-catalog"),
@@ -137,6 +139,25 @@ export const renderLevelScale = () =>
 ${materialLevels.map(renderLevel).join("\n")}
                 </ol>
                 <p class="hero__level-general">Materiały ogólne</p>
+              </div>`,
+  );
+
+const renderWeekDay = (label) =>
+  `                  <li class="hero__week-day">${escapeHtml(label)}</li>`;
+
+const renderWeekArea = (track) =>
+  `                  <li class="hero__week-area hero__week-area--${escapeHtml(track.id)}">${escapeHtml(track.label)}</li>`;
+
+export const renderLearningWeek = () =>
+  wrapRegion(
+    CONTENT_MARKERS.learningWeek,
+    `              <div class="hero__week">
+                <ol class="hero__week-days" role="list" aria-label="Tydzień od poniedziałku do niedzieli">
+${WEEKDAY_LABELS.map(renderWeekDay).join("\n")}
+                </ol>
+                <ul class="hero__week-areas" role="list" aria-label="Obszary nauki">
+${TRACKS.map(renderWeekArea).join("\n")}
+                </ul>
               </div>`,
   );
 
@@ -320,6 +341,21 @@ export const validateContentData = () => {
     materials.some((item) => item.level === GENERAL_LEVEL),
     "The level scale requires general materials",
   );
+
+  // The planner spread has one block per weekday and one line style per learning area.
+  assert(
+    JSON.stringify(WEEKDAY_LABELS) ===
+      JSON.stringify(["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"]),
+    "The learning week must run from Monday to Sunday",
+  );
+  assert(
+    JSON.stringify(TRACKS.map((track) => track.id)) ===
+      JSON.stringify(["vocab", "grammar", "speaking"]),
+    "The learning week requires the vocab, grammar, and speaking areas",
+  );
+  TRACKS.forEach((track) => {
+    assert(track.label, `${track.id}: missing learning area label`);
+  });
 
   const materialIds = materials.map((item) => item.id);
   assert(

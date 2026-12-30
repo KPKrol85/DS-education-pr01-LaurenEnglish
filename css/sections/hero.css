@@ -220,10 +220,6 @@
   inset-inline-start: calc(var(--hero-mark-size) / 2 - var(--size-1px));
 }
 
-.hero--progress {
-  --hero-guide-icon-size: 26px;
-}
-
 .hero--packages .hero__decision-card {
   display: grid;
   width: 100%;
@@ -507,14 +503,148 @@
   width: 100%;
   max-width: 520px;
   gap: var(--space-md);
+  container-type: inline-size;
 }
 
+.hero--progress .hero__week-days,
+.hero--progress .hero__week-areas,
 .hero--progress .hero__progress-guide-title,
 .hero--progress .hero__progress-guide-description,
 .hero--progress .hero__progress-guide-list,
 .hero--progress .hero__progress-guide-item-title,
 .hero--progress .hero__progress-guide-item-description {
   margin: 0;
+}
+
+/* Sheet: an open planner is the subject of this opening and leads the card. Every day is the same blank
+   block, so the week shows a rhythm to plan and never a completed, missed, or current day. */
+.hero--progress .hero__week {
+  --hero-week-row: 2.75rem;
+  --hero-week-label: 1.5rem;
+  --hero-week-gutter: var(--space-2xs);
+  --hero-week-space: var(--space-xs);
+  --hero-week-line: 10px;
+  --hero-week-pitch: 14px;
+  --hero-week-word-gap: 4px;
+
+  /* Mark: one line style per learning area, told apart by shape as well as by color: separate words,
+     an unbroken rule, and a voice wave drawn as alternating crests and troughs. */
+  --hero-week-vocab: linear-gradient(
+    90deg,
+    var(--color-text-muted) 0 28%,
+    transparent 28% 36%,
+    var(--color-text-muted) 36% 50%,
+    transparent 50% 58%,
+    var(--color-text-muted) 58% 92%,
+    transparent 92%
+  );
+  --hero-week-grammar: linear-gradient(
+    var(--color-accent),
+    var(--color-accent)
+  );
+  --hero-week-crest: radial-gradient(
+    circle at 50% calc(100% + 1px),
+    transparent 3.2px,
+    var(--color-primary) 3.7px 4.6px,
+    transparent 5.1px
+  );
+  --hero-week-trough: radial-gradient(
+    circle at 50% -1px,
+    transparent 3.2px,
+    var(--color-primary) 3.7px 4.6px,
+    transparent 5.1px
+  );
+
+  display: grid;
+}
+
+.hero--progress .hero__week-days,
+.hero--progress .hero__week-areas {
+  padding: 0;
+  list-style: none;
+}
+
+.hero--progress .hero__week-days {
+  display: grid;
+  grid-auto-rows: var(--hero-week-row);
+}
+
+.hero--progress .hero__week-day,
+.hero--progress .hero__week-area {
+  display: grid;
+  grid-template-columns: var(--hero-week-label) minmax(0, 1fr);
+  column-gap: var(--hero-week-space);
+  align-items: center;
+}
+
+.hero--progress .hero__week-day {
+  padding-inline: var(--hero-week-space);
+  border-block-end: var(--size-1px) solid var(--color-surface-overlay);
+  background: var(--color-interactive-surface);
+  font-family: var(--font-family-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero--progress .hero__week-day:first-child {
+  border-block-start: calc(var(--size-1px) * 3) solid var(--color-primary);
+}
+
+/* The three lines of a day follow the order in which the areas are named. The gap after the last word
+   falls outside the content box and is clipped, so all three lines end at the same edge. */
+.hero--progress .hero__week-day::after {
+  block-size: calc(var(--hero-week-pitch) * 2 + var(--hero-week-line));
+  margin-inline-end: calc(var(--hero-week-word-gap) * -1);
+  padding-inline-end: var(--hero-week-word-gap);
+  background:
+    var(--hero-week-vocab) 0 4px / 54px 2px round no-repeat border-box
+      content-box,
+    var(--hero-week-grammar) 0 50% / 100% 2px no-repeat content-box,
+    var(--hero-week-crest) -4px calc(100% - 5px) / 16px 5px repeat-x content-box,
+    var(--hero-week-trough) 4px 100% / 16px 5px repeat-x content-box;
+  content: "";
+}
+
+.hero--progress .hero__week-areas {
+  display: grid;
+  align-content: center;
+  min-block-size: var(--hero-week-row);
+  padding: var(--space-2xs) var(--hero-week-space);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--color-interactive-surface);
+}
+
+.hero--progress .hero__week-area {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero--progress .hero__week-area::before {
+  block-size: var(--hero-week-line);
+  content: "";
+}
+
+.hero--progress .hero__week-area--vocab::before {
+  background: var(--hero-week-vocab) 0 50% / 109% 2px no-repeat;
+}
+
+.hero--progress .hero__week-area--grammar::before {
+  background: var(--hero-week-grammar) 0 50% / 100% 2px no-repeat;
+}
+
+.hero--progress .hero__week-area--speaking::before {
+  background:
+    var(--hero-week-crest) -4px 0 / 16px 5px repeat-x,
+    var(--hero-week-trough) 4px 100% / 16px 5px repeat-x;
+}
+
+/* Supporting guidance: quieter than the week and set apart by one thin rule. */
+.hero--progress .hero__progress-guide-notes {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--size-1px) solid var(--color-border);
 }
 
 .hero--progress .hero__progress-guide-title {
@@ -529,40 +659,73 @@
 
 .hero--progress .hero__progress-guide-list {
   display: grid;
-  padding: 0;
+  gap: var(--space-sm);
+  padding: var(--space-2xs) 0 0;
   list-style: none;
 }
 
+/* The description sits beside its topic while both fit in one row and moves below it otherwise. */
 .hero--progress .hero__progress-guide-item {
-  display: grid;
-  grid-template-columns: var(--hero-guide-icon-size) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-sm);
-  min-width: 0;
-  padding-block: var(--space-sm);
-}
-
-.hero--progress .hero__progress-guide-item + .hero__progress-guide-item {
-  border-block-start: var(--size-1px) solid var(--color-border);
-}
-
-.hero--progress .hero__progress-guide-icon {
-  display: block;
-  width: var(--hero-guide-icon-size);
-  height: var(--hero-guide-icon-size);
-  flex-shrink: 0;
-  color: var(--color-primary);
-}
-
-.hero--progress .hero__progress-guide-content {
-  display: grid;
-  gap: var(--space-2xs);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
   min-width: 0;
 }
 
 .hero--progress .hero__progress-guide-item-title {
+  flex: 0 1 11rem;
   font-size: var(--text-sm);
-  line-height: 1.35;
+  line-height: 1.6;
+}
+
+.hero--progress .hero__progress-guide-item-description {
+  flex: 1 1 14rem;
+}
+
+/* The planner opens into two facing pages where an area name fits on one line of a page at any font
+   size. Four days fill the first page; three days and the area names fill the second. */
+@container (min-width: 14.5rem) {
+  .hero--progress .hero__week {
+    --hero-week-row: 3.5rem;
+  }
+
+  .hero--progress .hero__week-days {
+    grid-template-rows: repeat(4, var(--hero-week-row));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: var(--hero-week-gutter);
+  }
+
+  .hero--progress .hero__week-days,
+  .hero--progress .hero__week-areas {
+    grid-area: 1 / 1;
+  }
+
+  .hero--progress .hero__week-day:nth-child(4) {
+    border-block-end: 0;
+    border-end-start-radius: var(--radius-sm);
+  }
+
+  .hero--progress .hero__week-day:nth-child(5) {
+    border-block-start: calc(var(--size-1px) * 3) solid var(--color-primary);
+  }
+
+  .hero--progress .hero__week-areas {
+    place-self: end;
+    inline-size: calc((100% - var(--hero-week-gutter)) / 2);
+    border-end-start-radius: 0;
+  }
+}
+
+@container (min-width: 17rem) {
+  .hero--progress .hero__week {
+    --hero-week-label: 1.75rem;
+    --hero-week-space: var(--space-sm);
+  }
+
+  .hero--progress .hero__week-day {
+    font-size: var(--text-lg);
+  }
 }
 
 @media (min-width: 480px) {

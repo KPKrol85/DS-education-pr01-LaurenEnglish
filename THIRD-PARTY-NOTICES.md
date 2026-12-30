@@ -31,7 +31,7 @@ Icons by Font Awesome, copyright 2026 Fonticons, Inc., licensed under CC BY 4.0.
 - **Brands:** `square-github`, `square-facebook`, `square-x-twitter`, `square-linkedin`, `square-instagram`.
 - **Solid:** `phone`, `envelope`, `tags`, `signal`, `lock-open`, `calendar-days`, `book-open`, `book-open-reader`, `comments`, `briefcase`, `file-circle-check`.
 
-The paths match the 7.3.1 release, with one exception. The `calendar-days` icon in [progress.html](progress.html) has one altered curve and omits the final curve; an adjacent comment records the modification. Project markup adds classes, accessibility attributes, and `currentColor` fills.
+The paths match the 7.3.1 release. Project markup adds classes, accessibility attributes, and `currentColor` fills.
 
 The brand icons are trademarks of their respective owners. CC BY 4.0 covers the artwork and grants no trademark rights. The project uses the marks only to link to the corresponding KP_Code profiles.
 

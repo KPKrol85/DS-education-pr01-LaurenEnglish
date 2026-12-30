@@ -25,6 +25,7 @@ const HTML_BUILD_DEPENDENCIES = [
   "js/data/materialFilters.js",
   "js/data/materials.js",
   "js/data/packages.js",
+  "js/data/progress.js",
 ].map((file) => resolve(ROOT, file));
 
 // Vite serves the assembled HTML documents but never produces them. Without

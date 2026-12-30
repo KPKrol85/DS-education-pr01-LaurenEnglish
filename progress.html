@@ -155,51 +155,45 @@
               class="hero__card hero__progress-guide"
               aria-labelledby="progress-guide-title"
             >
-              <h2 class="hero__progress-guide-title" id="progress-guide-title">
-                Jak działa dziennik?
-              </h2>
-              <p class="hero__progress-guide-description">
-                Trzy proste elementy pomagają zaplanować tydzień i utrzymać
-                regularność nauki.
-              </p>
-              <ul class="hero__progress-guide-list" role="list">
-                <li class="hero__progress-guide-item">
-                  <svg
-                    class="hero__progress-guide-icon"
-                    viewBox="0 0 640 640"
-                    aria-hidden="true"
-                    focusable="false"
-                    fill="currentColor"
-                  >
-                    <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-                    <!-- Modified from Font Awesome calendar-days: one curve altered, final curve omitted. -->
-                    <path
-                      d="M224 64C241.7 64 256 78.3 256 96L256 128L384 128L384 96C384 78.3 398.3 64 416 64C433.7 64 448 78.3 448 96L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 96C192 78.3 206.3 64 224 64zM160 304L160 336C160 344.8 167.2 352 176 352L208 352C216.8 352 224 344.8 224 336L224 304C224 295.2 216.8 288 208 288L176 288C167.2 288 160 295.2 160 304zM288 304L288 336C288 344.8 295.2 352 304 352L336 352C344.8 352 352 344.8 352 336L352 304C352 295.2 344.8 288 336 288L304 288C295.2 288 288 304 288 312zM432 288C423.2 288 416 295.2 416 304L416 336C416 344.8 423.2 352 432 352L464 352C472.8 352 480 344.8 480 336L480 304C480 295.2 472.8 288 464 288L432 288zM160 432L160 464C160 472.8 167.2 480 176 480L208 480C216.8 480 224 472.8 224 464L224 432C224 423.2 216.8 416 208 416L176 416C167.2 416 160 423.2 160 432zM304 416C295.2 416 288 423.2 288 432L288 464C288 472.8 295.2 480 304 480L336 480C344.8 480 352 472.8 352 464L352 432C352 423.2 344.8 416 336 416L304 416zM416 432L416 464C416 472.8 423.2 480 432 480L464 480C472.8 480 480 472.8 480 464L480 432C480 423.2 472.8 416 464 416L432 416z"
-                    />
-                  </svg>
-                  <div class="hero__progress-guide-content">
+              <!-- learning-week:hero:start -->
+              <div class="hero__week">
+                <ol class="hero__week-days" role="list" aria-label="Tydzień od poniedziałku do niedzieli">
+                  <li class="hero__week-day">Pn</li>
+                  <li class="hero__week-day">Wt</li>
+                  <li class="hero__week-day">Śr</li>
+                  <li class="hero__week-day">Cz</li>
+                  <li class="hero__week-day">Pt</li>
+                  <li class="hero__week-day">So</li>
+                  <li class="hero__week-day">Nd</li>
+                </ol>
+                <ul class="hero__week-areas" role="list" aria-label="Obszary nauki">
+                  <li class="hero__week-area hero__week-area--vocab">Słownictwo</li>
+                  <li class="hero__week-area hero__week-area--grammar">Gramatyka</li>
+                  <li class="hero__week-area hero__week-area--speaking">Mówienie</li>
+                </ul>
+              </div>
+              <!-- learning-week:hero:end -->
+              <div class="hero__progress-guide-notes">
+                <h2
+                  class="hero__progress-guide-title"
+                  id="progress-guide-title"
+                >
+                  Jak działa dziennik?
+                </h2>
+                <p class="hero__progress-guide-description">
+                  Trzy proste elementy pomagają zaplanować tydzień i utrzymać
+                  regularność nauki.
+                </p>
+                <ul class="hero__progress-guide-list" role="list">
+                  <li class="hero__progress-guide-item">
                     <h3 class="hero__progress-guide-item-title">
                       Cele tygodnia
                     </h3>
                     <p class="hero__progress-guide-item-description">
                       Ustal liczbę sesji dla słówek, gramatyki i mówienia.
                     </p>
-                  </div>
-                </li>
-                <li class="hero__progress-guide-item">
-                  <svg
-                    class="hero__progress-guide-icon"
-                    viewBox="0 0 640 640"
-                    aria-hidden="true"
-                    focusable="false"
-                    fill="currentColor"
-                  >
-                    <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-                    <path
-                      d="M128 64C92.7 64 64 92.7 64 128L64 512C64 547.3 92.7 576 128 576L308 576C285.3 544.5 272 505.8 272 464C272 363.4 349.4 280.8 448 272.7L448 234.6C448 217.6 441.3 201.3 429.3 189.3L322.7 82.7C310.7 70.7 294.5 64 277.5 64L128 64zM389.5 240L296 240C282.7 240 272 229.3 272 216L272 122.5L389.5 240zM608 464C608 384.5 543.5 320 464 320C384.5 320 320 384.5 320 464C320 543.5 384.5 608 464 608C543.5 608 608 543.5 608 464zM521.4 403.1C528.5 408.3 530.1 418.3 524.9 425.4L460.9 513.4C458.1 517.2 453.9 519.6 449.2 519.9C444.5 520.2 439.9 518.6 436.6 515.3L396.6 475.3C390.4 469.1 390.4 458.9 396.6 452.7C402.8 446.5 413 446.5 419.2 452.7L446 479.5L499 406.6C504.2 399.5 514.2 397.9 521.4 403.1z"
-                    />
-                  </svg>
-                  <div class="hero__progress-guide-content">
+                  </li>
+                  <li class="hero__progress-guide-item">
                     <h3 class="hero__progress-guide-item-title">
                       Codzienna aktywność
                     </h3>
@@ -207,31 +201,17 @@
                       Zaznaczaj wykonane sesje i od razu sprawdzaj realizację
                       tygodniowego planu.
                     </p>
-                  </div>
-                </li>
-                <li class="hero__progress-guide-item">
-                  <svg
-                    class="hero__progress-guide-icon"
-                    viewBox="0 0 640 640"
-                    aria-hidden="true"
-                    focusable="false"
-                    fill="currentColor"
-                  >
-                    <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-                    <path
-                      d="M552 120C552 106.7 541.3 96 528 96C514.7 96 504 106.7 504 120L504 520C504 533.3 514.7 544 528 544C541.3 544 552 533.3 552 520L552 120zM424 192C410.7 192 400 202.7 400 216L400 520C400 533.3 410.7 544 424 544C437.3 544 448 533.3 448 520L448 216C448 202.7 437.3 192 424 192zM344 312C344 298.7 333.3 288 320 288C306.7 288 296 298.7 296 312L296 520C296 533.3 306.7 544 320 544C333.3 544 344 533.3 344 520L344 312zM216 384C202.7 384 192 394.7 192 408L192 520C192 533.3 202.7 544 216 544C229.3 544 240 533.3 240 520L240 408C240 394.7 229.3 384 216 384zM112 448C98.7 448 88 458.7 88 472L88 520C88 533.3 98.7 544 112 544C125.3 544 136 533.3 136 520L136 472C136 458.7 125.3 448 112 448z"
-                    />
-                  </svg>
-                  <div class="hero__progress-guide-content">
+                  </li>
+                  <li class="hero__progress-guide-item">
                     <h3 class="hero__progress-guide-item-title">
                       Statystyki i regularność
                     </h3>
                     <p class="hero__progress-guide-item-description">
                       Obserwuj realizację celów oraz serię kolejnych dni nauki.
                     </p>
-                  </div>
-                </li>
-              </ul>
+                  </li>
+                </ul>
+              </div>
             </aside>
           </div>
         </div>
