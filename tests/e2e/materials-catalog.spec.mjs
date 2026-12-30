@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { materials } from "../../js/data/materials.js";
 import {
   collectRuntimeDiagnostics,
   expectCleanDiagnostics,
@@ -184,6 +185,185 @@ test("presents sample materials consistently in static and filtered cards", asyn
   expectCleanDiagnostics(diagnostics);
 });
 
+test("presents level, category, format, and duration as one study-card family", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  const readMetadata = (cards) =>
+    cards.evaluateAll((elements) =>
+      elements.map((card) => {
+        const meta = card.querySelector(".study-meta");
+        const title = card.querySelector("h3");
+        const [level, category, details] = meta.children;
+        const values = [...meta.querySelectorAll(".study-meta__value")];
+        const fontSize = (element) =>
+          Number.parseFloat(getComputedStyle(element).fontSize);
+        return {
+          id: card.dataset.materialId,
+          label: meta.getAttribute("aria-label"),
+          values: values.map((value) => value.textContent),
+          followsTitle: title.nextElementSibling === meta,
+          isGeneral: level.classList.contains("study-meta__level--general"),
+          levelLeads:
+            fontSize(level) > fontSize(category) &&
+            fontSize(category) > fontSize(details),
+          focusable: meta.querySelectorAll("a, button, input, [tabindex]")
+            .length,
+          accessInMetadata: meta.querySelectorAll(".badge").length,
+        };
+      }),
+    );
+  const categoryLabels = {
+    grammar: "Gramatyka",
+    vocabulary: "Słownictwo",
+    speaking: "Mówienie",
+    writing: "Pisanie",
+    exam: "Egzaminy",
+    business: "Biznes",
+  };
+  const formatLabels = { Worksheet: "Karta pracy", Video: "Wideo" };
+  const expectCanonicalMetadata = (cards, records) => {
+    expect(cards.map(({ id }) => id)).toEqual(records.map(({ id }) => id));
+    cards.forEach((card, index) => {
+      const record = records[index];
+      const isGeneral = record.level === "All";
+      expect(card).toMatchObject({
+        label: "Informacje o materiale",
+        values: [
+          isGeneral ? "Ogólny" : record.level,
+          categoryLabels[record.category],
+          formatLabels[record.format] ?? record.format,
+          record.duration,
+        ],
+        followsTitle: true,
+        isGeneral,
+        focusable: 0,
+        accessInMetadata: 0,
+      });
+      // Only level codes use the largest metadata type; the general label is a word, not a code.
+      if (!isGeneral) expect(card.levelLeads).toBe(true);
+    });
+  };
+
+  await page.goto("/materials.html", { waitUntil: "networkidle" });
+  const catalogueCards = page.locator("#materials-list [data-material-id]");
+  await expect(catalogueCards).toHaveCount(materials.length);
+  expectCanonicalMetadata(await readMetadata(catalogueCards), materials);
+
+  // Level filtering keeps general materials, marked as such, beside the chosen level.
+  await page.getByLabel("Poziom").selectOption("C1");
+  await expect(catalogueCards).toHaveCount(2);
+  expectCanonicalMetadata(
+    await readMetadata(catalogueCards),
+    materials.filter(({ level }) => level === "C1" || level === "All"),
+  );
+
+  await page.goto("/index.html", { waitUntil: "networkidle" });
+  const previews = page.locator("#resources [data-material-id]");
+  expectCanonicalMetadata(
+    await readMetadata(previews),
+    materials.filter(({ featured }) => featured),
+  );
+  expectCleanDiagnostics(diagnostics);
+});
+
+test("keeps study cards contained and catalogue rows aligned", async ({
+  page,
+}) => {
+  test.skip(test.info().project.name !== "chromium-desktop");
+  const diagnostics = collectRuntimeDiagnostics(page);
+  const views = [
+    { width: 320, height: 800, textScale: 1 },
+    { width: 320, height: 800, textScale: 2 },
+    { width: 375, height: 844, textScale: 1 },
+    { width: 800, height: 900, textScale: 1 },
+    { width: 1024, height: 900, textScale: 2 },
+    { width: 1440, height: 900, textScale: 1 },
+  ];
+
+  for (const path of ["/materials.html", "/index.html"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    for (const { width, height, textScale } of views) {
+      await page.setViewportSize({ width, height });
+      const problems = await page.evaluate(async (scale) => {
+        document.documentElement.style.fontSize = `${scale * 100}%`;
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        const found = [];
+        const rect = (element) => element.getBoundingClientRect();
+        const cards = [...document.querySelectorAll("[data-material-id]")];
+        const checkOverlaps = (id, elements) =>
+          elements.forEach((first, index) =>
+            elements.slice(index + 1).forEach((second) => {
+              const a = rect(first);
+              const b = rect(second);
+              if (
+                a.left < b.right - 0.5 &&
+                a.right > b.left + 0.5 &&
+                a.top < b.bottom - 0.5 &&
+                a.bottom > b.top + 0.5
+              ) {
+                found.push(`${id}: ${first.className} / ${second.className}`);
+              }
+            }),
+          );
+
+        if (
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
+        ) {
+          found.push("document overflow");
+        }
+        for (const card of cards) {
+          const id = card.dataset.materialId;
+          const outer = rect(card);
+          for (const element of card.querySelectorAll("*")) {
+            const inner = rect(element);
+            if (
+              inner.left < outer.left - 0.5 ||
+              inner.right > outer.right + 0.5 ||
+              inner.bottom > outer.bottom + 0.5
+            ) {
+              found.push(`${id}: ${element.className} leaves the card`);
+            }
+          }
+          checkOverlaps(id, [...card.children]);
+          checkOverlaps(id, [...card.querySelector(".study-meta").children]);
+          checkOverlaps(id, [...card.lastElementChild.children]);
+        }
+
+        const list = document.querySelector("#materials-list");
+        if (list && innerWidth >= 780) {
+          const rows = Map.groupBy([...list.children], (card) =>
+            Math.round(rect(card).top),
+          );
+          for (const row of rows.values()) {
+            const spread = (values) =>
+              Math.max(...values) - Math.min(...values);
+            for (const selector of [".study-meta", ".card__text"]) {
+              const tops = row.map(
+                (card) => rect(card.querySelector(selector)).top,
+              );
+              if (spread(tops) > 1) found.push(`${selector} misaligned`);
+            }
+            const footers = row.map(
+              (card) => rect(card.lastElementChild).bottom,
+            );
+            if (spread(footers) > 1) found.push("footer misaligned");
+          }
+        }
+        return found;
+      }, textScale);
+      expect(problems, `${path} at ${width}px, text ${textScale}x`).toEqual([]);
+    }
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "";
+    });
+  }
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("keeps the fresh narrow catalogue visible without resizing", async ({
   page,
 }) => {
@@ -256,6 +436,9 @@ test("keeps meaningful canonical catalogue content without JavaScript", async ({
       name: "Gramatyka bez chaosu – kluczowe czasy",
     }),
   ).toBeVisible();
+  await expect(
+    page.locator('[data-material-id="grammar-review"] .study-meta__value'),
+  ).toHaveText(["Ogólny", "Gramatyka", "PDF", "20–25 min"]);
 
   await context.close();
 });

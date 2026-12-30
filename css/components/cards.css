@@ -58,11 +58,78 @@
   margin-bottom: var(--space-xs);
 }
 
-.card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
+/* Study metadata: the level leads as an index, followed by the category and one quiet line of details. */
+.study-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  container: study-meta / inline-size;
+}
+
+.study-meta > * {
+  grid-column: 1 / -1;
+}
+
+/* Mark: the index repeats one step of the level scale, so its code reads as a place on that scale. */
+.study-meta__level {
+  display: grid;
+  place-content: center;
+  justify-self: start;
+  min-inline-size: 3.25rem;
+  padding: var(--space-2xs) var(--space-xs);
+  border-block-start: calc(var(--size-1px) * 3) solid var(--color-primary);
+  background: var(--color-interactive-surface);
+  font-family: var(--font-family-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* General materials rest on a base line and use a word instead of a code, so they never read as a level. */
+.study-meta__level--general {
+  border-block-start: 0;
+  border-block-end: calc(var(--size-1px) * 3) solid var(--color-accent);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.study-meta__category {
+  font-size: var(--text-2sm);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.study-meta__details {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* A value wraps as a whole; its separator stays with it and out of the text itself. */
+.study-meta__value {
+  display: inline-block;
+}
+
+.study-meta__value:not(:last-child)::after {
+  content: ",";
+}
+
+/* The index stands beside its labels where the longest category fits next to it at any font size. */
+@container study-meta (min-width: 10rem) {
+  .study-meta__level {
+    grid-row: span 2;
+    grid-column: 1;
+  }
+
+  .study-meta__category,
+  .study-meta__details {
+    grid-column: 2;
+  }
 }
 
 .card--pricing > .button {

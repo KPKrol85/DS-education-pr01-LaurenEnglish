@@ -43,35 +43,20 @@
   margin-top: var(--space-lg);
 }
 
-.materials__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-}
-
 .materials__card {
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
   align-content: stretch;
   gap: var(--space-md);
 }
 
 .materials__card .card__title,
-.materials__card .card__text,
-.materials__card .materials__meta {
+.materials__card .card__text {
   margin: 0;
 }
 
-.materials__card .materials__meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  align-content: start;
-  padding: 0;
-  list-style: none;
-}
-
 .materials__footer {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   margin-top: var(--space-xs);
@@ -79,15 +64,12 @@
   border-top: var(--size-1px) solid var(--color-border);
 }
 
-.materials__footer-access {
-  justify-self: start;
-}
-
+/* The action moves below the access badge where the remaining width cannot hold its longest line. */
 .materials__footer-action {
   display: flex;
+  flex: 1 1 10rem;
   align-items: center;
   justify-content: flex-end;
-  justify-self: end;
   min-block-size: var(--control-min-size);
   min-inline-size: 0;
 }
@@ -149,7 +131,7 @@
 
 /* The homepage shelf adapts to its own section, so enlarged text returns it to the narrower layouts. */
 .resources {
-  container-type: inline-size;
+  container: resources / inline-size;
 }
 
 .resources__teaser {
@@ -157,35 +139,24 @@
   row-gap: var(--space-md);
 }
 
-/* Sheet: every material keeps one reading order, from title and description to labels and action. */
+/* Sheet: every preview keeps the reading order of the catalogue cards, from title and metadata to access. */
 .resources__teaser-card {
-  grid-template:
-    "title" auto
-    "text" 1fr
-    "tags" auto
-    "action" auto / minmax(0, 1fr);
+  grid-template: auto auto 1fr auto / minmax(0, 1fr);
   align-content: stretch;
 }
 
-.resources__teaser-title {
-  grid-area: title;
-  margin: 0;
-}
-
+.resources__teaser-title,
 .resources__teaser-text {
-  grid-area: text;
   margin: 0;
 }
 
-.resources__teaser-tags {
-  grid-area: tags;
-  margin: 0;
-}
-
-.resources__teaser-action {
+/* Access and action share one line while both fit. */
+.resources__teaser-footer {
   display: flex;
-  grid-area: action;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
 }
 
 /* The lead sheet stands out through its size, title, and inner spacing, without a separate surface. */
@@ -195,9 +166,12 @@
 }
 
 .resources__teaser-card--lead .resources__teaser-text {
-  padding-block-end: var(--space-md);
-  border-block-end: var(--size-1px) solid var(--color-border);
   font-size: var(--text-md);
+}
+
+.resources__teaser-card--lead .resources__teaser-footer {
+  padding-block-start: var(--space-md);
+  border-block-start: var(--size-1px) solid var(--color-border);
 }
 
 .resources__teaser-card--compact {
@@ -340,43 +314,45 @@
   }
 }
 
-/* Compact sheets turn horizontal where the longest set of labels fits beside a title. */
-@container (min-width: 40rem) {
-  .resources__teaser-card--lead {
-    grid-template:
-      "title title" auto
-      "text text" 1fr
-      "tags action" auto / minmax(0, 1fr) auto;
-  }
-
+/* Compact sheets turn horizontal where a two-line description fits beside the access column, and their
+   metadata becomes a single line under the title. */
+@container resources (min-width: 40rem) {
   .resources__teaser-card--compact {
-    grid-template:
-      "title tags tags" auto
-      "text text action" 1fr / minmax(0, 1fr) auto 12rem;
+    grid-template: auto auto 1fr / minmax(0, 1fr) 12rem;
     gap: var(--space-xs) var(--space-md);
-    align-items: center;
   }
 
-  .resources__teaser-card--compact .resources__teaser-tags,
-  .resources__teaser-card--compact .resources__teaser-action {
-    justify-content: flex-end;
+  .resources__teaser-card--compact .study-meta {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .resources__teaser-card--compact .study-meta > * {
+    grid-area: auto;
+  }
+
+  .resources__teaser-card--compact .study-meta__level {
+    min-inline-size: 2.75rem;
+    font-size: var(--text-md);
+  }
+
+  .resources__teaser-card--compact .resources__teaser-footer {
+    flex-flow: column nowrap;
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-items: flex-end;
   }
 }
 
-/* The shelf opens where both columns fit their content: compact sheets need 41rem for a title beside its labels
-   and a two-line description, and the lead sheet keeps its labels on one line in the remaining width. */
-@container (min-width: 64rem) {
+/* The shelf opens where both columns fit their content: compact sheets need 41rem for a two-line description
+   beside the access column, and the lead sheet keeps its access line in the remaining width. */
+@container resources (min-width: 64rem) {
   .resources__teaser {
     grid-template-columns: minmax(0, 3fr) minmax(41rem, 5fr);
   }
 
   .resources__teaser-card--lead {
     grid-row: span 3;
-    grid-template:
-      "title" auto
-      "text" 1fr
-      "tags" auto
-      "action" auto / minmax(0, 1fr);
     gap: var(--space-md);
     padding: var(--space-xl);
   }

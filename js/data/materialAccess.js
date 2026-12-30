@@ -1,6 +1,8 @@
 import { packages } from "./packages.js";
 
 const CONTACT_HREF = "/index.html#contact";
+// "All" marks general materials: they accompany every level and are not a level of their own.
+export const GENERAL_LEVEL = "All";
 // Fallback for invalid actions only; intentional statuses own their label in materials.js.
 const DEFAULT_UNAVAILABLE_LABEL = "Materiał w przygotowaniu";
 
@@ -117,6 +119,32 @@ const formatLabels = Object.freeze({
   Video: "Wideo",
 });
 
+// The only definition of study-card metadata: both renderers take its order, roles, and labels from here.
+const getMaterialMetadata = (item) => {
+  const isGeneral = item.level === GENERAL_LEVEL;
+
+  return {
+    label: "Informacje o materiale",
+    items: [
+      {
+        className: `study-meta__level${isGeneral ? " study-meta__level--general" : ""}`,
+        values: [isGeneral ? "Ogólny" : item.level],
+      },
+      {
+        className: "study-meta__category",
+        values: [categoryLabels[item.category] || item.category],
+      },
+      {
+        className: "study-meta__details",
+        values: [
+          formatLabels[item.format] || item.format,
+          item.duration,
+        ].filter(Boolean),
+      },
+    ],
+  };
+};
+
 const getHomeActionPresentation = (action) => {
   const packageLabel = packages[action.packageKey]?.label;
   if (action.kind === "link" && packageLabel) {
@@ -131,20 +159,10 @@ export const getMaterialPresentation = (item, { surface = "catalog" } = {}) => {
   const action = resolveMaterialAction(item);
 
   return {
-    categoryLabel: categoryLabels[item.category] || item.category,
-    levelLabel: item.level === "All" ? "Ogólny" : item.level,
-    formatLabel: formatLabels[item.format] || item.format,
+    metadata: getMaterialMetadata(item),
     accessLabel:
       (isHomeTeaser ? homeAccessLabels : accessLabels)[item.access] ||
       item.access,
     action: isHomeTeaser ? getHomeActionPresentation(action) : action,
   };
 };
-
-export const getCatalogMetaLabels = (presentation, duration) =>
-  [
-    presentation.categoryLabel,
-    presentation.levelLabel,
-    presentation.formatLabel,
-    duration,
-  ].filter(Boolean);

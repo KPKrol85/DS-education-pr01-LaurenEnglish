@@ -1,5 +1,5 @@
 import {
-  getCatalogMetaLabels,
+  GENERAL_LEVEL,
   getMaterialPresentation,
   resolveMaterialAction,
 } from "../js/data/materialAccess.js";
@@ -41,9 +41,6 @@ const HOME_MATERIAL_CATEGORIES = Object.freeze([
 
 // Opens the homepage shelf as its largest sheet; the emphasis is visual and says nothing about access.
 const HOME_LEAD_MATERIAL_ID = "grammar-clarity-pack";
-
-// "All" marks general materials: they accompany every level and are not a level of their own.
-const GENERAL_LEVEL = "All";
 
 // Level codes sort in proficiency order, so the catalogue data alone defines the scale.
 const materialLevels = Object.freeze(
@@ -170,6 +167,14 @@ export const renderPackagePageCards = () =>
 const renderAccessBadge = (item, presentation) =>
   `<span class="badge badge--access badge--${escapeHtml(item.access)}" aria-label="Dostęp: ${escapeHtml(presentation.accessLabel)}">${escapeHtml(presentation.accessLabel)}</span>`;
 
+const renderStudyMetaItem = ({ className, values }) =>
+  `                <li class="${escapeHtml(className)}">${values.map((value) => `<span class="study-meta__value">${escapeHtml(value)}</span>`).join(" ")}</li>`;
+
+const renderStudyMeta = ({ metadata }) =>
+  `              <ul class="study-meta" role="list" aria-label="${escapeHtml(metadata.label)}">
+${metadata.items.map(renderStudyMetaItem).join("\n")}
+              </ul>`;
+
 const renderMaterialAction = ({ action }, teaserTitle) => {
   if (action.kind !== "link") {
     return `<span class="materials__availability">${escapeHtml(action.label)}</span>`;
@@ -190,13 +195,10 @@ const renderHomeMaterialCard = (item) => {
   const presentation = getMaterialPresentation(item, { surface: "home" });
   return `            <article class="${getHomeMaterialCardClass(item)}" data-material-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-reveal>
               <h3 class="card__title resources__teaser-title">${escapeHtml(item.homeTeaser.title)}</h3>
+${renderStudyMeta(presentation)}
               <p class="card__text resources__teaser-text">${escapeHtml(item.homeTeaser.description)}</p>
-              <div class="card__tags resources__teaser-tags">
-                <span class="badge">${escapeHtml(presentation.formatLabel)}</span>
-                <span class="badge">${escapeHtml(presentation.categoryLabel)}</span>
+              <div class="resources__teaser-footer">
                 ${renderAccessBadge(item, presentation)}
-              </div>
-              <div class="resources__teaser-action">
                 ${renderMaterialAction(presentation, item.homeTeaser.title)}
               </div>
             </article>`;
@@ -210,20 +212,12 @@ export const renderHomeMaterialCards = () => {
   );
 };
 
-const renderCatalogMaterialMeta = (item, presentation) => {
-  const metadata = getCatalogMetaLabels(presentation, item.duration);
-
-  return `              <ul class="card__tags materials__meta" aria-label="Informacje o materiale">
-${metadata.map((label) => `                <li class="badge">${escapeHtml(label)}</li>`).join("\n")}
-              </ul>`;
-};
-
 const renderCatalogMaterialCard = (item) => {
   const presentation = getMaterialPresentation(item);
 
   return `            <article class="card card--resource materials__card" data-material-id="${escapeHtml(item.id)}">
               <h3 class="card__title">${escapeHtml(item.title)}</h3>
-${renderCatalogMaterialMeta(item, presentation)}
+${renderStudyMeta(presentation)}
               <p class="card__text">${escapeHtml(item.description)}</p>
               <div class="materials__footer">
                 <div class="materials__footer-access">

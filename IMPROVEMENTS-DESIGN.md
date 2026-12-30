@@ -202,21 +202,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-07 — Present learning materials as a recognizable set of study cards
 
-- **Status:** Proposed
-- **Priority:** P2
-- **Affected area:** Materials catalogue and homepage material previews.
-- **Evidence:** Source: `js/data/materials.js`, `scripts/content-renderers.mjs`, and `js/modules/materialsCatalog.js`. Runtime: 15 catalogue cards; the section is 6,273px tall at 375px. Visual: category, level, format, and duration appear as four equal pills on every card.
-- **Current state:** Cards are consistent and aligned, but a grammar worksheet, an audio exercise, and a business phrase set look the same.
-- **Design judgment:** The catalogue is orderly but has little character. Equal pills hide level, which is a natural way to choose learning material.
-- **Proposed improvement:** Create one study-card design in which level is the main visual index, category is a clear label, and format and duration become one quiet line of text. Use the same design in a compact form on the homepage.
-- **Expected value:** A distinctive product family, quicker visual scanning, and a direct link between the catalogue and its homepage preview.
-- **Implementation scope:** Card markup in both the build-time and browser renderers, plus card styles. Keep data, filters, result count, access badges, demonstration status, links, no-JavaScript output, and aligned rows. Category must not depend on color alone.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02.
-- **Acceptance criteria:**
-  - Level is the first detail noticed after the title, and all four details remain available as text.
-  - The material marked as general has an intentional treatment beside A1–C1 items.
-  - Static and filtered cards look identical, and rows remain aligned.
-  - The mobile catalogue is not taller than it is today at 375px.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** All 15 catalogue cards and the four homepage previews share one study-card design: the level is an index block repeating a step of the Materials hero scale, beside the category and one quiet line for format and duration. The general material shows the word "Ogólny" on an amber base line instead of a code under a teal step line. Both renderers take metadata order, roles, and labels from one definition in `js/data/materialAccess.js`, and the lead-and-compact homepage shelf is unchanged.
+- **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (123 passed, 17 skipped by project). At 375px the catalogue section fell from 6,340px to 5,757px (−9.2%); static and filtered cards were pixel-identical, and cards showed no overflow, overlap, or row misalignment at 20 widths from 280px to 1920px in both themes, or at four widths with subgrid alignment disabled. **Limitations:** the homepage section grew from 802px to 877px at 1440px and from 1,462px to 1,517px at 375px because previews now show level and duration; with text at 200%, one word in a homepage description extends 16px into the card padding at 320px, as before. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
 - **Impact:** Medium
 - **Effort:** Medium
 

@@ -1,8 +1,5 @@
 import { materials } from "../data/materials.js";
-import {
-  getCatalogMetaLabels,
-  getMaterialPresentation,
-} from "../data/materialAccess.js";
+import { getMaterialPresentation } from "../data/materialAccess.js";
 import { filterMaterials } from "../data/materialFilters.js";
 import { getPolishPlural } from "./polishPlural.js";
 
@@ -13,11 +10,26 @@ const createBadge = (label, className = "") => {
   return badge;
 };
 
-const createMetaItem = (label) => {
+const createStudyMetaItem = ({ className, values }) => {
   const item = document.createElement("li");
-  item.className = "badge";
-  item.textContent = label;
+  item.className = className;
+  values.forEach((value, index) => {
+    const element = document.createElement("span");
+    element.className = "study-meta__value";
+    element.textContent = value;
+    if (index > 0) item.append(" ");
+    item.append(element);
+  });
   return item;
+};
+
+const createStudyMeta = ({ label, items }) => {
+  const list = document.createElement("ul");
+  list.className = "study-meta";
+  list.setAttribute("role", "list");
+  list.setAttribute("aria-label", label);
+  list.append(...items.map(createStudyMetaItem));
+  return list;
 };
 
 const getFilteredMaterials = (filters) => filterMaterials(materials, filters);
@@ -41,11 +53,7 @@ const renderMaterials = (list, container, emptyState) => {
     title.className = "card__title";
     title.textContent = item.title;
 
-    const meta = document.createElement("ul");
-    meta.className = "card__tags materials__meta";
-    meta.setAttribute("aria-label", "Informacje o materiale");
-    const labels = getCatalogMetaLabels(presentation, item.duration);
-    meta.append(...labels.map(createMetaItem));
+    const meta = createStudyMeta(presentation.metadata);
 
     const description = document.createElement("p");
     description.className = "card__text";
