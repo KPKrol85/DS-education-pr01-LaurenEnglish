@@ -210,7 +210,8 @@ const MATERIALS_CONTRACT = Object.freeze({
   }),
 });
 
-// Approved journal copy: the note directly follows the goals subtitle and precedes the activity cards.
+// Approved journal copy: the note directly follows the goals subtitle and precedes the activity cards. Only the
+// persistence warning region, empty until a write fails, stands between them.
 const PROGRESS_CONTRACT = Object.freeze({
   note: "Dziennik jest działającą funkcjonalnością projektu demonstracyjnego. Możesz korzystać z niego niezależnie od prezentowanej oferty edukacyjnej.",
   retention: "Historia aktywności obejmuje ostatnie 14 dni. Eksport nie wysyła danych do żadnego serwera.",
@@ -325,6 +326,7 @@ const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => 
 const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
 const FAQ_PANEL_TEXT = /<div class="accordion__panel"[^>]*>([^<]*)<\/div>/gu;
 const FAQ_SECTION = /<section\b[^>]*\bid="faq"[\s\S]*?<\/section>/u;
+const PROGRESS_WARNING_MARKUP = `<p class="progress-warning" role="alert" data-progress-warning><\\/p>`;
 const SECTION_NOTE = /<p class="section__note">([^<]*)<\/p>/gu;
 const MATERIALS_CATALOG_SECTION = /<section\b[^>]*\bid="materials-catalog"[\s\S]*?<\/section>/u;
 const PROGRESS_GOALS_SECTION = /<section\b[^>]*\bid="cele"[\s\S]*?<\/section>/u;
@@ -592,7 +594,7 @@ assert(progressHtml.split("section__note").length === 2, "progress.html: must co
 assert(progressHtml.split("progress-tools__note").length === 2, "progress.html: must contain exactly one retention note");
 
 assertApprovedTexts("progress.html", "goals", progressGoals, PROGRESS_CONTRACT, [
-  ["note", placedSectionNote(`<div\\b[^>]*\\bdata-progress-tracks\\b`)],
+  ["note", placedSectionNote(`${PROGRESS_WARNING_MARKUP}\\s*<div\\b[^>]*\\bdata-progress-tracks\\b`)],
 ]);
 assertApprovedTexts("progress.html", "data management", progressTools, PROGRESS_CONTRACT, [
   [

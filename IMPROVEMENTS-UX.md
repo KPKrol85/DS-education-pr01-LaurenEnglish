@@ -41,16 +41,9 @@ The review identified five improvements. All of them refine existing interaction
 
 ### IMP-UX-04 — Tell users when journal entries will not be kept
 
-- **Affected journey:** Setting goals and marking sessions on `progress.html` when browser storage is unavailable or full.
-- **Evidence:** `js/state/browserStorage.js:32-46`, `js/state/storage.js:127-131`, `js/pages/progress-page.js:354-381`, `progress.html:232-236`, `tests/e2e/progress-journal.spec.mjs:1049-1084`
-- **Current experience:** The journal intentionally remains usable through an in-memory fallback. The storage layer reports whether a write succeeded, but the journal does not use this result. In a browser check with rejected writes, the page confirmed "Zaznaczono dzisiejszą sesję." and the session was gone after a reload.
-- **Proposed improvement:** When a write fails, show a persistent notice that entries will last only until the page is closed or reloaded, and refer to the existing JSON export.
-- **Expected user value:** Users learn about the limitation while they can still export their entries, instead of discovering the loss on their next visit.
-- **Implementation scope:** Pass the existing write result from `saveProgressState` to the journal page and render one notice. Keep the in-memory fallback, the stored data format, and all controls unchanged. The Polish wording requires owner approval.
-- **Acceptance criteria:**
-  - With storage writes rejected, the notice appears after the first goal or session change and is announced to screen readers.
-  - The journal remains fully usable, and the export contains the current entries.
-  - The notice disappears after a later successful write and never appears when storage works.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** When a goal, session, or reset change cannot be saved in the browser, one persistent alert above the journal controls says that changes last only until the page is reloaded or closed and refers to the JSON export. It clears after a later successful save or reset, and a reset that cannot remove the stored data says beside its button that the data may return after a reload. The in-memory fallback, stored data, and export format are unchanged.
+- **Verification:** One focused Playwright test passed in the desktop Chromium project, covering the acceptance criteria at 375 and 1440px with rejected writes, failed removal, and unavailable storage. JavaScript lint and the HTML, content, CSS, data, and PWA source validators passed; the rest of the journal suite, the mobile project, Firefox, Safari, and screen readers were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 

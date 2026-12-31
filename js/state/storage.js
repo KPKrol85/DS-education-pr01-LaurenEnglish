@@ -124,15 +124,14 @@ export const loadProgressState = () => {
   }
 };
 
+// The result of the write stays beside the journal state, so it is never stored or exported with it.
 export const saveProgressState = (state) => {
   const normalized = normalizeState(state);
-  writeStoredValue(STORAGE_KEY, JSON.stringify(normalized));
-  return normalized;
+  const isPersisted = writeStoredValue(STORAGE_KEY, JSON.stringify(normalized));
+  return { state: normalized, isPersisted };
 };
 
-export const resetProgressState = () => {
-  removeStoredValue(STORAGE_KEY);
-};
+export const resetProgressState = () => removeStoredValue(STORAGE_KEY);
 
 export const exportProgressState = (state) =>
   JSON.stringify(

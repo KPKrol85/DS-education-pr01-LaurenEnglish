@@ -10,6 +10,8 @@ import {
 const MAX_STREAK_DAYS = 60;
 const ANNOUNCEMENT_DURATION = 2500;
 const REPEATED_CONFIRMATION_DELAY = 100;
+const PERSISTENCE_WARNING =
+  "Nie udało się zapisać zmian w przeglądarce. Zmiany są dostępne tylko do czasu odświeżenia lub zamknięcia strony. Aby je zachować, skorzystaj z opcji „Eksportuj kopię JSON”.";
 
 const toLocalDateKey = (date) => {
   const year = date.getFullYear();
@@ -288,6 +290,7 @@ export const initProgressPage = () => {
   if (!root) return;
 
   const statusEl = root.querySelector("[data-progress-status]");
+  const warningEl = root.querySelector("[data-progress-warning]");
   const tracksContainer = root.querySelector("[data-progress-tracks]");
   const weekContainer = root.querySelector("[data-progress-week]");
   const statsContainer = root.querySelector("[data-progress-stats]");
@@ -296,6 +299,7 @@ export const initProgressPage = () => {
   );
   if (
     !statusEl ||
+    !warningEl ||
     !tracksContainer ||
     !weekContainer ||
     !statsContainer ||
@@ -332,6 +336,13 @@ export const initProgressPage = () => {
     }, REPEATED_CONFIRMATION_DELAY);
   };
 
+  // Follows the result of the latest storage operation. Every text change in the alert is announced, so a
+  // warning that is already shown is left untouched.
+  const updatePersistenceWarning = (isPersisted) => {
+    const message = isPersisted ? "" : PERSISTENCE_WARNING;
+    if (warningEl.textContent !== message) warningEl.textContent = message;
+  };
+
   const render = () => {
     const todayKey = toLocalDateKey(new Date());
     const weekDates = getWeekDates(new Date());
@@ -361,20 +372,25 @@ export const initProgressPage = () => {
     }
   };
 
+  const saveChanges = (changes) => {
+    const result = saveProgressState({ ...state, ...changes });
+    state = result.state;
+    render();
+    updatePersistenceWarning(result.isPersisted);
+  };
+
   const handleGoalChange = (event) => {
     const select = event.target.closest("[data-goal-select]");
     if (!select) return;
     const trackId = select.dataset.trackId;
     const value = Number(select.value);
     if (!trackId || !Number.isInteger(value)) return;
-    state = saveProgressState({
-      ...state,
+    saveChanges({
       goals: {
         ...state.goals,
         [trackId]: value,
       },
     });
-    render();
     announce("Zaktualizowano cel na ten tydzień.");
   };
 
@@ -395,11 +411,7 @@ export const initProgressPage = () => {
       },
     };
 
-    state = saveProgressState({
-      ...state,
-      checkIns: nextCheckIns,
-    });
-    render();
+    saveChanges({ checkIns: nextCheckIns });
     announce(
       isDone
         ? "Cofnięto dzisiejszą sesję."
@@ -415,10 +427,15 @@ export const initProgressPage = () => {
       clearStatus();
       return;
     }
-    resetProgressState();
+    const isRemoved = resetProgressState();
     state = loadProgressState();
     render();
-    confirmAction("Usunięto dane dziennika.");
+    updatePersistenceWarning(isRemoved);
+    confirmAction(
+      isRemoved
+        ? "Usunięto dane dziennika."
+        : "Wyczyszczono bieżący dziennik, ale nie udało się usunąć danych z przeglądarki. Po odświeżeniu strony mogą pojawić się ponownie.",
+    );
   };
 
   const handleExport = () => {

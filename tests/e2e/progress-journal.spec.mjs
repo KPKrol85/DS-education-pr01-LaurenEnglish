@@ -1391,3 +1391,326 @@ test("remains usable with blocked local storage and uses the in-memory fallback"
   ).toBeEnabled();
   expectCleanDiagnostics(diagnostics);
 });
+
+test("warns once while changes cannot be kept in the browser and clears after a successful save", async ({
+  page,
+}) => {
+  const WARNING =
+    "Nie udało się zapisać zmian w przeglądarce. Zmiany są dostępne tylko do czasu odświeżenia lub zamknięcia strony. Aby je zachować, skorzystaj z opcji „Eksportuj kopię JSON”.";
+  const EXPORTED = "Wyeksportowano dane do pliku JSON.";
+  const REMOVED = "Usunięto dane dziennika.";
+  const NOT_REMOVED =
+    "Wyczyszczono bieżący dziennik, ale nie udało się usunąć danych z przeglądarki. Po odświeżeniu strony mogą pojawić się ponownie.";
+  const GOAL_UPDATED = "Zaktualizowano cel na ten tydzień.";
+  const SESSION_MARKED = "Zaznaczono dzisiejszą sesję.";
+  const YESTERDAY_KEY = "2026-07-25";
+  const OLDEST_KEPT_KEY = "2026-07-13";
+  const seeded = {
+    goals: { grammar: 2, speaking: 2, vocab: 3 },
+    checkIns: {
+      "2026-07-12": { vocab: true },
+      [OLDEST_KEPT_KEY]: { vocab: true },
+      [YESTERDAY_KEY]: { vocab: true },
+    },
+  };
+
+  // The simulated failure is kept in sessionStorage, so it also applies while the page loads again.
+  const FAILURE_KEY = "storage-failure";
+  await page.addInitScript((failureKey) => {
+    const nativeStorage = globalThis.localStorage;
+    const { setItem, removeItem } = Storage.prototype;
+    const failure = () => sessionStorage.getItem(failureKey);
+
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        if (failure() === "unavailable") {
+          throw new DOMException("Storage blocked", "SecurityError");
+        }
+        return nativeStorage;
+      },
+    });
+    Storage.prototype.setItem = function (...args) {
+      if (this === nativeStorage && failure()) {
+        throw new DOMException("Storage full", "QuotaExceededError");
+      }
+      return setItem.apply(this, args);
+    };
+    Storage.prototype.removeItem = function (...args) {
+      if (this === nativeStorage && failure() === "read-only") {
+        throw new DOMException("Storage locked", "SecurityError");
+      }
+      return removeItem.apply(this, args);
+    };
+  }, FAILURE_KEY);
+  const failStorage = (failure) =>
+    page.evaluate(
+      ([key, value]) => sessionStorage.setItem(key, value),
+      [FAILURE_KEY, failure],
+    );
+  const restoreStorage = () =>
+    page.evaluate((key) => sessionStorage.removeItem(key), FAILURE_KEY);
+  const readStored = () =>
+    page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
+
+  const diagnostics = collectRuntimeDiagnostics(page);
+  const warning = page.locator("#cele").getByRole("alert");
+  const status = page.getByRole("status");
+  const goal = page.getByLabel("Cel na ten tydzień").first();
+  const session = (area) =>
+    page.getByRole("button", { name: `Dzisiejsza sesja — ${area}` });
+  const exportButton = page.getByRole("button", {
+    name: "Eksportuj kopię JSON",
+  });
+  const resetButton = page.getByRole("button", {
+    name: "Wyczyść dane dziennika",
+  });
+
+  // Every text written to a live region is one announcement.
+  const recordAnnouncements = () =>
+    page.evaluate(() => {
+      globalThis.announcements = { alert: [], status: [] };
+      for (const role of ["alert", "status"]) {
+        const region = document.querySelector(`#progress-root [role=${role}]`);
+        new MutationObserver(() => {
+          if (region.textContent) {
+            globalThis.announcements[role].push(region.textContent);
+          }
+        }).observe(region, {
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
+      }
+    });
+  const readAnnouncements = (role) =>
+    page.evaluate((name) => globalThis.announcements[name], role);
+
+  // The region is always exposed to assistive technologies, but takes no space until it has a message. Offsets
+  // ignore the reveal transform of the section header.
+  const expectNoWarning = async () => {
+    await expect(warning).toHaveCount(1);
+    await expect(warning).toHaveText("");
+    await expect(warning).toBeHidden();
+    const gap = await page.locator("#cele").evaluate((section) => {
+      const header = section.querySelector(".section__header");
+      const controls = section.querySelector("[data-progress-tracks]");
+      return (
+        controls.offsetTop -
+        (header.offsetTop + header.offsetHeight) -
+        Number.parseFloat(getComputedStyle(header).marginBottom)
+      );
+    });
+    expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+  };
+  const expectWarning = async (announcementCount) => {
+    await expect(warning).toHaveText(WARNING);
+    await expect(warning).toBeVisible();
+    await expect(page.getByText(WARNING, { exact: true })).toHaveCount(1);
+    expect(await readAnnouncements("alert")).toEqual(
+      Array(announcementCount).fill(WARNING),
+    );
+
+    const layout = await warning.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const area = element.parentElement.getBoundingClientRect();
+      const root = document.documentElement;
+      const header = element.previousElementSibling;
+      const controls = element.nextElementSibling;
+      return {
+        above: element.offsetTop - (header.offsetTop + header.offsetHeight),
+        below: controls.offsetTop - (element.offsetTop + element.offsetHeight),
+        overflow: Math.max(
+          element.scrollWidth - element.clientWidth,
+          area.left - box.left,
+          box.right - area.right,
+          root.scrollWidth - root.clientWidth,
+        ),
+      };
+    });
+    expect(layout.above).toBeGreaterThan(0);
+    expect(layout.below).toBeGreaterThan(0);
+    expect(layout.overflow).toBeLessThanOrEqual(1);
+  };
+
+  const exportJournal = async () => {
+    const downloadPromise = page.waitForEvent("download");
+    await exportButton.press("Enter");
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe(`postepy-${TODAY_KEY}.json`);
+    return JSON.parse(
+      await (
+        await import("node:fs/promises")
+      ).readFile(await download.path(), "utf8"),
+    );
+  };
+  const reset = async (answer) => {
+    page.once("dialog", (dialog) => dialog[answer]());
+    await resetButton.press("Enter");
+  };
+
+  // The longer message stays below the buttons and inside the panel, and the used button keeps the focus.
+  const expectFailedRemoval = async (announcementCount) => {
+    await expect(status).toHaveText(NOT_REMOVED);
+    await expect(status).toBeVisible();
+    await expect(status).toHaveCSS("clip-path", "none");
+    await expect(page.getByText(REMOVED, { exact: true })).toHaveCount(0);
+    await expect(resetButton).toBeFocused();
+    expect(
+      (await readAnnouncements("status")).filter(
+        (message) => message === NOT_REMOVED,
+      ),
+    ).toHaveLength(announcementCount);
+
+    const layout = await status.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const area = element.parentElement.getBoundingClientRect();
+      const panel = element.closest(".cta-panel").getBoundingClientRect();
+      const buttons = [...element.parentElement.querySelectorAll("button")];
+      const root = document.documentElement;
+      return {
+        gap:
+          box.top -
+          Math.max(
+            ...buttons.map((item) => item.getBoundingClientRect().bottom),
+          ),
+        overflow: Math.max(
+          element.scrollWidth - element.clientWidth,
+          element.scrollHeight - element.clientHeight,
+          area.left - box.left,
+          box.right - area.right,
+          box.bottom - area.bottom,
+          box.bottom - panel.bottom,
+          root.scrollWidth - root.clientWidth,
+        ),
+      };
+    });
+    expect(layout.gap).toBeGreaterThan(0);
+    expect(layout.gap).toBeLessThanOrEqual(16);
+    expect(layout.overflow).toBeLessThanOrEqual(1);
+  };
+
+  // Working storage: no warning on load or after a change.
+  await page.setViewportSize(NARROW_VIEWPORT);
+  await seedProgress(page, seeded);
+  await openJournal(page);
+  await expect(exportButton).toBeEnabled();
+  await recordAnnouncements();
+  await expectNoWarning();
+  await goal.selectOption("4");
+  await expect(status).toHaveText(GOAL_UPDATED);
+  await expectNoWarning();
+  const lastSaved = await readStored();
+  expect(lastSaved.goals.vocab).toBe(4);
+
+  // Rejected writes: one announced warning, while the journal keeps working with the current entries.
+  await failStorage("quota");
+  await goal.focus();
+  await goal.selectOption("5");
+  await expectWarning(1);
+  await expect(goal).toHaveValue("5");
+  await expect(goal).toBeFocused();
+  await expect(status).toHaveText(GOAL_UPDATED);
+  await session("Słownictwo").click();
+  await expect(session("Słownictwo")).toHaveAttribute("aria-pressed", "true");
+  await expect(session("Słownictwo")).toBeFocused();
+  await expect(status).toHaveText(SESSION_MARKED);
+  await session("Gramatyka").click();
+  await expectWarning(1);
+  const currentSummary = await readSummary(page);
+  expect(currentSummary.streak).toBe("2 dni");
+  expect(currentSummary.areas.map(({ detail }) => detail)).toEqual([
+    "2 z 5 sesji",
+    "1 z 2 sesji",
+    "0 z 2 sesji",
+  ]);
+  expect(currentSummary.areas[0].percent).toBe("40%");
+  expect(await readStored()).toEqual(lastSaved);
+
+  // Neither an export nor a cancelled reset saves anything, and the timer of the hidden messages passes by.
+  const current = {
+    goals: { ...seeded.goals, vocab: 5 },
+    checkIns: {
+      [OLDEST_KEPT_KEY]: { vocab: true },
+      [YESTERDAY_KEY]: { vocab: true },
+      [TODAY_KEY]: { vocab: true, grammar: true },
+    },
+  };
+  await expect(status).toHaveText("");
+  const { updatedAt, exportedAt, ...exported } = await exportJournal();
+  expect(exported).toEqual(current);
+  expect([updatedAt, exportedAt]).toEqual(
+    Array(2).fill(new Date(FROZEN_TIMESTAMP).toISOString()),
+  );
+  await expect(status).toHaveText(EXPORTED);
+  await expect(status).toBeVisible();
+  await expect(exportButton).toBeFocused();
+  await expectWarning(1);
+  await reset("dismiss");
+  await expect(status).toHaveText("");
+  await expectWarning(1);
+  expect(await readSummary(page)).toEqual(currentSummary);
+
+  // The next successful write clears the warning and saves everything entered in the meantime.
+  await page.setViewportSize(WIDE_VIEWPORT);
+  await expectWarning(1);
+  await restoreStorage();
+  await session("Mówienie").click();
+  await expectNoWarning();
+  await expect(status).toHaveText(SESSION_MARKED);
+  current.checkIns[TODAY_KEY].speaking = true;
+  expect(await readStored()).toEqual({ ...current, updatedAt });
+
+  // A new failure is announced again, and a reset that removes the stored data ends it.
+  await failStorage("quota");
+  await goal.selectOption("6");
+  await expectWarning(2);
+  await reset("accept");
+  await expectNoWarning();
+  await expect(status).toHaveText(REMOVED);
+  await expect(goal).toHaveValue(String(DEFAULT_GOALS.vocab));
+  expect(await readStored()).toBeNull();
+
+  // A reset that cannot remove the stored data says so beside its button and warns by itself. Repeating it
+  // confirms the result again, but does not repeat the warning.
+  await restoreStorage();
+  await goal.selectOption("7");
+  await expectNoWarning();
+  await failStorage("read-only");
+  await reset("accept");
+  await expectWarning(3);
+  await expectFailedRemoval(1);
+  await expect(goal).toHaveValue(String(DEFAULT_GOALS.vocab));
+  expect((await readStored()).goals.vocab).toBe(7);
+  await page.setViewportSize(NARROW_VIEWPORT);
+  await reset("accept");
+  await expectFailedRemoval(2);
+  await expectWarning(3);
+
+  // The stored data returns after a reload, which starts without a warning.
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(goal).toHaveValue("7");
+  await expectNoWarning();
+
+  // Storage that is unavailable from the start: the warning waits for the first change.
+  await failStorage("unavailable");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page
+    .getByRole("dialog", { name: PROJECT_DISCLOSURE_COPY.title })
+    .getByRole("button", { name: PROJECT_DISCLOSURE_COPY.dismissLabel })
+    .click();
+  await expect(goal).toHaveValue(String(DEFAULT_GOALS.vocab));
+  await recordAnnouncements();
+  await expectNoWarning();
+  await session("Słownictwo").click();
+  await expectWarning(1);
+  await expect(session("Słownictwo")).toHaveAttribute("aria-pressed", "true");
+  expect((await exportJournal()).checkIns).toEqual({
+    [TODAY_KEY]: { vocab: true },
+  });
+  await reset("accept");
+  await expectWarning(1);
+  await expectFailedRemoval(1);
+  await expect(session("Słownictwo")).toHaveAttribute("aria-pressed", "false");
+  expectCleanDiagnostics(diagnostics);
+});

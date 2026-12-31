@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Added a persistent, announced warning to the progress journal when changes cannot be saved in the browser, shown until a later save or reset succeeds, and stopped a reset that cannot remove the stored data from being confirmed as a removal.
 - Displayed the progress journal's export and reset confirmations below their buttons until the next journal action, with one live-region update per result.
 - Kept the progress journal's learning streak visible before today's first session, counting the consecutive days that ended yesterday and explaining how to continue them.
 - Added result counts to every materials catalogue filter option, showing how many materials it returns with the other two filters unchanged.

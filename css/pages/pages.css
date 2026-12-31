@@ -3,6 +3,25 @@
   color: var(--color-text-muted);
 }
 
+/* Visible only while changes cannot be saved. The empty region takes no space but stays in the document, so its
+   text is announced when it appears. The amber status colors set it apart from ordinary confirmations. */
+.progress-warning {
+  margin: 0;
+}
+
+.progress-warning:not(:empty) {
+  max-inline-size: var(--content-measure);
+  margin-block-end: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border-inline-start: calc(var(--size-1px) * 4) solid
+    var(--color-access-premium-border);
+  background: var(--color-access-premium-surface);
+  color: var(--color-access-premium-text);
+  font-size: var(--text-2sm);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: break-word;
+}
+
 /* Page: the setup is a quiet list under thin rules, one line per learning area, read from the area through
    its goal to today's session. */
 .progress-setup {
