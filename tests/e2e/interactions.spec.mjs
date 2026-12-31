@@ -479,6 +479,168 @@ test("mobile drawer is inert when closed and contains keyboard focus when open",
   expectCleanDiagnostics(diagnostics);
 });
 
+test("outside tap or click closes the mobile drawer without reaching the page", async ({
+  page,
+}, testInfo) => {
+  const isTouch = testInfo.project.name === "chromium-mobile";
+  const diagnostics = collectRuntimeDiagnostics(page);
+
+  const body = page.locator("body");
+  const drawer = page.locator("[data-drawer]");
+  const firstLink = drawer.locator(".nav__link").first();
+  const toggle = page.locator(".nav__toggle");
+  const pageText = page.locator(".hero__title");
+  const pageLink = page.locator(".header__logo");
+  const pageSelect = page.locator("main select").first();
+  // The left edge of the page stays exposed beside the open drawer.
+  const exposed = { position: { x: 8, y: 8 } };
+
+  const press = (locator, options) =>
+    isTouch ? locator.tap(options) : locator.click(options);
+
+  // A page load would also clear the log, so it doubles as a navigation check.
+  const recordPageEvents = () =>
+    page.locator("main").evaluate((main) => {
+      window.pageEvents = [];
+      for (const type of ["focusin", "click"]) {
+        main.addEventListener(type, ({ target }) => {
+          window.pageEvents.push(`${type} ${target.localName}`);
+        });
+      }
+    });
+  const takePageEvents = () =>
+    page.evaluate(() => window.pageEvents?.splice(0) ?? null);
+
+  const expectOpen = async () => {
+    await expect(drawer).toContainClass("is-open");
+    await expect(drawer).toHaveAttribute("aria-hidden", "false");
+    await expect(drawer).toHaveJSProperty("inert", false);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(body).toHaveCSS("overflow", "hidden");
+  };
+  const openDrawer = async () => {
+    await press(toggle);
+    await expectOpen();
+    await expect(firstLink).toBeFocused();
+  };
+  const expectClosed = async () => {
+    await expect(drawer).not.toContainClass("is-open");
+    await expect(drawer).toHaveAttribute("aria-hidden", "true");
+    await expect(drawer).toHaveJSProperty("inert", true);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveAccessibleName("Otwórz menu");
+    await expect(toggle).toBeFocused();
+    await expect(body).not.toHaveCSS("overflow", "hidden");
+  };
+
+  for (const width of [375, 800]) {
+    // The tall viewport keeps the first catalogue filter beside the drawer.
+    await page.setViewportSize({ width, height: 1700 });
+    await page.goto("/materials.html", { waitUntil: "networkidle" });
+    await recordPageEvents();
+
+    await press(pageText, exposed);
+    expect(await takePageEvents()).toEqual(["click h1"]);
+
+    for (const target of [pageText, pageLink, pageSelect]) {
+      await openDrawer();
+      await press(target, exposed);
+      await expectClosed();
+      expect(await takePageEvents()).toEqual([]);
+    }
+
+    await press(pageSelect, exposed);
+    expect(await takePageEvents()).toEqual(["focusin select", "click select"]);
+    expect(await pageSelect.evaluate((el) => el.matches(":open"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await press(pageLink, exposed);
+    await expect(page).toHaveURL(/\/index\.html$/);
+  }
+
+  // Opening and every way of closing keep the reading position.
+  const readSettledScroll = () =>
+    page.evaluate(async () => {
+      await Promise.allSettled(
+        document.getAnimations().map((animation) => animation.finished),
+      );
+      return scrollY;
+    });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForLoadState("networkidle");
+  await setInstantScrollPosition(page, 1000);
+  await expectHeaderCompactState(page, true);
+  const readingPosition = await readSettledScroll();
+  expect(readingPosition).toBeGreaterThan(900);
+  for (const dismiss of [
+    () => press(pageLink, exposed),
+    () => page.keyboard.press("Escape"),
+    () => press(toggle),
+  ]) {
+    await openDrawer();
+    await expect(firstLink).toBeInViewport();
+    expect(await readSettledScroll()).toBe(readingPosition);
+    await dismiss();
+    await expectClosed();
+    expect(await readSettledScroll()).toBe(readingPosition);
+  }
+  await setInstantScrollPosition(page, 0);
+
+  await page.setViewportSize({ width: 1279, height: 900 });
+  await openDrawer();
+  const drawerHeight = await drawer.evaluate((el) => el.clientHeight);
+  await press(drawer, { position: { x: 8, y: drawerHeight - 8 } });
+  await expectOpen();
+  await page.keyboard.press("Tab");
+  await expect(firstLink).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(drawer.locator(".nav__cta")).toBeFocused();
+  for (const theme of ["dark", "light"]) {
+    await press(drawer.locator(".nav__theme"));
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    await expectOpen();
+  }
+  await press(drawer.locator('.nav__link[href="/materials.html"]'));
+  await expect(page).toHaveURL(/\/materials\.html$/);
+  await recordPageEvents();
+
+  // Browsers that do not focus a clicked button open the drawer from body.
+  await toggle.evaluate((element) => {
+    element.blur();
+    element.click();
+  });
+  await expectOpen();
+  await press(pageText, exposed);
+  await expectClosed();
+  expect(await takePageEvents()).toEqual([]);
+  await page.mouse.move(8, 400);
+  await page.mouse.wheel(0, 40);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(40);
+  await setInstantScrollPosition(page, 0);
+
+  await openDrawer();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(drawer).not.toHaveAttribute("aria-hidden");
+  await press(pageText, exposed);
+  expect(await takePageEvents()).toEqual(["click h1"]);
+  await expect(drawer).toHaveJSProperty("inert", false);
+
+  await page.setViewportSize({ width: 1279, height: 900 });
+  await expect(drawer).toHaveJSProperty("inert", true);
+  await press(pageText, exposed);
+  expect(await takePageEvents()).toEqual(["click h1"]);
+  await openDrawer();
+  await press(pageText, exposed);
+  await expectClosed();
+  expect(await takePageEvents()).toEqual([]);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(drawer).not.toHaveAttribute("aria-hidden");
+  await press(pageLink, exposed);
+  await expect(page).toHaveURL(/\/index\.html$/);
+
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("mobile drawer fades on user toggles and switches instantly otherwise", async ({
   page,
 }, testInfo) => {

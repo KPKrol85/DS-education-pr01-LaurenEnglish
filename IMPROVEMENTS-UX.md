@@ -49,17 +49,9 @@ The review identified five improvements. All of them refine existing interaction
 
 ### IMP-UX-05 — Close the mobile menu by tapping outside it
 
-- **Affected journey:** Leaving the navigation menu below 1280px on all nine pages with the shared header.
-- **Evidence:** `js/modules/mobileNav.js:67-90`, `js/modules/mobileNav.js:132-178`, `css/components/navigation.css:30-32`, `css/components/navigation.css:163-184`
-- **Current experience:** The open menu is up to 280px wide and leaves part of the page visible beside it. It closes through the menu button, the Escape key, or a menu link. In a browser check at 375 × 812px, tapping the visible page text left the menu open, while tapping the partly covered "Zobacz pakiety" button opened the Packages page.
-- **Proposed improvement:** Treat a tap or click outside the open menu as a request to close it, without activating the content underneath.
-- **Expected user value:** Users can return to the page from the area they are looking at and avoid opening a partly hidden link by accident.
-- **Implementation scope:** Extend `mobileNav.js` and, if needed, the navigation styles, using the existing close behavior. Keep the menu button, Escape, focus containment, focus return, scroll lock, breakpoint handling, and the no-JavaScript menu unchanged.
-- **Acceptance criteria:**
-  - With the menu open at 375px and 800px, the first tap outside it closes the menu and does not follow a link or activate a control underneath.
-  - Focus returns to the menu button, and page scrolling is restored.
-  - Taps on the menu's empty areas and theme button do not close it.
-  - Desktop navigation from 1280px is unaffected.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Below 1280px, the first tap or click outside the open menu closes it, returns focus to the menu button, and restores page scrolling without following a link or activating a control underneath. The next interaction works normally, and the menu's appearance, existing ways to close it, and desktop navigation are unchanged.
+- **Verification:** One focused Playwright test passed against the production build with touch in the mobile and mouse input in the desktop Chromium project, covering the acceptance criteria, keyboard behavior, the 1279/1280px breakpoint, and an unchanged scroll position when the menu is opened and closed on a scrolled page at 375 × 812px. JavaScript lint and the HTML, content, and PWA source validators passed. The rest of the interaction suite, Firefox, Safari (including iOS), physical devices, and screen readers were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 

@@ -157,6 +157,29 @@ export const initMobileNav = () => {
     }
   };
 
+  const isOutsideOpenDrawer = (target) =>
+    navigation.classList.contains("is-enhanced") &&
+    !desktopQuery.matches &&
+    drawer.classList.contains("is-open") &&
+    !drawer.contains(target) &&
+    !toggle.contains(target);
+
+  // Native selects open and controls take focus on press, before the click.
+  const preventOutsidePress = (event) => {
+    if (isOutsideOpenDrawer(event.target)) event.preventDefault();
+  };
+
+  const dismissOnOutsideClick = (event) => {
+    if (!isOutsideOpenDrawer(event.target)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    // Some browsers do not focus a clicked button, so the toggle may not be
+    // the element that closeDrawer() would restore.
+    toggle.focus();
+    closeDrawer({ restoreFocus: false });
+  };
+
   toggle.addEventListener("click", () => {
     if (!navigation.classList.contains("is-enhanced")) return;
 
@@ -177,6 +200,10 @@ export const initMobileNav = () => {
     }
   });
 
+  // Capturing on the document stops the dismissing click before the page
+  // underneath can react to it.
+  document.addEventListener("mousedown", preventOutsidePress, true);
+  document.addEventListener("click", dismissOnOutsideClick, true);
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("focusin", ({ target }) =>
     trackNavigationFocus(target),
