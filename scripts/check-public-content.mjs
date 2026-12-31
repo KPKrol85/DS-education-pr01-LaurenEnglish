@@ -14,11 +14,45 @@ const FOOTER_REGION = /<footer class="footer">[\s\S]*?<\/footer>/u;
 const FOOTER_DISCLOSURE = `<p class="footer__text">${FOOTER_BRAND_DESCRIPTION}</p>`;
 const SEO_REGION = /<!-- seo:head:start -->[\s\S]*?<!-- seo:head:end -->/u;
 const LEGAL_DOCUMENT = /<article class="legal-document"[\s\S]*?<\/article>/u;
-// Approved homepage notices: only these exact elements may name the demonstration.
-const HOME_TRANSPARENCY_NOTICES = Object.freeze([
-  /<span class="materials__availability">Materiał demonstracyjny<\/span>/gu,
-  /<figcaption class="about__caption">\s*Lauren\s+—\s+fikcyjna\s+postać\s+stworzona\s+na\s+potrzeby\s+projektu\s+demonstracyjnego\.\s*<\/figcaption>/gu,
-]);
+// Approved author identification: the label opens every author note, and the signature closes every studio letter.
+const AUTHOR_LABEL = "Nota autora · KP_Code Digital Studio";
+const STUDIO_SIGNATURE = "KP_Code Digital Studio";
+const AUTHOR_IDENTIFICATION_COUNTS = Object.freeze({
+  "index.html": { labels: 3, signatures: 1 },
+  "services.html": { labels: 2, signatures: 1 },
+  "packages.html": { labels: 2, signatures: 1 },
+  "materials.html": { labels: 1, signatures: 1 },
+  "progress.html": { labels: 1, signatures: 0 },
+});
+const AUTHOR_LABEL_MARKUP = `<p class="author-note__label">\\s*${AUTHOR_LABEL}\\s*<\\/p>`;
+const STUDIO_SIGNATURE_MARKUP = `<p class="cta-panel__signature">\\s*${STUDIO_SIGNATURE}\\s*<\\/p>`;
+// An author note is one block: the approved label directly followed by one captured text.
+const authorNote = (textClass) =>
+  `<div class="author-note">\\s*${AUTHOR_LABEL_MARKUP}\\s*<p class="${textClass}">([^<]*)<\\/p>\\s*<\\/div>`;
+// A section note directly follows its subtitle and precedes the given section content.
+const placedSectionNote = (content, subtitleClass = "section__subtitle") =>
+  new RegExp(`<p class="${subtitleClass}">[^<]*<\\/p>\\s*${authorNote("section__note")}\\s*<\\/div>\\s*${content}`, "gu");
+const FAQ_INTRODUCTION = new RegExp(
+  `<h2 class="section__title">[^<]*<\\/h2>\\s*${authorNote("section__subtitle")}\\s*<\\/div>\\s*<div class="accordion" data-accordion>`,
+  "gu",
+);
+const PORTRAIT_CAPTION = new RegExp(
+  `<figcaption class="about__caption author-note author-note--caption">\\s*${AUTHOR_LABEL_MARKUP}\\s*<p>([^<]*)<\\/p>\\s*<\\/figcaption>\\s*<\\/figure>`,
+  "gu",
+);
+
+// Approved homepage author copy: the catalogue note, the portrait caption, and the closing studio letter.
+const HOME_AUTHOR_CONTRACT = Object.freeze({
+  note: "Prezentowane materiały stanowią przykładowy katalog edukacyjny.",
+  caption: "Lauren — fikcyjna postać stworzona na potrzeby projektu demonstracyjnego.",
+  cta: Object.freeze({
+    title: "Nie znalazłeś odpowiedzi?",
+    description:
+      "Masz pytanie o Lauren English, inne realizacje lub możliwości współpracy? Skontaktuj się z autorem projektu, KP_Code Digital Studio.",
+  }),
+});
+// Approved homepage status: only this exact element and the approved portrait caption may name the demonstration.
+const HOME_MATERIAL_STATUS = /<span class="materials__availability">Materiał demonstracyjny<\/span>/gu;
 
 // Approved homepage FAQ copy, protected in full and in order.
 const HOME_FAQ_CONTRACT = Object.freeze({
@@ -284,6 +318,8 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const normalizeText = (value) => value.replace(/\s+/gu, " ").trim();
 
+const countMatches = (html, pattern) => [...html.matchAll(new RegExp(pattern, "gu"))].length;
+
 const readTexts = (html, pattern) => [...html.matchAll(pattern)].map((match) => normalizeText(match[1]));
 
 const FAQ_ANSWER = /<p class="accordion__answer">([^<]*)<\/p>/gu;
@@ -319,11 +355,18 @@ const assertFaqEntries = (file, section, entries, answerPattern) => {
   }
 };
 
+// The approved message is signed by the studio directly before its replies.
+const SIGNED_DESCRIPTION = new RegExp(
+  `<p class="cta-panel__description">([^<]*)<\\/p>\\s*${STUDIO_SIGNATURE_MARKUP}\\s*<div class="cta-panel__actions">`,
+  "gu",
+);
+
 const assertContactCta = (file, section, contract) => {
   assertApprovedTexts(file, "contact CTA", section, contract, [
     ["eyebrow", /<p class="eyebrow cta-panel__eyebrow">([^<]*)<\/p>/gu],
     ["title", /<h2\b[^>]*>([^<]*)<\/h2>/gu],
     ["description", /<p class="cta-panel__description">([^<]*)<\/p>/gu],
+    ["description", SIGNED_DESCRIPTION],
   ]);
   assert(
     /<a\b[^>]*href="\/contact\.html#formularz"[^>]*>\s*Kontakt z autorem\s*<\/a\s*>/u.test(section) &&
@@ -347,12 +390,10 @@ for (const { file, description } of ALL_PAGES) {
     );
   }
   if (file === "index.html") {
-    for (const notice of HOME_TRANSPARENCY_NOTICES) {
-      productHtml = productHtml.replace(notice, "");
-    }
-    productHtml = productHtml.replace(FAQ_ANSWER, (element, text) =>
-      normalizeText(text) === HOME_FAQ_DISCLOSURE ? "" : element,
-    );
+    productHtml = productHtml
+      .replace(HOME_MATERIAL_STATUS, "")
+      .replace(PORTRAIT_CAPTION, (element, text) => (normalizeText(text) === HOME_AUTHOR_CONTRACT.caption ? "" : element))
+      .replace(FAQ_ANSWER, (element, text) => (normalizeText(text) === HOME_FAQ_DISCLOSURE ? "" : element));
   }
   if (file === "services.html") {
     productHtml = productHtml.replace(labelledSection(SERVICES_DISCLOSURE.titleId), (section) =>
@@ -386,6 +427,17 @@ for (const { file, description } of ALL_PAGES) {
   for (const { label, pattern, outsideProjectDisclosure } of FORBIDDEN_PUBLIC_PATTERNS) {
     assert(!pattern.test(outsideProjectDisclosure ? productHtml : html), `${file}: ${label}`);
   }
+
+  // Only approved labels and signatures may identify the author; their placement is checked per section below.
+  const { labels, signatures } = AUTHOR_IDENTIFICATION_COUNTS[file] ?? { labels: 0, signatures: 0 };
+  assert(
+    [AUTHOR_LABEL_MARKUP, "author-note__label", "Nota autora"].every((pattern) => countMatches(html, pattern) === labels),
+    `${file}: must contain exactly ${labels} approved author labels`,
+  );
+  assert(
+    [STUDIO_SIGNATURE_MARKUP, "cta-panel__signature"].every((pattern) => countMatches(html, pattern) === signatures),
+    `${file}: must contain exactly ${signatures} approved studio signatures`,
+  );
 }
 
 const home = pages.get("index.html");
@@ -403,6 +455,18 @@ assert(
 
 assert(!contactSection.includes("<form"), "index.html: contact section must not submit personal data");
 
+assertApprovedTexts("index.html", "contact CTA", contactSection, HOME_AUTHOR_CONTRACT.cta, [
+  ["title", /<h2 class="section__title cta-panel__title">([^<]*)<\/h2>/gu],
+  ["description", /<p class="cta-panel__description">([^<]*)<\/p>/gu],
+  ["description", SIGNED_DESCRIPTION],
+]);
+
+assert(home.split("section__note").length === 2, "index.html: must contain exactly one informational note");
+assertApprovedTexts("index.html", "author", home, HOME_AUTHOR_CONTRACT, [
+  ["note", placedSectionNote(`<div class="grid resources__teaser">`)],
+  ["caption", PORTRAIT_CAPTION],
+]);
+
 const faqSection = home.match(FAQ_SECTION)?.[0];
 
 assert(faqSection, "index.html: missing FAQ section");
@@ -410,6 +474,7 @@ assert(faqSection, "index.html: missing FAQ section");
 assertApprovedTexts("index.html", "FAQ", faqSection, HOME_FAQ_CONTRACT, [
   ["title", /<h2 class="section__title">([^<]*)<\/h2>/gu],
   ["subtitle", /<p class="section__subtitle">([^<]*)<\/p>/gu],
+  ["subtitle", FAQ_INTRODUCTION],
 ]);
 assertFaqEntries("index.html", faqSection, HOME_FAQ_CONTRACT.entries, FAQ_ANSWER);
 
@@ -425,13 +490,7 @@ for (const { titleId, listClass, itemClass, itemCount, text } of SERVICES_CONTRA
 
   assert(section, `services.html: missing ${titleId} section`);
 
-  const placedNotes = readTexts(
-    section,
-    new RegExp(
-      `<p class="section__subtitle[^"]*">[^<]*<\\/p>\\s*<p class="section__note">([^<]*)<\\/p>\\s*<\\/div>\\s*<ol class="${listClass}">`,
-      "gu",
-    ),
-  );
+  const placedNotes = readTexts(section, placedSectionNote(`<ol class="${listClass}">`, `section__subtitle[^"]*`));
 
   assert(placedNotes.length === 1 && placedNotes[0] === text, `services.html: approved ${titleId} note changed or moved`);
   assert(section.split(`<li class="${itemClass}"`).length - 1 === itemCount, `services.html: ${titleId} must keep ${itemCount} entries`);
@@ -447,7 +506,7 @@ const packagesHtml = pages.get("packages.html");
 const packagesHero = packagesHtml.match(/<section class="section hero hero--packages">[\s\S]*?<\/section>/u)?.[0];
 const packagesComparison = packagesHtml.match(/<section\b[^>]*\bid="pakiety"[\s\S]*?<\/section>/u)?.[0];
 const packagesFaq = packagesHtml.match(FAQ_SECTION)?.[0];
-const packagesCta = packagesHtml.match(/<div class="cta-panel"[\s\S]*?<\/section>/u)?.[0];
+const packagesCta = packagesHtml.match(/<div class="cta-panel cta-panel--studio"[\s\S]*?<\/section>/u)?.[0];
 
 assert(packagesHero && packagesComparison && packagesFaq && packagesCta, "packages.html: missing hero, comparison, FAQ, or contact CTA section");
 
@@ -460,16 +519,14 @@ assertApprovedTexts("packages.html", "hero", packagesHero, PACKAGES_CONTRACT.her
 assert(packagesHtml.split("section__note").length === 2, "packages.html: must contain exactly one informational note");
 
 assertApprovedTexts("packages.html", "comparison", packagesComparison, PACKAGES_CONTRACT, [
-  [
-    "note",
-    /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<div class="grid grid--pricing pricing__grid">\s*<!-- package-cards:page:start -->/gu,
-  ],
+  ["note", placedSectionNote(`<div class="grid grid--pricing pricing__grid">\\s*<!-- package-cards:page:start -->`)],
 ]);
 
 assertApprovedTexts("packages.html", "FAQ", packagesFaq, PACKAGES_CONTRACT.faq, [
   ["eyebrow", /<p class="pricing__eyebrow">([^<]*)<\/p>/gu],
   ["title", /<h2 class="section__title">([^<]*)<\/h2>/gu],
   ["subtitle", /<p class="section__subtitle">([^<]*)<\/p>/gu],
+  ["subtitle", FAQ_INTRODUCTION],
 ]);
 assertFaqEntries("packages.html", packagesFaq, PACKAGES_CONTRACT.faq.entries, FAQ_PANEL_TEXT);
 
@@ -493,7 +550,7 @@ assert(materialsHtml.split("section__note").length === 2, "materials.html: must 
 assert(!/w przygotowaniu/iu.test(materialsHtml), "materials.html: must not announce unavailable materials as upcoming");
 
 assertApprovedTexts("materials.html", "catalogue", materialsCatalog, MATERIALS_CONTRACT, [
-  ["note", /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<form\b[^>]*\bdata-materials-filters\b/gu],
+  ["note", placedSectionNote(`<form\\b[^>]*\\bdata-materials-filters\\b`)],
 ]);
 
 const materialStatuses = readTexts(materialsCatalog, MATERIAL_STATUS);
@@ -535,7 +592,7 @@ assert(progressHtml.split("section__note").length === 2, "progress.html: must co
 assert(progressHtml.split("progress-tools__note").length === 2, "progress.html: must contain exactly one retention note");
 
 assertApprovedTexts("progress.html", "goals", progressGoals, PROGRESS_CONTRACT, [
-  ["note", /<p class="section__subtitle">[^<]*<\/p>\s*<p class="section__note">([^<]*)<\/p>\s*<\/div>\s*<div\b[^>]*\bdata-progress-tracks\b/gu],
+  ["note", placedSectionNote(`<div\\b[^>]*\\bdata-progress-tracks\\b`)],
 ]);
 assertApprovedTexts("progress.html", "data management", progressTools, PROGRESS_CONTRACT, [
   [

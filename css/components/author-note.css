@@ -1,0 +1,33 @@
+/* Author's margin note: KP_Code Digital Studio speaks beside its double rule, while Lauren's own margin notes
+   use a single one. The visible label names the author, so the rule and the color only support it. */
+.author-note {
+  max-inline-size: var(--content-measure-narrow);
+  margin-block-start: var(--space-md);
+  padding-inline-start: clamp(var(--space-xs), 3vw, var(--space-md));
+  border-inline-start: var(--rule-studio);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: break-word;
+}
+
+.author-note > * {
+  margin: 0;
+}
+
+.author-note__label {
+  color: var(--color-text);
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-wrap: wrap;
+}
+
+/* Caption: the quietest member of the family stays below the size and tone of the notes in the text. */
+.author-note--caption {
+  margin-block-start: 0;
+  font-size: var(--text-label);
+}
+
+.author-note--caption > .author-note__label {
+  color: inherit;
+}

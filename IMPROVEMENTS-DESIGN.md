@@ -2,7 +2,7 @@
 
 **Analysis date:** 2026-12-25
 **Project type:** Static multi-page educational website for a fictional English-teaching brand, built with vanilla JavaScript, token-first CSS, and Vite-built PWA assets
-**Status:** Direction approved by the owner on 2026-12-25; proposals not yet approved individually; no implementation authorized
+**Status:** Direction approved by the owner on 2026-12-25; all nine improvements completed and verified by 2026-12-31; report not yet closed or archived
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -223,21 +223,9 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-09 — Give the project author a distinct visual voice
 
-- **Status:** Proposed
-- **Priority:** P2
-- **Affected area:** Demonstration notes, portrait caption, project FAQ sections, and closing contact panels.
-- **Evidence:** Source: six `.section__note` elements on five pages; the shared `.cta-panel` closes four pages and also holds journal data controls. Runtime: notes and the portrait caption are 12px. Visual: author messages use the same headings, colors, and surfaces as Lauren's content.
-- **Current state:** The site moves between two speakers. Lauren describes lessons, while KP_Code Digital Studio explains the demonstration and invites business contact. The wording is clear, but the design does not mark the change.
-- **Design judgment:** Honest disclosure is a strength that currently looks like small print. The closing panel also interrupts Lauren's story without introduction.
-- **Proposed improvement:** Present author messages as margin notes with one consistent label, rule, and position. Turn the closing contact panel into a clearly signed note from the studio, separate from Lauren's content and from journal data controls.
-- **Expected value:** A more transparent demonstration, a distinctive use of the notebook idea, and a confident ending.
-- **Implementation scope:** Note, FAQ introduction, and closing-panel styles, with small markup additions where needed. Keep approved text, note positions in the markup, contact links, and one primary action. Any new visible label needs owner approval.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02.
-- **Acceptance criteria:**
-  - Author messages are recognizable on all primary pages without relying on color alone.
-  - Notes are easier to read than today and remain secondary to the main content.
-  - The closing contact panel and the journal data controls no longer look like the same component.
-  - Approved copy and its order pass the existing content check.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Author messages now share one mark, a neutral double rule, while Lauren's margin notes keep a single one. The six demonstration notes, the portrait caption, and both FAQ introductions are margin notes labelled "Nota autora · KP_Code Digital Studio", and the four closing contact panels are open letters signed "KP_Code Digital Studio". The journal data controls remain a raised sheet with unchanged styles and behavior.
+- **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed; the complete Playwright run on one worker passed 145 tests, skipped 36 by project, and failed 3 on an overloaded machine, each of which passed when rerun. Note text grew from 13px to 14px and the caption from 12px to 13px, the affected components showed no overflow at 16 widths from 280px to 1920px or with text at 200% from 320px, and all other content was pixel-identical at 375, 800, and 1440px in both themes. **Limitations:** labels and larger text add 24–52px to each section with a note, and the closing letters grew by 5–108px; the mobile FAQ anchor test failed in 2 of 27 runs, once from exhausted network buffers and once without a confirmed cause, and in none of 26 runs of the previous version. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
 - **Impact:** Medium
 - **Effort:** Medium
 
@@ -288,7 +276,10 @@ Screenshots used reduced motion with the project notice closed, so entrance anim
 
 ## 10. Owner decisions required
 
-**Decided:** Zeszyt lekcyjny was approved as the design direction on 2026-12-25.
+**Decided:**
+
+- Zeszyt lekcyjny was approved as the design direction on 2026-12-25.
+- The label "Nota autora · KP_Code Digital Studio" and the closing signature "KP_Code Digital Studio" were approved for author messages on 2026-12-31 (IMP-DESIGN-09).
 
 **Still open:**
 
@@ -296,4 +287,3 @@ Screenshots used reduced motion with the project notice closed, so entrance anim
 2. **British references:** decide whether the telephone box may remain on the contact page as a single accent or should follow the new image system.
 3. **Homepage copy:** decide whether repeated descriptions of the method may be shortened. The layout can proceed without this.
 4. **Package rhythm:** approve a relative visual comparison that states no lesson counts, or keep the comparison as text only.
-5. **Author label:** approve wording for a short visible label on studio notes, if one is wanted.

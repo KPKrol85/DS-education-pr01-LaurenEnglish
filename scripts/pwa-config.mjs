@@ -33,6 +33,7 @@ export const RUNTIME_CSS_PATHS = Object.freeze([
   "/css/base/typography.css",
   "/css/utilities/utilities.css",
   "/css/components/eyebrow.css",
+  "/css/components/author-note.css",
   "/css/components/cta-panel.css",
   "/css/components/project-disclosure.css",
   "/css/components/buttons.css",

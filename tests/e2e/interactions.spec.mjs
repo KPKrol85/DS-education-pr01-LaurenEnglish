@@ -865,7 +865,9 @@ test("services page separates the sample offer from cooperation enquiries", asyn
 
   for (const { heading, items, itemCount, note } of sections) {
     const section = page.getByRole("region", { name: heading, exact: true });
-    const noteElement = section.locator(".section__subtitle + .section__note");
+    const noteElement = section.locator(
+      ".section__subtitle + .author-note > .section__note",
+    );
     await expect(noteElement).toHaveText(note);
     await noteElement.scrollIntoViewIfNeeded();
     await expect(noteElement).toBeVisible();
@@ -946,7 +948,9 @@ test("packages page presents sample packages and an accessible project FAQ", asy
   ]);
 
   const comparison = page.locator("#pakiety");
-  const note = comparison.locator(".section__subtitle + .section__note");
+  const note = comparison.locator(
+    ".section__subtitle + .author-note > .section__note",
+  );
   await expect(page.locator("main .section__note")).toHaveCount(1);
   await expect(note).toHaveText(
     "Przedstawione pakiety mają charakter przykładowy i nie są dostępne do zakupu.",

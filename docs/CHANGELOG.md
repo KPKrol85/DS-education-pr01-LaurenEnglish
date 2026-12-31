@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Gave messages from the project author one visual identity, presenting demonstration notes, the portrait caption, and FAQ introductions as labelled margin notes beside a double rule and the closing contact panels as signed studio letters distinct from the journal data controls, and extended content validation to the approved label and signature.
 - Rebuilt the progress journal's goals as an open list with one row per learning area and its weekly summary around the learning streak, showing goal results and progress meters only in the summary and shortening the two sections by about 41% and 44% at 375px.
 - Rebuilt the progress journal's weekly table as a planner sheet with its date range, solid check marks for completed sessions, and a labelled current day, showing weekdays as rows on narrow screens so the whole week is visible at 375px without horizontal scrolling.
 - Rebuilt the materials catalogue cards and homepage previews as one study-card family that leads with the language level, followed by the category and one quiet line for format and duration, using one metadata definition for build-time and browser rendering and shortening the catalogue section by about 9% at 375px.

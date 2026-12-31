@@ -40,11 +40,10 @@
   margin: 0;
 }
 
+/* The author's note starts at the left edge of the portrait at every width. */
 .about__caption {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  text-align: center;
-  text-wrap: balance;
+  width: calc(100% - var(--space-xl));
+  margin-inline: auto;
 }
 
 .about__portrait {
@@ -89,12 +88,9 @@
     justify-self: start;
   }
 
-  .about__portrait {
-    width: 100%;
-  }
-
+  .about__portrait,
   .about__caption {
-    text-align: start;
+    width: 100%;
   }
 }
 

@@ -102,7 +102,9 @@ test("presents sample materials consistently in static and filtered cards", asyn
   ).toHaveAttribute("href", "/packages.html");
 
   const catalogue = page.locator("#materials-catalog");
-  const note = catalogue.locator(".section__subtitle + .section__note");
+  const note = catalogue.locator(
+    ".section__subtitle + .author-note > .section__note",
+  );
   await expect(page.locator("main .section__note")).toHaveCount(1);
   await expect(note).toHaveText(
     "Prezentowane materiały mają charakter przykładowy i służą prezentacji katalogu w projekcie demonstracyjnym. Nie są dostępne do pobrania.",

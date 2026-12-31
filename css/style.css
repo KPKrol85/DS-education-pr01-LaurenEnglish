@@ -6,6 +6,7 @@
 @import "utilities/utilities.css";
 
 @import "components/eyebrow.css";
+@import "components/author-note.css";
 @import "components/cta-panel.css";
 @import "components/project-disclosure.css";
 @import "components/buttons.css";

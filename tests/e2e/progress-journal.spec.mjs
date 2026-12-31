@@ -229,7 +229,9 @@ test("retains exactly the latest fourteen valid local dates across reload and ex
   await openJournal(page);
 
   const goals = page.locator("#cele");
-  const note = goals.locator(".section__subtitle + .section__note");
+  const note = goals.locator(
+    ".section__subtitle + .author-note > .section__note",
+  );
   await expect(page.locator("main .section__note")).toHaveCount(1);
   await expect(note).toHaveText(
     "Dziennik jest działającą funkcjonalnością projektu demonstracyjnego. Możesz korzystać z niego niezależnie od prezentowanej oferty edukacyjnej.",

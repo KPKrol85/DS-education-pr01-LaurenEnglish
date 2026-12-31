@@ -137,6 +137,7 @@ const expectedImports = [
   "base/typography.css",
   "utilities/utilities.css",
   "components/eyebrow.css",
+  "components/author-note.css",
   "components/cta-panel.css",
   "components/project-disclosure.css",
   "components/buttons.css",

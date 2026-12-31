@@ -105,6 +105,8 @@
   --transition-base: var(--duration-base) ease;
   --transition-discrete: 160ms step-start;
   --size-1px: 1px;
+  /* The studio mark: one double rule for every message from the project author. */
+  --rule-studio: calc(var(--size-1px) * 4) double var(--color-control-border);
   --control-min-size: 44px;
   --brand-logo-size: 40px;
   --brand-logo-size-footer: 52px;
