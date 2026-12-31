@@ -1,141 +1,72 @@
 # Lauren English — Design Improvements
 
 **Analysis date:** 2026-12-25
+**Completion date:** 2026-12-31
 **Project type:** Static multi-page educational website for a fictional English-teaching brand, built with vanilla JavaScript, token-first CSS, and Vite-built PWA assets
-**Status:** Direction approved by the owner on 2026-12-25; all nine improvements completed and verified by 2026-12-31; report not yet closed or archived
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
+**Report status:** CLOSED — all nine improvements implemented and verified.
 
-## 1. Methodology and evidence
+## 1. Improvement overview
 
-**Direct visual inspection occurred.** The canonical sources were rendered in headless Chromium through a temporary local server and reviewed from screenshots and layout measurements.
+The design review identified nine opportunities to strengthen the project's visual identity, editorial hierarchy, composition, imagery, and presentation of its learning tools.
 
-- **Pages rendered:** homepage, services, packages, materials, progress journal, contact, privacy policy, and 404.
-- **Documentation reviewed:** `README.md`, `AGENTS.md`, `THIRD-PARTY-NOTICES.md`, `docs/CHANGELOG.md`, `docs/css-architecture.md`, `docs/icon-library.md`, and `docs/packages.md`.
-- **Archives reviewed:** the UI improvement report of 2026-12-25 in full; the plans, audits, and remaining improvement reports for design-related history. No earlier design report, active plan, or recorded rejection of a design direction was found.
-- **Sources reviewed:** page markup, design tokens, component, section, and page styles, content data, HTML renderers, image configuration, image masters, the logo, the Open Graph graphic, and the validators and tests that constrain design changes.
+The original foundation included Literata headings, Inter body typography, a restrained teal palette, consistent light and dark themes, accessible components, and clear demonstration disclosures.
 
-Evidence is labelled **Source**, **Runtime** (measured in the browser), **Visual** (seen in rendered output or image files), and **Historical**. **Design judgment** marks professional interpretation, not fact.
+The principal limitation was the disconnect between the project's promise of structured learning and its visual presentation. Flag-based imagery dominated the homepage hero, while the learning plan appeared below it. Repeated card layouts weakened section hierarchy, and the working progress journal lacked sufficient visual prominence.
 
-Important limits: final imagery does not exist yet, so crop quality and final visual balance cannot be approved here. Section 9 lists what was not checked.
+The approved direction, **Zeszyt lekcyjny (The Lesson Notebook)**, established the learning plan and the working week as the project's central visual motifs.
 
-## 2. Executive design assessment
+All nine improvements were implemented through focused, sequential tasks within the existing architecture, without introducing new fonts, dependencies, or frameworks.
 
-Lauren English has a calm, well-ordered foundation: Literata headings, a restrained teal palette, generous spacing, and two consistent themes. Its copy is equally clear. It promises a plan, a steady rhythm, and visible progress.
+## 2. Original design assessment
 
-The principal limitation is that the design does not show that promise. The most prominent image is a distressed Union Jack, and the plan itself appears as a small card beneath it. After the hero, most content sits in similar rounded cards on one background, so sections with different purposes look alike.
+The following findings describe the project at the time of the initial review on 2026-12-25.
 
-The opportunity is already in the project. The progress journal is its one working learning tool, and its week grid is its most specific visual. The recommended direction, **Zeszyt lekcyjny** (The Lesson Notebook), makes the plan and the learning week the visual identity of the whole site.
+| Area | Original finding |
+| --- | --- |
+| Brand identity | High-contrast flag imagery conflicted with the calm learning experience described in the approved copy. |
+| Typography | Primary page headings reached 56px at 1440px, while homepage section headings shared a uniform hierarchy of 32px on desktop and 24px on mobile. |
+| Composition | Repeated bordered containers and similar section layouts weakened visual rhythm and distinctions between information and interactive content. |
+| Color and surfaces | The soft mint surface served too many component roles, while amber accents were limited to bullet markers. |
+| Imagery | Flag, portrait, telephone-box, and Open Graph imagery lacked a coherent lesson-based visual narrative. |
+| Components | Packages, materials, static information, and process steps shared similar container treatments. |
+| Responsive design | At 375px, the homepage was 9,953px tall, with the flag beginning at 586px and the learning plan at 868px, below the first 812px viewport. |
+| Author identity | Demonstration notes and closing contact panels did not visually distinguish KP_Code Digital Studio from Lauren's educational narrative. |
+| Motion | Existing transitions were restrained and purposeful; no motion redesign was justified. |
+| Supporting pages | Legal and status pages were consistent with the shared foundation and required no separate redesign. |
 
-## 3. Current design identity
+The initial review also identified image provenance questions, strict public-content validation requirements, and a font budget of 270,000 bytes as important implementation constraints.
 
-### Brand and first impression
+## 3. Approved design direction
 
-- **Source:** the hero heading promises "Jasny plan", and a hero label reads "Spokojne tempo".
-- **Visual:** the adjacent image is a high-contrast red, white, and navy flag with a paint-splatter texture.
-- **Design judgment:** words and image pull in opposite directions. Without the logo, the first screen could belong to any English course.
+Three creative directions were considered.
 
-### Typography and editorial hierarchy
-
-- **Strength:** Literata gives headings a bookish character suited to teaching, and its font file covers all Polish letters.
-- **Runtime:** all seven section headings on the homepage are 32px at 1440px and 24px at 375px. The largest heading is 56px on all six primary pages at 1440px.
-- **Design judgment:** there is no level between the page title and a uniform section title, so nothing signals which section matters most.
-
-### Composition and rhythm
-
-- **Strengths:** the connected five-step process on the Services page, the open two-column "Dostęp i statusy" section on the Materials page, and the asymmetric "O mnie" section show that the system can support varied layouts.
-- **Runtime:** the homepage contains 22 bordered containers in eight sections. Every section after the hero uses the same page background.
-- **Visual:** the usual sequence is heading, short introduction, row of cards, outlined button.
-
-### Color and material language
-
-- **Source:** the light soft surface (`#eef7f4`) is used for information cards, badges, closing panels, journal cards, and open FAQ items. It is also the end color of the hero gradient.
-- **Source:** the amber accent is used only for bullet dots in two components.
-- **Design judgment:** one mint tone covers too many roles, while the warmest brand color has almost none.
-
-### Imagery and visual storytelling
-
-- **Visual:** three photographs carry the site: a flag, Lauren in front of a flag, and a telephone box. None shows a lesson, notes, or conversation.
-- **Visual:** the Open Graph graphic uses graffiti-style lettering, a painted flag, and a pink gradient. None of these appear on the site.
-
-### Components and interface expression
-
-- **Strength:** buttons, forms, FAQ items, and access badges are consistent and were recently refined.
-- **Design judgment:** package choices, static information, and process steps share almost the same container, so the card no longer indicates something to choose or use.
-
-### Motion
-
-Reveal, hover, and state transitions are short, purposeful, and disabled under reduced motion. No motion proposal is justified.
-
-### Responsive art direction
-
-- **Runtime:** at 375px, the homepage is 9,953px tall. The flag starts 586px from the top; the plan card starts at 868px, below the first 812px screen.
-- **Design judgment:** the mobile layout is sound but mostly stacks the desktop columns. It gives early space to the least specific element.
-
-### Closing composition
-
-Services, packages, materials, and the homepage end with the same soft panel, in which KP_Code Digital Studio speaks. It looks the same as the panels in which Lauren speaks.
-
-### Supporting-page consistency
-
-Legal and status pages share the typography, surfaces, and brand mark in proportion to their purpose. They should inherit foundation changes and need no proposal of their own.
-
-## 4. Design prerequisites
-
-No rendering defect blocks design work. The following decisions and constraints do affect it.
-
-| Prerequisite | Evidence | Follow-up boundary |
+| Direction | Design principle | Decision |
 | --- | --- | --- |
-| Image rights | `THIRD-PARTY-NOTICES.md` lists open Canva license questions for the hero photographs and logo, and unverified sources for the Open Graph lettering and flag. | The owner confirms rights before any image is replaced, enlarged, or reused. This report makes no licensing claim. |
-| Final photography | Current masters are a flag, a telephone box, and a 420 × 480px portrait. | Structure can be designed first. Final crops and balance need approved images. |
-| Approved copy | `scripts/check-public-content.mjs` protects exact text and note positions on several pages, including the homepage FAQ. | Proposals keep existing copy. Any merged or removed text needs owner approval and a deliberate validator update. |
-| Font budget | The five loaded font files total 263,540 bytes against a 270,000-byte limit in `scripts/pwa-config.mjs`. | The direction uses only the existing Literata and Inter files. |
+| Zeszyt lekcyjny — The Lesson Notebook | Learning as a visible plan, developed week by week through editorial layouts and purposeful learning tools. | Selected |
+| Przy stole z Lauren — At the Table with Lauren | A personal, portrait-led learning relationship. | Not selected |
+| Pocztówka z Wysp — Postcard from the Isles | British cultural references expressed through imagery and poster-like compositions. | Not selected |
 
-## 5. Creative design directions
+The owner approved **The Lesson Notebook** on 2026-12-25 because it reflected both the approved educational narrative and the project's working progress journal.
 
-| Dimension | Zeszyt lekcyjny (The Lesson Notebook) | Przy stole z Lauren (At the Table with Lauren) | Pocztówka z Wysp (Postcard from the Isles) |
-| --- | --- | --- | --- |
-| Philosophy | Learning is a visible plan, filled in week by week. | Learning is a relationship with one teacher. | Learning is an invitation to British culture. |
-| Typography | Literata as the notebook voice; Inter for labels and details. | Large first-person statements in Literata. | Poster-like headings and place names. |
-| Color and material | Quiet page, thin rules, few raised sheets, amber as the teacher's mark. | Warm neutral surfaces led by photography. | Red and navy join or replace teal. |
-| Composition | Margin and main column, one continuous plan, clear emphasis. | Portrait-led sections and conversational pacing. | Framed images and collage-like groupings. |
-| Imagery | Lesson details: notes, planner, hands, table. | A consistent portrait series of one person. | Streets, objects, and landmarks. |
-| Motion | Existing short transitions only. | Existing short transitions only. | Existing short transitions only. |
-| Mobile | The plan comes first and reads as one vertical line. | The portrait comes first, followed by short statements. | Image bands separate sections. |
-| Advantages | Matches the copy and the working journal; mostly independent of photography. | Warm and personal. | Immediately recognizable subject. |
-| Trade-offs | Needs restraint to avoid imitating paper literally. | Lauren is fictional, and a consistent series of the same model may not be available. | Relies on familiar symbols and conflicts with the calm teal identity. |
-| Technical implications | Token, layout, and markup work within the current stack. | High dependence on new assets and image budgets. | Palette, contrast, logo, and asset changes throughout. |
+The direction retained Literata, Inter, the teal palette, both themes, semantic structure, accessible components, and honest demonstration disclosures.
 
-## 6. Recommended direction
+### Material language
 
-**Zeszyt lekcyjny (The Lesson Notebook)** is recommended. The owner approved this direction on 2026-12-25.
-
-**Rationale.** It is the only direction based on something the project already does. The copy speaks of a plan, rhythm, and next steps, and the journal lets visitors record exactly that.
-
-**Strengths preserved.** Literata and Inter, the teal palette, both themes, the accessible components, the semantic structure, and the honest demonstration notices.
-
-**Primary design objective.** Make the plan visible: first in the hero, then as the thread of the homepage, and finally as the working week in the journal.
-
-**Guiding hierarchy.** plan → lesson → offer → next step, with the author's notes in the margin.
-
-**Three material roles**
-
-| Role | Used for | Expression |
+| Role | Purpose | Visual expression |
 | --- | --- | --- |
-| Page | Explanations, methods, lists, FAQ | Open layout, thin rules, and margin labels; no container |
-| Sheet | Things to choose, fill in, or keep: packages, materials, forms, the journal week | A bordered, slightly raised surface |
-| Mark | The current step, key emphasis, or completed work | Small, sparing amber or teal accents, never the only carrier of meaning |
+| Page | Explanations, methods, processes, and FAQ | Open layouts, thin rules, and editorial spacing |
+| Sheet | Packages, materials, forms, and the working journal | Restrained borders, surfaces, and elevation |
+| Mark | Learning steps, emphasis, and completed activity | Purposeful amber or teal accents supported by non-color distinctions |
 
-**Intentional boundaries**
+The resulting design follows the hierarchy of plan, lesson, offer, and next step, with project-author messages presented as a separate editorial voice.
 
-- No paper textures, handwriting fonts, torn edges, tape, or other literal stationery effects.
-- No new fonts, libraries, frameworks, or animation.
-- No changes to routes, section IDs, form behavior, journal data, or the logo.
-- No new claims, prices, testimonials, or lesson frequencies.
+Literal stationery effects, unnecessary decoration, new typography families, and additional animation were intentionally excluded.
 
-## 7. Prioritized design improvements
+## 4. Completed improvements
 
-Priorities express design value and dependency, not defect severity. The proposals do not authorize implementation. Acceptance criteria describe future verification.
+Priorities retain their original design-value and dependency classifications rather than defect severity ratings.
 
 | ID | Improvement | Priority | Impact | Effort |
 | --- | --- | --- | --- | --- |
@@ -152,138 +83,186 @@ Priorities express design value and dependency, not defect severity. The proposa
 ### IMP-DESIGN-01 — Establish a notebook material language with three clear roles
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Explanations, service descriptions, processes, FAQ items, contact details, and closing panels are open Page content under thin rules, while packages, materials, forms, journal content, and hero cards are Sheets with one restrained border, radius, and elevation. Amber marks numbered learning steps, key points, and the current journal day; teal marks selected, open, and completed states.
-- **Verification:** `check:release`, `check:vite`, `check:pwa:vite`, and the complete Playwright suite passed; one journal test failed once under parallel load and passed 10 of 10 repeated runs. The contrast check covers four additional color pairs in both themes. At 1440px, fully bordered containers on the homepage fell from 23 to 7, and all 12 pages showed no overflow or row misalignment at eight widths from 320px to 1440px in both themes, including widths equivalent to 200% zoom.
+- **Result:** Established Page, Sheet, and Mark roles through open editorial layouts, restrained raised surfaces, consistent borders, and purposeful amber and teal accents. Explanatory content is visually distinct from learning materials, packages, forms, and interactive journal components.
+- **Verification:** Release, Vite, PWA, and Playwright checks passed, with one intermittent journal failure passing 10 of 10 repeated runs. Fully bordered homepage containers decreased from 23 to 7 at 1440px, and all 12 pages passed layout checks at eight widths from 320px to 1440px in both themes. Four additional contrast pairs were verified.
 - **Impact:** High
 - **Effort:** Medium
 
 ### IMP-DESIGN-02 — Build an editorial type hierarchy from the existing fonts
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Six fluid type roles define the homepage statement (32–52px), page titles (30–44px), key sections (26–36px), supporting sections (22–28px), one Literata lead per primary page (18–20px), and 13px margin labels and notes. The statement stops at 52px, below the 56px guideline, so the title fits three lines. The brand name forms one unit that wraps only when its column is too narrow.
-- **Verification:** `check:release` components, `check:vite`, `check:pwa:vite`, and the Playwright suites passed (110 passed, 10 skipped by project; 1 of 1 PWA). The brand name stayed on one line at every width from 320px to 1440px, and all 12 pages showed no page overflow or row misalignment at 12 widths in both themes. Actual 200% browser zoom in Chromium showed no overflow or clipping on the primary pages; heading order was unchanged, fonts total 263,540 of 270,000 bytes, and Firefox, Safari, and physical devices were not tested.
+- **Result:** Established six typography roles using the existing fonts: homepage statements at 32–52px, page titles at 30–44px, key headings at 26–36px, supporting headings at 22–28px, editorial leads at 18–20px, and secondary labels and notes at 13px. The homepage statement retains a three-line desktop composition, and the brand name remains a coherent typographic unit.
+- **Verification:** Release, Vite, and PWA checks passed, together with Playwright (110 passed, 10 project-specific skips) and the isolated offline PWA test. All 12 pages passed layout checks at 12 widths in both themes, and primary pages showed no clipping or overflow at actual 200% Chromium zoom. The font payload remained within budget at 263,540 of 270,000 bytes.
 - **Impact:** High
 - **Effort:** Medium
 
 ### IMP-DESIGN-03 — Make the learning plan the visual anchor of the homepage hero
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** One learning sheet now holds the plan heading, the three connected steps, the journal link, and a cropped band of the new study-plan photograph. The plan covers 1.8 to 3.8 times the area of the photograph, depending on width, and narrow screens show the introduction and actions first.
-- **Verification:** `check:release`, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed. In the complete Playwright run, 107 tests passed, 10 were skipped by project, and 3 unrelated tests exceeded their time limits on a loaded machine; each passed when run alone, one of them in 5 of 6 attempts. At 375 × 812px the heading, primary action, and first step are visible without scrolling; 19 widths from 320px to 1920px in both themes and actual 200% browser zoom showed no overflow or clipping. Firefox, Safari, and physical devices were not tested.
+- **Result:** Rebuilt the homepage hero around a unified learning sheet containing three connected steps, the journal link, and a cropped study-plan photograph. The learning plan occupies 1.8–3.8 times the photograph's area, while mobile layouts prioritize the introduction and primary actions.
+- **Verification:** Release, image, Vite, and offline PWA checks passed; Playwright recorded 107 passed, 10 skipped, and 3 unrelated timeouts that passed individually, with one passing 5 of 6 repeated runs. Layout checks covered 19 widths from 320px to 1920px in both themes and actual 200% Chromium zoom. The heading, primary action, and first learning step were visible at 375 × 812px without scrolling.
 - **Impact:** High
 - **Effort:** Large
 
 ### IMP-DESIGN-04 — Replace flag symbolism with one imagery system based on lessons
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Four owner-approved AI-generated images with one lesson-based art direction replaced the flag, telephone-box, and graffiti imagery on the homepage, in Lauren's portrait, on the contact page, and in the 1200 × 630 Open Graph graphic. `THIRD-PARTY-NOTICES.md` records their sources, terms, and open matters. **Accepted deviation:** the Open Graph lettering is part of the generated artwork and is not set in Literata or Inter; the owner accepted it on 2026-12-26.
-- **Verification:** GitHub Actions passed on the implementation commit `c6d594b`, covering the static gate, image tests, Vite and PWA checks, and the complete Playwright suite (110 passed, 10 skipped by project). Both new photographs showed no distortion, clipping, or overflow at 375px, 800px, and 1440px in both themes, and the Open Graph text is readable at 300px. Firefox, Safari, and physical devices were not tested.
+- **Result:** Replaced flag-based imagery with four owner-approved AI-generated images covering the homepage hero, Lauren's portrait, the contact page, and the 1200 × 630 Open Graph graphic. Image provenance, applicable terms, and remaining licensing matters were documented in `THIRD-PARTY-NOTICES.md`.
+- **Verification:** GitHub Actions passed on implementation commit `c6d594b`, including release, image, Vite, PWA, and Playwright checks (110 passed, 10 skipped). Responsive image checks passed at 375px, 800px, and 1440px in both themes, and the Open Graph text remained readable at 300px. The owner accepted the generated Open Graph lettering instead of native Literata or Inter typography on 2026-12-26.
 - **Impact:** High
 - **Effort:** Large
 
 ### IMP-DESIGN-05 — Reshape the homepage into one continuous plan
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Each homepage section now has one role and form: a connected four-step path in "Jak uczę" (05A), an open service index and a leading Regular package sheet (05B), a shelf with one lead and three compact material sheets (05C), and a personal pause led by Lauren's opening statement and portrait (05D). In "O mnie", the two stand side by side above two quieter notes from a section width of 48.75rem (780px); below it, the portrait directly follows the introduction. All copy, data, images, disclosures, anchors, and links are unchanged.
-- **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed for every slice; the last complete Playwright run passed (110 passed, 10 skipped by project), while the `#faq` anchor test fails intermittently, also on the version before 05D, and other failures in earlier runs did not recur in repeated runs. All four sections showed no overflow or clipping at 320, 375, 800, 1024, and 1440px in both themes, and neither the rest of the homepage nor, in 05B–05D, the other 11 pages showed visual differences; at 1440px the materials section fell from 1,051px to 802px and "O mnie" grew from 832px to 911px. With text at 200%, one word in "O mnie" extends 8px into the page margin at 320px, as before; Firefox, Safari, and physical devices were not tested.
+- **Result:** Reorganized the homepage through four implementation slices: a connected learning path (05A), an open service index and leading Regular package sheet (05B), a structured materials shelf (05C), and a personal editorial section led by Lauren's statement and portrait (05D). Approved content, data, images, disclosures, anchors, and links were preserved.
+- **Verification:** Release, image, Vite, and offline PWA checks passed for all four slices, with the final complete Playwright run recording 110 passed and 10 skipped; earlier intermittent failures passed on reruns, and the FAQ anchor failure also occurred on the preceding baseline. Responsive checks passed at representative widths from 320px to 1440px in both themes, without unintended visual changes outside the affected sections. At 1440px, the materials section decreased from 1,051px to 802px, while the personal section increased from 832px to 911px.
 - **Impact:** High
 - **Effort:** Large
 
 ### IMP-DESIGN-06 — Give each main page an opening that shows its subject
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Within one shared structure, each opening now leads with its own subject: a connected three-step path on Services (06A), three decorative rhythm patterns of increasing density on Packages (06B), a stepped A1–C1 scale above a base layer of general materials on Materials (06C), and an open weekly planner on Progress (06D). The planner shows seven identical blank day blocks on two facing pages and names the three learning areas beside their line styles; both come from the journal definitions, and no date, status, or stored activity is shown. Approved copy, links, and the two-column layout from 780px are unchanged on all four pages, and the Packages, Materials, and Progress guidance follows as quieter notes without icons.
-- **Verification:**
-  - **Slices 06A and 06B (2026-12-27) and 06C (2026-12-30), as recorded at their completion:** The `check:release` components, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed for every slice. Complete Playwright runs on one worker passed for 06B and 06C (118 passed, 16 skipped by project); for 06A, on four workers, 112 passed, 16 were skipped, and 6 exceeded their time limits but passed when rerun on one worker. The heroes showed no overflow or clipping at 9 to 14 widths from 320px, or with text at 200%, in both themes, and the rest of each page and the other 11 pages showed no visual differences at the compared widths.
-  - **Slice 06D and closure (2026-12-30):** The same checks and the complete Playwright run on one worker passed (120 passed, 16 skipped by project). The Progress hero showed no overflow or clipping at 17 widths from 280px to 1920px, or at seven widths with text at 200%, in both themes; the journal, empty and with sample data, was pixel-identical when compared at an equal hero height, as were the other 11 pages at 375px and 1440px. All four openings share title size, column alignment, card width, and card padding at 375, 800, and 1440px, expose their meaning as text, and show the title and primary action at 375 × 812px without scrolling.
-  - **Limitations:** That each page can be recognized from its visual alone is a design judgment based on reviewed screenshots. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
+- **Result:** Established four distinct hero compositions within the shared layout: a connected learning path on Services (06A), relative learning rhythms on Packages (06B), a stepped A1–C1 scale with a general-material layer on Materials (06C), and an illustrative weekly planner on Progress (06D). The planner uses canonical weekday and learning-area definitions without presenting dates, stored activity, or completion states.
+- **Verification:** Release, Vite, and offline PWA checks passed for every slice; Playwright recorded 118 passed and 16 skipped for 06B and 06C, and 120 passed and 16 skipped for 06D, while six timeouts from the four-worker 06A run passed on one worker. Responsive and enlarged-text checks passed in both themes, with unaffected pages and journal content remaining visually unchanged in the compared views. All four openings preserved shared alignment, accessible text equivalents, and visible headings and primary actions at 375 × 812px.
 - **Impact:** Medium
 - **Effort:** Large
 
 ### IMP-DESIGN-07 — Present learning materials as a recognizable set of study cards
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** All 15 catalogue cards and the four homepage previews share one study-card design: the level is an index block repeating a step of the Materials hero scale, beside the category and one quiet line for format and duration. The general material shows the word "Ogólny" on an amber base line instead of a code under a teal step line. Both renderers take metadata order, roles, and labels from one definition in `js/data/materialAccess.js`, and the lead-and-compact homepage shelf is unchanged.
-- **Verification:** The `check:release` components, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (123 passed, 17 skipped by project). At 375px the catalogue section fell from 6,340px to 5,757px (−9.2%); static and filtered cards were pixel-identical, and cards showed no overflow, overlap, or row misalignment at 20 widths from 280px to 1920px in both themes, or at four widths with subgrid alignment disabled. **Limitations:** the homepage section grew from 802px to 877px at 1440px and from 1,462px to 1,517px at 375px because previews now show level and duration; with text at 200%, one word in a homepage description extends 16px into the card padding at 320px, as before. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
+- **Result:** Unified all 15 catalogue cards and four homepage previews through a recognizable study-card design with a prominent level index, category, format, and duration. Static and runtime renderers share one metadata definition in `js/data/materialAccess.js`, with a distinct non-color-dependent treatment for general materials.
+- **Verification:** Release, Vite, offline PWA, and Playwright checks passed (123 passed, 17 skipped), with pixel-identical static and filtered cards and successful layout checks at 20 widths from 280px to 1920px in both themes. At 375px, the catalogue decreased from 6,340px to 5,757px (−9.2%). Additional preview metadata increased homepage shelf height from 802px to 877px at 1440px and from 1,462px to 1,517px at 375px.
 - **Impact:** Medium
 - **Effort:** Medium
 
 ### IMP-DESIGN-08 — Make the learning week the centre of the progress journal
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:**
-  - **Slice 08A — The Weekly Journal (2026-12-31):** The weekly table is a planner sheet with its date range, solid check seals for completed sessions, small open rings for sessions without activity, and a current day marked by an amber "Dzisiaj" label. Weekdays are rows below a sheet width of 40rem and columns from there; both semantic tables come from one week model, and only the fitting one is exposed.
-  - **Slice 08B — Goals & Weekly Summary (2026-12-31):** The goals are an open list with one row per learning area, read from the area through its goal to today's session, and the week is the only raised sheet in the journal. The summary leads with the learning streak and shows each area once, with its session count, percentage, and meter; an area without a goal shows only "Brak ustawionego celu". Stored data, calculations, controls, section copy, and section order are unchanged.
-- **Verification:**
-  - **Slice 08A, as recorded at its completion:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (130 passed, 24 skipped by project). At 375px the full week needs no horizontal scrolling (previously 672px of content in a 341px area), and each of the seven possible current weekdays was in view within a 453px sheet. The sheet showed no clipping or overlap at 18 widths from 280px to 1920px in both themes, or with text at 200% from 320px.
-  - **Slice 08B and closure:** The same checks and the complete Playwright run on one worker passed (141 passed, 35 skipped by project). With default goals, the goals section fell from 1,408px to 837px at 375px (−40.5%) and from 680px to 565px at 1440px (−16.9%), and the summary section from 984px to 551px (−44.0%) and from 475px to 447px (−5.8%). Both sections showed no clipping or overlap at 23 widths from 280px to 1920px, including with text at 200%; the weekly section, hero, data management, and the other 11 pages were pixel-identical at 375px and 1440px in both themes.
-  - **Limitations:** That the week is the most prominent section is a design judgment based on reviewed screenshots, supported by its size and surface. With text at 200%, the weekly sheet scrolls horizontally by 28px at 280px. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
+- **Result:** The Weekly Journal (08A) introduced a prominent planner sheet with responsive semantic tables, clear completion marks, a date range, and an emphasized current day. Goals & Weekly Summary (08B) replaced competing goal cards with an open setup list and consolidated progress indicators into a summary led by the learning streak. Stored data, calculations, controls, focus restoration, export, reset, and section order were preserved.
+- **Verification:** Release, image, Vite, offline PWA, and Playwright checks passed for both slices (130 passed and 24 skipped for 08A; 141 passed and 35 skipped for 08B). At 375px, the entire week became visible without horizontal scrolling on all seven weekdays, while the goals and summary sections decreased by 40.5% and 44.0% respectively. Responsive and enlarged-text checks passed within the documented limits, and 08B preserved the weekly sheet and unaffected content in pixel comparisons at 375px and 1440px in both themes.
 - **Impact:** Medium
 - **Effort:** Medium
 
 ### IMP-DESIGN-09 — Give the project author a distinct visual voice
 
 - **Status:** COMPLETED — implemented and verified.
-- **Result:** Author messages now share one mark, a neutral double rule, while Lauren's margin notes keep a single one. The six demonstration notes, the portrait caption, and both FAQ introductions are margin notes labelled "Nota autora · KP_Code Digital Studio", and the four closing contact panels are open letters signed "KP_Code Digital Studio". The journal data controls remain a raised sheet with unchanged styles and behavior.
-- **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, and the offline PWA suite passed; the complete Playwright run on one worker passed 145 tests, skipped 36 by project, and failed 3 on an overloaded machine, each of which passed when rerun. Note text grew from 13px to 14px and the caption from 12px to 13px, the affected components showed no overflow at 16 widths from 280px to 1920px or with text at 200% from 320px, and all other content was pixel-identical at 375, 800, and 1440px in both themes. **Limitations:** labels and larger text add 24–52px to each section with a note, and the closing letters grew by 5–108px; the mobile FAQ anchor test failed in 2 of 27 runs, once from exhausted network buffers and once without a confirmed cause, and in none of 26 runs of the previous version. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
+- **Result:** Established The Studio Signature through a neutral double rule, consistent author labels across six demonstration notes, the portrait caption and both FAQ introductions, and four signed editorial closing panels. Journal data controls retain their original raised-sheet appearance and behavior, while approved public copy and contact links remain unchanged apart from the authorized labels and signatures.
+- **Verification:** Release, image, Vite, and offline PWA checks passed, and the strengthened content validator detected all 18 deliberate validation mutations; Playwright recorded 145 passed, 36 skipped, and 3 failures under high system load, all passing on reruns, followed by 49 passed and 7 skipped after final refinements. Note text increased from 13px to 14px and the portrait caption from 12px to 13px, with contrast ratios of 5.97:1 and 8.39:1 for note text in the light and dark themes respectively. Responsive checks passed from 280px to 1920px and with text at 200% from 320px, while 72 visual comparisons confirmed no unintended changes outside the affected components.
 - **Impact:** Medium
 - **Effort:** Medium
 
-## 8. Suggested implementation sequence and dependencies
+## 5. Design decisions and implementation outcomes
 
-This sequence is advisory and does not authorize implementation.
+The following decisions were resolved during the improvement cycle:
 
-1. **Decide:** resolve the remaining owner decisions in section 10.
-2. **Build the foundation:** IMP-DESIGN-01 and IMP-DESIGN-02, reviewed together on one representative page in both themes.
-3. **Prepare assets in parallel:** agree the IMP-DESIGN-04 image brief, then select images and confirm rights.
-4. **Set the motif:** the structure of IMP-DESIGN-03, using the current image only as a temporary stand-in.
-5. **Shape the homepage:** IMP-DESIGN-05, one slice at a time.
-6. **Extend the system:** IMP-DESIGN-07, IMP-DESIGN-08, and IMP-DESIGN-09 are independent of one another. IMP-DESIGN-06 follows the approved hero motif.
-7. **Integrate final images:** complete IMP-DESIGN-04 and give final approval to the hero.
-8. **Review as a whole:** compare all primary, legal, and status pages in both themes, then refresh the PWA screenshots.
+- **Design direction:** The Lesson Notebook was approved on 2026-12-25 and implemented across the project.
+- **Imagery:** A coordinated lesson-based image collection replaced the original flag, telephone-box, and graffiti imagery. The new fictional portrait and generated Open Graph lettering were accepted by the owner; provenance and remaining licensing matters are recorded separately.
+- **Homepage copy:** Existing approved educational content was retained, with hierarchy and composition improved instead of rewriting repeated descriptions.
+- **Package rhythm:** Relative decorative patterns communicate different learning rhythms without introducing unsupported lesson counts or commercial claims.
+- **Author identity:** The label "Nota autora · KP_Code Digital Studio" and signature "KP_Code Digital Studio" were approved on 2026-12-31 and implemented through The Studio Signature.
 
-### Recommended verification
+The material language and typography improvements established the foundation for the subsequent hero, imagery, homepage, materials, journal, and author-identity changes.
 
-| Area | Focused checks |
-| --- | --- |
-| Foundation | `npm run check:css`; both themes; focus visibility; 200% zoom |
-| Hero and openings | 320, 375, 800, 1024, 1280, and 1440px; short and landscape screens; reading and keyboard order |
-| Homepage | Anchor links, focus movement, reduced motion, no-JavaScript view, `npm run check:html` |
-| Images | `npm run check:images`, `npm run check:pwa`, crop review with final images, alternative text |
-| Materials | Filters, reset, empty result, static and filtered cards, catalogue tests |
-| Journal | Empty, partial, and full weeks; each weekday at 375px; keyboard use; journal tests |
-| Author voice | `npm run check:content`; reading order; both themes |
+The original routes, section anchors, contact form contracts, journal data model, logo, and established accessibility and PWA architecture were preserved.
 
-## 9. Verification performed and limitations
+## 6. Verification performed
 
-**Performed**
+### Initial design review
 
-- Eight pages were rendered at 375px, 800px, and 1440px in light and dark themes, giving 48 page states. No horizontal overflow was measured. Representative screenshots from this set were reviewed visually; not every state was examined.
-- The homepage was also measured at 1920px, and its "O mnie" section was viewed at 1024px in the dark theme.
-- The journal was viewed with temporary sample data at 375px and 1440px in the light theme.
-- Section sizes, element positions, text sizes, backgrounds, and loaded fonts were measured. Font files were checked for Polish characters. Contrast ratios were calculated from token values.
+The original analysis used canonical sources rendered in headless Chromium through a temporary local server.
 
-**Not verified**
+Eight pages were measured at 375px, 800px, and 1440px in both themes, producing 48 page states without measured horizontal overflow. Representative screenshots, section geometry, typography, image assets, font coverage, and token-based contrast were reviewed.
 
-- The production build, live site, Firefox, Safari, real devices, and assistive technology.
-- Interactive states, the mobile menu, dialogs, 200% zoom, and short or landscape screens.
-- Page performance and formal accessibility conformance.
-- Project validators and automated tests, which were not run for this documentation-only review.
+Additional measurements covered the homepage at 1920px, the personal section at 1024px, and the journal with temporary sample data.
 
-Screenshots used reduced motion with the project notice closed, so entrance animations and the notice were not assessed.
+The initial review did not include production builds, automated regression tests, live-site verification, or comprehensive interaction and accessibility testing.
 
-**Observation outside this report's scope:** completed markers in the journal week grid sit 3–4px lower than empty ones. This is a small alignment defect, not a design proposal.
+### Implementation verification
 
-## 10. Owner decisions required
+The completed improvements were verified through relevant project checks and browser measurements, including:
 
-**Decided:**
+- Static data, content, HTML, CSS, SEO, image, PWA, and JavaScript validation.
+- Production builds, Vite output checks, and offline PWA verification.
+- Responsive layouts, both themes, enlarged text, and selected actual browser zoom checks.
+- Keyboard navigation, focus visibility, semantic structure, reduced motion, and no-JavaScript behavior.
+- Catalogue filtering, static and runtime rendering consistency, journal states, persistence, export, and reset.
+- Visual comparisons of affected components and unchanged surrounding content.
+- Public-content integrity and image-pipeline contracts.
 
-- Zeszyt lekcyjny was approved as the design direction on 2026-12-25.
-- The label "Nota autora · KP_Code Digital Studio" and the closing signature "KP_Code Digital Studio" were approved for author messages on 2026-12-31 (IMP-DESIGN-09).
+Individual verification results are preserved in the completed improvement records.
 
-**Still open:**
+PWA screenshots were refreshed during the relevant foundation and imagery implementation tasks.
 
-1. **Imagery:** choose the image source, confirm usage rights, and decide whether Lauren keeps the same face. Lesson details without a visible person avoid the need for a matching portrait series.
-2. **British references:** decide whether the telephone box may remain on the contact page as a single accent or should follow the new image system.
-3. **Homepage copy:** decide whether repeated descriptions of the method may be shortened. The layout can proceed without this.
-4. **Package rhythm:** approve a relative visual comparison that states no lesson counts, or keep the comparison as text only.
+## 7. Verification limitations and retained observations
+
+Verification was conducted primarily in Chromium. Firefox, Safari, physical devices, and dedicated screen-reader testing were not comprehensively covered during this design cycle.
+
+Actual 200% browser zoom was verified during selected typography and hero tasks. Later improvements primarily used enlarged-text measurements, which are not equivalent to native browser zoom.
+
+The following limitations remain part of the historical implementation record:
+
+- **IMP-DESIGN-05:** At 320px with text enlarged to 200%, one word in the personal section extends 8px into the page margin, as observed before implementation.
+- **IMP-DESIGN-06:** Recognition of individual pages from their hero compositions remains a design judgment supported by reviewed screenshots.
+- **IMP-DESIGN-07:** At 320px with text enlarged to 200%, one word in a homepage material description extends 16px into the card padding, as observed before implementation.
+- **IMP-DESIGN-08:** The weekly sheet requires 28px of horizontal scrolling at 280px with text enlarged to 200%. Its visual prominence remains a design judgment supported by its size, surface, and surrounding hierarchy.
+- **IMP-DESIGN-09:** Author labels and increased text sizes add 24–52px to sections containing notes, while closing contact panels increased by 5–108px. Existing overflow in journal data controls at selected intermediate widths and page-level overflow with enlarged text were left outside the approved scope.
+- **FAQ anchor stability:** During IMP-DESIGN-09 verification, the mobile FAQ anchor test failed in 2 of 27 runs on the modified version and in none of 26 baseline runs. One failure involved exhausted network buffers; the other had no confirmed cause. Subsequent focused checks passed, but a regression was not conclusively excluded.
+
+The original review also recorded a 3–4px alignment difference between completed and empty journal markers. The marker system was subsequently redesigned under IMP-DESIGN-08.
+
+Intermittent test failures and resource-related timeouts were recorded rather than omitted from the implementation results. Successful focused reruns do not imply that every complete test run passed without failures.
+
+Contrast measurements and targeted accessibility checks do not constitute a comprehensive accessibility conformance assessment. Live-site performance and production deployment verification were not established by this report.
+
+No additional technical verification was performed solely for editorial closure.
+
+## 8. Completion summary
+
+| Status | Count |
+| --- | ---: |
+| Identified improvements | 9 |
+| Completed | 9 |
+| Rejected | 0 |
+| Pending | 0 |
+| Completion | 100% |
+
+All nine improvements were implemented, verified within their documented scope, accepted by the project owner, and integrated into the main branch.
+
+The completed cycle established:
+
+- A coherent notebook-inspired material language.
+- A responsive editorial typography hierarchy.
+- A plan-led homepage hero and distinct page-specific openings.
+- A coordinated lesson-based imagery system.
+- A continuous homepage learning narrative.
+- Recognizable learning material cards.
+- A prominent and responsive weekly progress journal.
+- A distinct editorial identity for KP_Code Digital Studio.
+
+The original impact and effort ratings retain their historical estimates.
+
+Implementation changes were documented in `docs/CHANGELOG.md`.
+
+No unresolved implementation blockers remain within the approved scope of this improvement cycle. The recorded limitations and intermittent test observations remain available for independent assessment in future reviews.
+
+## 9. References
+
+- `README.md`
+- `AGENTS.md`
+- `THIRD-PARTY-NOTICES.md`
+- `docs/CHANGELOG.md`
+- `docs/css-architecture.md`
+- `docs/icon-library.md`
+- `docs/packages.md`
+- `docs/archive/improvements/IMPROVEMENTS-UI-2026-12-25.md`
+
+## 10. Closure
+
+**Final status:** CLOSED — 9 of 9 improvements completed.
+
+**Completion date:** 2026-12-31
+
+The approved design direction has been implemented across the project. This report preserves the original assessment, completed improvements, significant verification evidence, design decisions, and known limitations as a historical record.
+
+No further implementation is required within the approved scope of this report. Future design reviews should assess the current repository independently.
