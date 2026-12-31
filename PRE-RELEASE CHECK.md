@@ -1,11 +1,12 @@
-# [PROJECT_NAME] — PRE-RELEASE CHECK
+# Lauren English — PRE-RELEASE CHECK
 
-**Project:** [PROJECT_ID]
-**Version:** [VERSION]
-**Owner:** [OWNER]
-**Verification date:** [YYYY-MM-DD]
-**Production URL:** [PRODUCTION_URL]
+**Project:** DS-education-pr01-LaurenEnglish
+**Version:** 1.0.0
+**Owner:** Kamil Król — KP_Code Digital Studio
+**Verification date:** 2026-12-31
+**Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
 **Status:** IN PROGRESS
+**Progress:** 0/65 (0%)
 
 **Verification rule:** Confirm each item using current project evidence and final checks. Mark non-applicable items as `N/A` with a brief reason. Unresolved release-blocking issues prevent release approval.
 
@@ -110,14 +111,14 @@
 
 ## Final Release Status
 
-**Result:** PENDING / RELEASED / BLOCKED
-**Version:** [VERSION]
-**Release commit:** [COMMIT_SHA]
-**Git tag:** [TAG]
-**Production URL:** [PRODUCTION_URL]
-**Release date:** [YYYY-MM-DD]
+**Result:** PENDING
+**Version:** 1.0.0
+**Release commit:** PENDING
+**Git tag:** PENDING
+**Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
+**Release date:** PENDING
 
-**Notes / exceptions:** [NONE / N/A WITH REASON / RELEASE BLOCKERS]
+**Notes / exceptions:** PENDING
 
 ---
 
