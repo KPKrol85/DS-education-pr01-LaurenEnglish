@@ -1,12 +1,12 @@
 # Lauren English — PRE-RELEASE CHECK
 
-**Project:** DS-education-pr01-LaurenEnglish
-**Version:** 1.0.0
-**Owner:** Kamil Król — KP_Code Digital Studio
-**Verification date:** 2026-12-31
-**Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
-**Status:** IN PROGRESS
-**Progress:** 0/65 (0%)
+- **Project:** DS-education-pr01-LaurenEnglish
+- **Version:** 1.0.0
+- **Owner:** Kamil Król — KP_Code Digital Studio
+- **Verification date:** 2026-12-31
+- **Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
+- **Status:** IN PROGRESS
+- **Progress:** 0/65 (0%)
 
 **Verification rule:** Confirm each item using current project evidence and final checks. Mark non-applicable items as `N/A` with a brief reason. Unresolved release-blocking issues prevent release approval.
 
@@ -111,12 +111,12 @@
 
 ## Final Release Status
 
-**Result:** PENDING
-**Version:** 1.0.0
-**Release commit:** PENDING
-**Git tag:** PENDING
-**Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
-**Release date:** PENDING
+- **Result:** PENDING
+- **Version:** 1.0.0
+- **Release commit:** PENDING
+- **Git tag:** PENDING
+- **Production URL:** https://ds-education-pr01-laurenenglish.netlify.app/
+- **Release date:** PENDING
 
 **Notes / exceptions:** PENDING
 
