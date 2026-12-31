@@ -210,7 +210,10 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-08 — Make the learning week the centre of the progress journal
 
-- **Status:** Proposed
+- **Status:** IN PROGRESS — slice 08A (The Weekly Journal) implemented and verified; slice 08B (goals and weekly summary) is pending.
+- **Slice 08A — The Weekly Journal (completed 2026-12-31):**
+  - **Result:** The weekly table is now a planner sheet with its date range, solid check seals for completed sessions, small open rings for sessions without activity, and a current day marked by an amber "Dzisiaj" label. Weekdays are rows below a sheet width of 40rem and columns from there; both semantic tables come from one week model, and only the fitting one is exposed. Stored data, calculations, controls, and the rest of the page are unchanged.
+  - **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (130 passed, 24 skipped by project). At 375px the full week needs no horizontal scrolling (previously 672px of content in a 341px area), and each of the seven possible current weekdays was in view within a 453px sheet. The sheet showed no clipping or overlap at 18 widths from 280px to 1920px in both themes, or with text at 200% from 320px; the rest of the page and the other 11 pages were pixel-identical at 375px and 1440px. **Limitations:** with text at 200%, the sheet scrolls horizontally by 28px at 280px; Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
 - **Priority:** P2
 - **Affected area:** Goal cards, week grid, and weekly summary on the Progress page.
 - **Evidence:** Source: `js/pages/progress-page.js` and the journal styles in `css/pages/pages.css`. Runtime: with sample data at 375px, only two full weekdays were visible and the current day, Friday, was off-screen. Visual: goal progress appears in the goal cards and again in the summary cards; completed days are small, pale circles.

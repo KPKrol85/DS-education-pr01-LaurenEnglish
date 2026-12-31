@@ -109,6 +109,18 @@ const pairs = [
   ["primary boundary / page", "color-primary", "color-bg", 3],
   ["primary boundary / card", "color-primary", "color-surface", 3],
   [
+    "open session / current day",
+    "color-control-border",
+    "color-interactive-surface",
+    3,
+  ],
+  [
+    "completed session / current day",
+    "color-primary",
+    "color-interactive-surface",
+    3,
+  ],
+  [
     "success boundary",
     "color-status-success-border",
     "color-status-success-surface",

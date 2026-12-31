@@ -19,6 +19,13 @@ const toLocalDateKey = (date) => {
 const formatShortDate = (date) =>
   date.toLocaleDateString("pl-PL", { day: "2-digit", month: "2-digit" });
 
+const formatWeekRange = (weekDates) =>
+  new Intl.DateTimeFormat("pl-PL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).formatRange(weekDates[0], weekDates.at(-1));
+
 const getWeekStart = (date) => {
   const start = new Date(date);
   const day = start.getDay();
@@ -145,63 +152,101 @@ const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
     `;
   }).join("");
 
-const renderWeekGrid = ({ state, weekDates }) => {
-  const todayKey = toLocalDateKey(new Date());
-  const headerCells = weekDates
-    .map((date, index) => {
-      const label = WEEKDAY_LABELS[index];
-      const isToday = toLocalDateKey(date) === todayKey;
-      return `
-        <th scope="col" class="progress-week__header${isToday ? " is-today" : ""}"${isToday ? ' aria-current="date"' : ""}>
-          <span class="progress-week__day">${label}</span>
-          <span class="progress-week__date">${formatShortDate(date)}</span>
-        </th>
-      `;
-    })
-    .join("");
+// One model of the visible week feeds both table layouts, so they cannot disagree.
+const buildWeek = ({ checkIns, weekDates, todayKey }) =>
+  weekDates.map((date, index) => {
+    const key = toLocalDateKey(date);
+    return {
+      label: WEEKDAY_LABELS[index],
+      shortDate: formatShortDate(date),
+      isToday: key === todayKey,
+      sessions: TRACKS.map((track) => checkIns[key]?.[track.id] === true),
+    };
+  });
 
-  const bodyRows = TRACKS.map((track) => {
-    const cells = weekDates
-      .map((date) => {
-        const key = toLocalDateKey(date);
-        const done = state.checkIns[key]?.[track.id] === true;
-        const isToday = key === todayKey;
-        return `
-          <td class="progress-week__cell${isToday ? " is-today" : ""}">
-            <span class="progress-week__marker ${done ? "is-done" : ""}" aria-hidden="true"></span>
-            <span class="sr-only">${done ? "Wykonane" : "Brak aktywności"}</span>
-          </td>
-        `;
-      })
-      .join("");
+const renderWeekDay = ({ label, shortDate, isToday }, scope) => `
+  <th scope="${scope}" class="progress-week__header${isToday ? " is-today" : ""}"${isToday ? ' aria-current="date"' : ""}>
+    ${isToday ? '<span class="progress-week__today">Dzisiaj</span>' : ""}
+    <span class="progress-week__day">${label}</span>
+    <span class="progress-week__date">${shortDate}</span>
+  </th>
+`;
 
-    return `
+const renderWeekTrack = (track, scope) =>
+  `<th scope="${scope}" class="progress-week__track"><span class="progress-week__track-label">${track.label}</span></th>`;
+
+const renderWeekSession = ({ isToday, sessions }, trackIndex) => {
+  const done = sessions[trackIndex];
+  return `
+    <td class="progress-week__cell${isToday ? " is-today" : ""}">
+      <span class="progress-week__marker${done ? " is-done" : ""}" aria-hidden="true"></span>
+      <span class="sr-only">${done ? "Wykonane" : "Brak aktywności"}</span>
+    </td>
+  `;
+};
+
+const renderWeekByDay = (week) => `
+  <table class="progress-week__table progress-week__table--by-day" aria-labelledby="progress-week-range">
+    <thead>
       <tr>
-        <th scope="row" class="progress-week__track">${track.label}</th>
-        ${cells}
+        <th scope="col" class="progress-week__corner">Dzień</th>
+        ${TRACKS.map((track) => renderWeekTrack(track, "col")).join("")}
       </tr>
-    `;
-  }).join("");
+    </thead>
+    <tbody>
+      ${week
+        .map(
+          (day) => `
+            <tr>
+              ${renderWeekDay(day, "row")}
+              ${TRACKS.map((_, index) => renderWeekSession(day, index)).join("")}
+            </tr>
+          `,
+        )
+        .join("")}
+    </tbody>
+  </table>
+`;
+
+const renderWeekByTrack = (week) => `
+  <table class="progress-week__table progress-week__table--by-track" aria-labelledby="progress-week-range">
+    <thead>
+      <tr>
+        <th scope="col" class="progress-week__corner">Obszar</th>
+        ${week.map((day) => renderWeekDay(day, "col")).join("")}
+      </tr>
+    </thead>
+    <tbody>
+      ${TRACKS.map(
+        (track, index) => `
+          <tr>
+            ${renderWeekTrack(track, "row")}
+            ${week.map((day) => renderWeekSession(day, index)).join("")}
+          </tr>
+        `,
+      ).join("")}
+    </tbody>
+  </table>
+`;
+
+// Both tables are always in the document; the styles display the one that fits the sheet and remove
+// the other from the page and the accessibility tree.
+const renderWeekGrid = ({ checkIns, weekDates, todayKey }) => {
+  const week = buildWeek({ checkIns, weekDates, todayKey });
 
   return `
     <div class="progress-week">
-      <div class="progress-week__scroll">
-        <table class="progress-week__table">
-          <thead>
-            <tr>
-              <th scope="col">Obszar</th>
-              ${headerCells}
-            </tr>
-          </thead>
-          <tbody>
-            ${bodyRows}
-          </tbody>
-        </table>
+      <div class="progress-week__intro">
+        <h3 class="progress-week__range" id="progress-week-range">${formatWeekRange(weekDates)}</h3>
+        <ul class="progress-week__legend" aria-label="Legenda aktywności">
+          <li><span class="progress-week__marker is-done" aria-hidden="true"></span>Wykonane</li>
+          <li><span class="progress-week__marker" aria-hidden="true"></span>Brak aktywności</li>
+        </ul>
       </div>
-      <ul class="progress-week__legend" aria-label="Legenda aktywności">
-        <li><span class="progress-week__marker is-done" aria-hidden="true"></span>Wykonane</li>
-        <li><span class="progress-week__marker" aria-hidden="true"></span>Brak aktywności</li>
-      </ul>
+      <div class="progress-week__scroll">
+        ${renderWeekByDay(week)}
+        ${renderWeekByTrack(week)}
+      </div>
     </div>
   `;
 };
@@ -288,7 +333,7 @@ export const initProgressPage = () => {
       weekCount: countWeekCheckIns(checkIns, weekDates, track.id),
     }));
     const tracksMarkup = renderTracks({ weeklyTracks, checkIns, todayKey });
-    const weekMarkup = renderWeekGrid({ state, weekDates });
+    const weekMarkup = renderWeekGrid({ checkIns, weekDates, todayKey });
     const statsMarkup = renderStats({ weeklyTracks, checkIns });
 
     tracksContainer.innerHTML = tracksMarkup;

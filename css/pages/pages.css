@@ -54,8 +54,7 @@
   border-color: var(--color-border);
 }
 
-.progress-card__toggle-indicator,
-.progress-week__marker {
+.progress-card__toggle-indicator {
   display: inline-grid;
   width: 18px;
   height: 18px;
@@ -75,14 +74,9 @@
   color: var(--color-status-success-text);
 }
 
-.progress-card__toggle[aria-pressed="true"] .progress-card__toggle-indicator,
-.progress-week__marker.is-done {
+.progress-card__toggle[aria-pressed="true"] .progress-card__toggle-indicator {
   border-color: var(--color-status-success-border);
   background: var(--color-status-success-surface);
-}
-
-.progress-week__marker.is-done::after {
-  content: "✓";
 }
 
 .progress-card__summary {
@@ -127,14 +121,56 @@
   max-inline-size: 100%;
 }
 
+/* Sheet: the learning week, set out like a page of a lesson planner. The width of the sheet decides whether
+   the days run down the page or across it, so enlarged text also moves it to the narrower layout. */
 .progress-week {
+  --progress-week-line: calc(var(--size-1px) * 3);
+  --progress-week-inset: var(--space-md);
+  --progress-week-seal: 1.5rem;
+
   overflow: hidden;
   border-radius: var(--radius-md);
   border: var(--size-1px) solid var(--color-border);
   background: var(--color-surface);
   box-shadow: var(--shadow-sheet);
+  container: progress-week / inline-size;
 }
 
+.progress-week__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  padding: var(--space-md);
+}
+
+.progress-week__range {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.progress-week__legend {
+  --progress-week-seal: 1.25rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+  list-style: none;
+}
+
+.progress-week__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* The whole week fits at every supported width; scrolling is only a guard for extreme text sizes. */
 .progress-week__scroll {
   contain: paint;
   overflow-x: auto;
@@ -143,72 +179,227 @@
 
 .progress-week__table {
   width: 100%;
-  min-width: 42rem;
-  min-height: 12rem;
-  border-collapse: collapse;
-  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.progress-week__table--by-track {
+  display: none;
 }
 
 .progress-week__table th,
 .progress-week__table td {
-  padding: var(--space-sm);
+  padding: var(--space-xs) var(--space-2xs);
+  border-block-start: var(--size-1px) solid var(--color-border);
   text-align: center;
-  border-bottom: var(--size-1px) solid var(--color-border);
-}
-
-.progress-week__table th:first-child {
-  width: 20%;
-  background: var(--color-surface-soft);
 }
 
 .progress-week__table th {
   font-weight: 600;
-  color: var(--color-text);
 }
 
-.progress-week__track {
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.progress-week__header.is-today,
-.progress-week__cell.is-today {
+.progress-week__table .is-today {
   background: var(--color-interactive-surface);
 }
 
-/* Mark: underlines the tinted current-day column, which the header also names with its date. */
-.progress-week__header.is-today {
-  box-shadow: inset 0 calc(var(--space-2xs) * -1) 0 var(--color-accent);
+.progress-week__corner,
+.progress-week__date {
+  color: var(--color-text-muted);
+}
+
+.progress-week__day,
+.progress-week__date {
+  display: block;
 }
 
 .progress-week__day {
+  font-family: var(--font-family-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Mark: a bookmark on the amber part of the week line names the current day. Its transparent outline
+   becomes visible in forced colors, where the amber surface is removed. */
+.progress-week__today {
   display: block;
-  font-weight: 600;
+  inline-size: fit-content;
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-weight: 700;
+  line-height: 1.2;
+  outline: var(--size-1px) solid transparent;
+  outline-offset: calc(var(--size-1px) * -1);
 }
 
-.progress-week__date {
-  display: block;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
+/* Mark: a completed session is a solid seal with a drawn check, a session without activity a small open
+   ring. They differ in size, fill, and symbol, and a ring this small does not read as an empty checkbox. */
+.progress-week__marker {
+  display: grid;
+  flex: 0 0 auto;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-inline: auto;
+  place-content: center;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-pill);
 }
 
-.progress-week__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  margin: 0;
-  padding: var(--space-lg);
-  border-top: var(--size-1px) solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  list-style: none;
+.progress-week__marker.is-done {
+  inline-size: var(--progress-week-seal);
+  block-size: var(--progress-week-seal);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
 }
 
-.progress-week__legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
+.progress-week__marker.is-done::after {
+  inline-size: calc(var(--progress-week-seal) * 0.26);
+  block-size: calc(var(--progress-week-seal) * 0.48);
+  border: solid var(--color-text-on-primary);
+  border-width: 0 calc(var(--progress-week-seal) * 0.09)
+    calc(var(--progress-week-seal) * 0.09) 0;
+  transform: translateY(-12%) rotate(45deg);
+  content: "";
+}
+
+/* Days down the page: the week line follows the leading edge and the areas head three columns. The rules
+   beside the line are shadows, because a joined border would cut into it. */
+.progress-week__table--by-day .progress-week__corner,
+.progress-week__table--by-day .progress-week__header {
+  text-align: start;
+}
+
+.progress-week__table--by-day .progress-week__corner {
+  padding-inline-start: var(--progress-week-inset);
+}
+
+.progress-week__table--by-day .progress-week__header {
+  padding-inline-start: calc(
+    var(--progress-week-inset) - var(--progress-week-line)
+  );
+  border-block-start: 0;
+  border-inline-start: var(--progress-week-line) solid var(--color-primary);
+  box-shadow: inset 0 var(--size-1px) var(--color-border);
+}
+
+.progress-week__table--by-day .progress-week__header.is-today {
+  border-inline-start-color: var(--color-accent);
+}
+
+.progress-week__table--by-day .progress-week__today {
+  margin-block-end: var(--space-2xs);
+  margin-inline-start: calc(
+    var(--progress-week-line) - var(--progress-week-inset)
+  );
+  padding-inline-start: calc(
+    var(--progress-week-inset) - var(--progress-week-line)
+  );
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+.progress-week__table--by-day .progress-week__track {
+  inline-size: 23%;
+}
+
+/* Area names stand upright only where the three of them cannot fit side by side unbroken. */
+.progress-week__table--by-day .progress-week__track-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* A row is as tall as a seal, so marking a session never moves the content below. */
+.progress-week__table--by-day .progress-week__cell {
+  block-size: calc(
+    var(--progress-week-seal) + var(--space-md) + var(--size-1px)
+  );
+}
+
+@container progress-week (min-width: 17.5rem) {
+  .progress-week__table--by-day .progress-week__track-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+}
+
+@container progress-week (min-width: 20rem) {
+  .progress-week__table--by-day {
+    --progress-week-seal: 1.75rem;
+  }
+
+  .progress-week__table--by-day .progress-week__header {
+    white-space: nowrap;
+  }
+
+  .progress-week__table--by-day .progress-week__day,
+  .progress-week__table--by-day .progress-week__date {
+    display: inline-block;
+  }
+
+  .progress-week__table--by-day .progress-week__day {
+    min-inline-size: 2rem;
+  }
+}
+
+/* Days across the page, from the width where seven dated columns fit beside the area names. */
+@container progress-week (min-width: 40rem) {
+  .progress-week__table--by-day {
+    display: none;
+  }
+
+  .progress-week__table--by-track {
+    --progress-week-seal: 2.125rem;
+
+    display: table;
+    table-layout: fixed;
+    font-size: var(--text-label);
+  }
+
+  .progress-week__intro {
+    padding: var(--space-lg);
+  }
+
+  .progress-week__range {
+    font-size: var(--text-xl);
+  }
+
+  .progress-week__table--by-track .progress-week__corner,
+  .progress-week__table--by-track .progress-week__track {
+    inline-size: 9rem;
+    padding-inline-start: var(--space-lg);
+    box-shadow: inset calc(var(--size-1px) * -1) 0 var(--color-border);
+    text-align: start;
+  }
+
+  .progress-week__table--by-track .progress-week__track {
+    font-size: var(--text-2sm);
+  }
+
+  .progress-week__table--by-track .progress-week__corner,
+  .progress-week__table--by-track .progress-week__header {
+    padding-block: 0 var(--space-sm);
+    border-block-start: var(--progress-week-line) solid var(--color-primary);
+    vertical-align: bottom;
+  }
+
+  .progress-week__table--by-track .progress-week__header.is-today {
+    border-block-start-color: var(--color-accent);
+  }
+
+  .progress-week__table--by-track .progress-week__today {
+    margin: 0 auto var(--space-xs);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+
+  .progress-week__table--by-track .progress-week__day {
+    font-size: var(--text-xl);
+  }
+
+  .progress-week__table--by-track .progress-week__cell {
+    block-size: calc(var(--progress-week-seal) + var(--space-xl));
+  }
 }
 
 .progress-stat {
@@ -257,13 +448,5 @@
 
   .progress-card__checkin {
     justify-content: flex-start;
-  }
-
-  .progress-week__table {
-    font-size: var(--text-sm);
-  }
-
-  .progress-week__table th:first-child {
-    width: 16%;
   }
 }
