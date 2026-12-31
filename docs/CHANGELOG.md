@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Displayed the progress journal's export and reset confirmations below their buttons until the next journal action, with one live-region update per result.
 - Kept the progress journal's learning streak visible before today's first session, counting the consecutive days that ended yesterday and explaining how to continue them.
 - Added result counts to every materials catalogue filter option, showing how many materials it returns with the other two filters unchanged.
 - Gave messages from the project author one visual identity, presenting demonstration notes, the portrait caption, and FAQ introductions as labelled margin notes beside a double rule and the closing contact panels as signed studio letters distinct from the journal data controls, and extended content validation to the approved label and signature.

@@ -8,6 +8,8 @@ import {
 } from "../state/storage.js";
 
 const MAX_STREAK_DAYS = 60;
+const ANNOUNCEMENT_DURATION = 2500;
+const REPEATED_CONFIRMATION_DELAY = 100;
 
 const toLocalDateKey = (date) => {
   const year = date.getFullYear();
@@ -305,13 +307,29 @@ export const initProgressPage = () => {
   let state = loadProgressState();
   let statusTimeout;
 
-  const setStatus = (message) => {
-    if (!statusEl) return;
+  // One live region and one timer serve both kinds of message, so the latest action always owns them.
+  const setStatusText = (message, { isVisible }) => {
+    window.clearTimeout(statusTimeout);
+    statusEl.classList.toggle("sr-only", !isVisible);
     statusEl.textContent = message;
-    if (statusTimeout) window.clearTimeout(statusTimeout);
+  };
+
+  const clearStatus = () => setStatusText("", { isVisible: false });
+
+  const announce = (message) => {
+    setStatusText(message, { isVisible: false });
+    statusTimeout = window.setTimeout(clearStatus, ANNOUNCEMENT_DURATION);
+  };
+
+  // Stays beside the data actions until the next journal action. Unchanged text would not be announced
+  // again, so a repeated confirmation is emptied first and written in a later task.
+  const confirmAction = (message) => {
+    const isRepeated = statusEl.textContent === message;
+    setStatusText(isRepeated ? "" : message, { isVisible: true });
+    if (!isRepeated) return;
     statusTimeout = window.setTimeout(() => {
-      statusEl.textContent = "";
-    }, 2500);
+      statusEl.textContent = message;
+    }, REPEATED_CONFIRMATION_DELAY);
   };
 
   const render = () => {
@@ -357,7 +375,7 @@ export const initProgressPage = () => {
       },
     });
     render();
-    setStatus("Zaktualizowano cel na ten tydzień.");
+    announce("Zaktualizowano cel na ten tydzień.");
   };
 
   const handleToggle = (event) => {
@@ -382,7 +400,7 @@ export const initProgressPage = () => {
       checkIns: nextCheckIns,
     });
     render();
-    setStatus(
+    announce(
       isDone
         ? "Cofnięto dzisiejszą sesję."
         : "Zaznaczono dzisiejszą sesję.",
@@ -393,11 +411,14 @@ export const initProgressPage = () => {
     const confirmed = window.confirm(
       "Czy na pewno chcesz usunąć wszystkie cele, aktywności i statystyki dziennika? Tej operacji nie można cofnąć.",
     );
-    if (!confirmed) return;
+    if (!confirmed) {
+      clearStatus();
+      return;
+    }
     resetProgressState();
     state = loadProgressState();
     render();
-    setStatus("Usunięto dane dziennika.");
+    confirmAction("Usunięto dane dziennika.");
   };
 
   const handleExport = () => {
@@ -411,7 +432,7 @@ export const initProgressPage = () => {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setStatus("Wyeksportowano dane do pliku JSON.");
+    confirmAction("Wyeksportowano dane do pliku JSON.");
   };
 
   root.addEventListener("change", handleGoalChange);

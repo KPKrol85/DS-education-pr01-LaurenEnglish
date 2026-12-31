@@ -33,17 +33,9 @@ The review identified five improvements. All of them refine existing interaction
 
 ### IMP-UX-03 — Confirm journal export and reset next to their buttons
 
-- **Affected journey:** Managing journal data in "Zarządzaj danymi dziennika" on `progress.html`.
-- **Evidence:** `progress.html:221-226`, `progress.html:314-331`, `js/pages/progress-page.js:302-309`, `js/pages/progress-page.js:383-406`
-- **Current experience:** Both actions write a confirmation to a status element that is available only to screen readers and is cleared after 2.5 seconds. In a browser check at 375 × 812px, the visible page content was identical before and after each action, because the cleared goals and summary are above the visible area.
-- **Proposed improvement:** Show the existing confirmation messages visibly beside the export and reset buttons.
-- **Expected user value:** All users can see that their data was exported or removed without scrolling back through the journal to check.
-- **Implementation scope:** Add a visible message to the data panel and use it for these two actions. Keep the reset confirmation dialog, the exported file, keyboard focus, and the screen reader announcement. Goal and session changes already update visibly and are outside this scope.
-- **Acceptance criteria:**
-  - After an export or a confirmed reset, the matching message is visible beside the buttons at 375px and 1440px without scrolling.
-  - The message stays visible until the next journal action or page reload.
-  - Cancelling the reset shows no confirmation.
-  - Screen readers announce each result once, and focus stays on the button used.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The existing export and reset messages are shown below their buttons until the next journal action or a page reload, and cancelling a reset clears them. The same live region receives one update per result and keeps goal and session messages visually hidden and temporary.
+- **Verification:** One focused Playwright test passed in the desktop Chromium project, covering the acceptance criteria at 375 and 1440px, repeated exports, and message timing. JavaScript lint and the HTML, content, CSS, data, and PWA source validators passed; the rest of the journal suite, the mobile project, Firefox, Safari, and screen readers were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 

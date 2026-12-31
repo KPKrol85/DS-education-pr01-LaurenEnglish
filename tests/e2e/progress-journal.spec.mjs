@@ -1144,6 +1144,179 @@ test("reset clears persisted data and restores the initial journal contract", as
   ).toBeNull();
 });
 
+test("confirms export and reset beside their buttons until the next journal action", async ({
+  page,
+}) => {
+  const EXPORTED = "Wyeksportowano dane do pliku JSON.";
+  const REMOVED = "Usunięto dane dziennika.";
+  const GOAL_UPDATED = "Zaktualizowano cel na ten tydzień.";
+  const seeded = {
+    goals: { grammar: 6, speaking: 5, vocab: 7 },
+    checkIns: { [TODAY_KEY]: { grammar: true } },
+  };
+  const diagnostics = collectRuntimeDiagnostics(page);
+
+  const status = page.getByRole("status");
+  const actions = page.locator(".cta-panel--tools .cta-panel__actions");
+  const exportButton = actions.getByRole("button", {
+    name: "Eksportuj kopię JSON",
+  });
+  const resetButton = actions.getByRole("button", {
+    name: "Wyczyść dane dziennika",
+  });
+  const goal = page.getByLabel("Cel na ten tydzień").first();
+  const session = page.getByRole("button", {
+    name: /Dzisiejsza sesja — Słownictwo/,
+  });
+
+  // Every text written to the live region is one announcement.
+  const recordAnnouncements = () =>
+    status.evaluate((region) => {
+      globalThis.announcements = [];
+      new MutationObserver(() => {
+        if (region.textContent) {
+          globalThis.announcements.push(region.textContent);
+        }
+      }).observe(region, {
+        characterData: true,
+        childList: true,
+        subtree: true,
+      });
+    });
+  const readAnnouncements = () => page.evaluate(() => globalThis.announcements);
+  const readStored = () =>
+    page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+  // Measured within the panel, because the sticky header above changes its height while scrolling.
+  const readPosition = (button) =>
+    button.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const panel = element.closest(".cta-panel").getBoundingClientRect();
+      return {
+        left: Math.round(box.left - panel.left),
+        top: Math.round(box.top - panel.top),
+      };
+    });
+
+  const expectHiddenStatus = async (message) => {
+    await expect(status).toHaveText(message);
+    await expect(status).toHaveCSS("clip-path", "inset(50%)");
+    await expect(status).toHaveCSS("width", "1px");
+  };
+  const expectConfirmation = async (message, button) => {
+    await expect(status).toHaveText(message);
+    await expect(status).toHaveAttribute("aria-live", "polite");
+    await expect(status).toBeInViewport({ ratio: 1 });
+    await expect(status).toHaveCSS("clip-path", "none");
+    await expect(page.getByText(message, { exact: true })).toHaveCount(1);
+    await expect(button).toBeFocused();
+
+    const layout = await status.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const area = element.parentElement.getBoundingClientRect();
+      const buttons = [...element.parentElement.querySelectorAll("button")];
+      return {
+        gap:
+          box.top -
+          Math.max(
+            ...buttons.map((item) => item.getBoundingClientRect().bottom),
+          ),
+        overflow: Math.max(
+          element.scrollWidth - element.clientWidth,
+          area.left - box.left,
+          box.right - area.right,
+          box.bottom - area.bottom,
+        ),
+      };
+    });
+    expect(layout.gap).toBeGreaterThan(0);
+    expect(layout.gap).toBeLessThanOrEqual(16);
+    expect(layout.overflow).toBeLessThanOrEqual(1);
+  };
+
+  const exportWithKeyboard = async () => {
+    const downloadPromise = page.waitForEvent("download");
+    await exportButton.press("Enter");
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe(`postepy-${TODAY_KEY}.json`);
+    return JSON.parse(
+      await (
+        await import("node:fs/promises")
+      ).readFile(await download.path(), "utf8"),
+    );
+  };
+  const reset = async (answer) => {
+    page.once("dialog", (dialog) => dialog[answer]());
+    await resetButton.press("Enter");
+  };
+
+  for (const viewport of [NARROW_VIEWPORT, WIDE_VIEWPORT]) {
+    await page.setViewportSize(viewport);
+    await seedProgress(page, seeded);
+    await openJournal(page);
+    await expect(exportButton).toBeEnabled();
+    await expectHiddenStatus("");
+    await recordAnnouncements();
+
+    // Late fonts change the height of the panel text, so positions are compared once they are in use.
+    await page.evaluate(() => document.fonts.ready);
+    await actions.scrollIntoViewIfNeeded();
+    await exportButton.focus();
+    const exportPosition = await readPosition(exportButton);
+    expect(await exportWithKeyboard()).toMatchObject(seeded);
+    await expectConfirmation(EXPORTED, exportButton);
+    expect(await readPosition(exportButton)).toEqual(exportPosition);
+
+    await reset("dismiss");
+    await expectHiddenStatus("");
+    await expect(resetButton).toBeFocused();
+    expect(JSON.parse(await readStored())).toMatchObject(seeded);
+
+    const resetPosition = await readPosition(resetButton);
+    await reset("accept");
+    await expectConfirmation(REMOVED, resetButton);
+    expect(await readPosition(resetButton)).toEqual(resetPosition);
+    expect(await readStored()).toBeNull();
+    expect(await readAnnouncements()).toEqual([EXPORTED, REMOVED]);
+  }
+
+  // Another result replaces the previous one, and a repeated result is announced once more.
+  await exportWithKeyboard();
+  await expectConfirmation(EXPORTED, exportButton);
+  await exportWithKeyboard();
+  await expect.poll(readAnnouncements).toHaveLength(4);
+  await expectConfirmation(EXPORTED, exportButton);
+  expect(await readAnnouncements()).toEqual([
+    EXPORTED,
+    REMOVED,
+    EXPORTED,
+    EXPORTED,
+  ]);
+
+  // Goal and session changes clear the confirmation; their own messages stay hidden and temporary.
+  await goal.selectOption("4");
+  await expectHiddenStatus(GOAL_UPDATED);
+  await exportWithKeyboard();
+  await expectConfirmation(EXPORTED, exportButton);
+  await session.click();
+  await expectHiddenStatus("Zaznaczono dzisiejszą sesję.");
+  await exportWithKeyboard();
+  await session.click();
+  await expectHiddenStatus("Cofnięto dzisiejszą sesję.");
+  await expectHiddenStatus("");
+
+  // The timer of an earlier hidden message must not clear a later confirmation.
+  await goal.selectOption("5");
+  await expectHiddenStatus(GOAL_UPDATED);
+  await exportWithKeyboard();
+  await page.waitForTimeout(3000);
+  await expectConfirmation(EXPORTED, exportButton);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(exportButton).toBeEnabled();
+  await expectHiddenStatus("");
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("recovers from truncated JSON and persists the next check-in across reload", async ({
   page,
 }) => {
