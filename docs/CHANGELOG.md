@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Kept the progress journal's learning streak visible before today's first session, counting the consecutive days that ended yesterday and explaining how to continue them.
 - Added result counts to every materials catalogue filter option, showing how many materials it returns with the other two filters unchanged.
 - Gave messages from the project author one visual identity, presenting demonstration notes, the portrait caption, and FAQ introductions as labelled margin notes beside a double rule and the closing contact panels as signed studio letters distinct from the journal data controls, and extended content validation to the approved label and signature.
 - Rebuilt the progress journal's goals as an open list with one row per learning area and its weekly summary around the learning streak, showing goal results and progress meters only in the summary and shortening the two sections by about 41% and 44% at 375px.

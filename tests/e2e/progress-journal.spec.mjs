@@ -339,7 +339,7 @@ test.describe("weekly boundary", () => {
     await expect(checkIn).toHaveAttribute("aria-pressed", "false");
     await expect(vocabularyTotal).toHaveText("0 z 3 sesji");
     await expect(grammarTotal).toHaveText("0 z 2 sesji");
-    await expect(streak).toHaveText("0 dni");
+    await expect(streak).toHaveText("1 dzień");
 
     const persisted = await page.evaluate(
       (key) => JSON.parse(localStorage.getItem(key)),
@@ -646,7 +646,7 @@ test.describe("goals and weekly summary", () => {
       state: "areas without goals, even with recorded activity",
       goals: { vocab: 0, grammar: 0, speaking: 0 },
       checkIns: { [WEDNESDAY]: { vocab: true } },
-      streak: "0 dni",
+      streak: "1 dzień",
       areas: [
         [1, 0],
         [0, 0],
@@ -831,7 +831,7 @@ test.describe("goals and weekly summary", () => {
     await goal.selectOption("5");
     await expect(goal).toBeFocused();
     expect(await readSummary(page)).toEqual({
-      streak: "0 dni",
+      streak: "2 dni",
       areas: [result(0, 2, 5, 40), ...others],
     });
     expect(await readCheckIns()).toEqual(history);
@@ -853,7 +853,7 @@ test.describe("goals and weekly summary", () => {
     await expect(toggle).toBeFocused();
     await expect(status).toHaveText("Cofnięto dzisiejszą sesję.");
     expect(await readSummary(page)).toEqual({
-      streak: "0 dni",
+      streak: "2 dni",
       areas: [result(0, 2, 5, 40), ...others],
     });
     expect((await today()).Słownictwo).toBe("Brak aktywności");
@@ -861,6 +861,140 @@ test.describe("goals and weekly summary", () => {
       ...history,
       [THURSDAY]: { vocab: false },
     });
+  });
+
+  test("keeps the streak that ended yesterday until today's first session", async ({
+    page,
+  }) => {
+    const STANDARD_NOTE = "Kolejne dni z przynajmniej jedną wykonaną sesją.";
+    const AWAITING_NOTE = "Zaznacz dzisiejszą sesję, aby kontynuować serię.";
+    // Five active days in a row reach into the previous week, after a day without a completed session.
+    const retained = {
+      "2026-07-10": ALL,
+      "2026-07-16": ALL,
+      "2026-07-17": { vocab: false },
+      "2026-07-18": { speaking: true },
+      [SUNDAY]: ALL,
+      [MONDAY]: { vocab: true, grammar: true },
+      [TUESDAY]: { vocab: true },
+      [WEDNESDAY]: { vocab: true },
+    };
+    await seedProgress(page, {
+      goals: { vocab: 3, grammar: 2, speaking: 2 },
+      checkIns: { "2026-07-09": ALL, ...retained },
+    });
+    const diagnostics = collectRuntimeDiagnostics(page);
+    await openJournal(page);
+
+    const summary = page.locator("[data-progress-stats]");
+    const note = summary.locator(".progress-summary__streak-note");
+    const status = page.getByRole("status");
+    const toggle = (area) =>
+      page.getByRole("button", { name: `Dzisiejsza sesja — ${area}` });
+    const expectSummary = async (streak, noteText, areas) => {
+      await expect(note).toHaveText(noteText);
+      expect(await readSummary(page)).toEqual({
+        streak,
+        areas: areas.map((area, index) => result(index, ...area)),
+      });
+    };
+    const readCheckIns = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key)).checkIns,
+        STORAGE_KEY,
+      );
+
+    await expectSummary("5 dni", AWAITING_NOTE, [
+      [3, 3, 100],
+      [1, 2, 50],
+      [0, 2, 0],
+    ]);
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(note).toBeVisible();
+      const overflow = await note.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const edge = element
+          .closest("[data-progress-stats]")
+          .getBoundingClientRect();
+        return Math.max(
+          element.scrollWidth - element.clientWidth,
+          edge.left - box.left,
+          box.right - edge.right,
+        );
+      });
+      expect(overflow, `${width}px`).toBeLessThanOrEqual(1);
+    }
+
+    // Goals do not affect the streak, and saving them keeps the latest fourteen days.
+    const goal = page.getByLabel("Cel na ten tydzień").first();
+    await goal.selectOption("5");
+    await expect(status).toHaveText("Zaktualizowano cel na ten tydzień.");
+    const beforeToday = [
+      [3, 5, 60],
+      [1, 2, 50],
+      [0, 2, 0],
+    ];
+    await expectSummary("5 dni", AWAITING_NOTE, beforeToday);
+    expect(await readCheckIns()).toEqual(retained);
+
+    await toggle("Słownictwo").click();
+    await expect(toggle("Słownictwo")).toBeFocused();
+    await expect(status).toHaveText("Zaznaczono dzisiejszą sesję.");
+    await expectSummary("6 dni", STANDARD_NOTE, [
+      [4, 5, 80],
+      [1, 2, 50],
+      [0, 2, 0],
+    ]);
+
+    await toggle("Gramatyka").click();
+    await expectSummary("6 dni", STANDARD_NOTE, [
+      [4, 5, 80],
+      [2, 2, 100],
+      [0, 2, 0],
+    ]);
+
+    await toggle("Słownictwo").click();
+    const oneSessionLeft = [
+      [3, 5, 60],
+      [2, 2, 100],
+      [0, 2, 0],
+    ];
+    await expectSummary("6 dni", STANDARD_NOTE, oneSessionLeft);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expectSummary("6 dni", STANDARD_NOTE, oneSessionLeft);
+
+    await toggle("Gramatyka").click();
+    await expect(toggle("Gramatyka")).toBeFocused();
+    await expect(status).toHaveText("Cofnięto dzisiejszą sesję.");
+    await expectSummary("5 dni", AWAITING_NOTE, beforeToday);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expectSummary("5 dni", AWAITING_NOTE, beforeToday);
+    expect(await readCheckIns()).toEqual({
+      ...retained,
+      [THURSDAY]: { vocab: false, grammar: false },
+    });
+
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Wyczyść dane dziennika" }).click();
+    await expectSummary("0 dni", STANDARD_NOTE, [
+      [0, DEFAULT_GOALS.vocab, 0],
+      [0, DEFAULT_GOALS.grammar, 0],
+      [0, DEFAULT_GOALS.speaking, 0],
+    ]);
+
+    // Older activity still counts towards the week, but no longer forms a current streak.
+    await seedProgress(page, {
+      goals: { vocab: 2, grammar: 2, speaking: 2 },
+      checkIns: { [MONDAY]: ALL, [TUESDAY]: ALL },
+    });
+    await openJournal(page);
+    await expectSummary("0 dni", STANDARD_NOTE, [
+      [2, 2, 100],
+      [2, 2, 100],
+      [2, 2, 100],
+    ]);
+    expectCleanDiagnostics(diagnostics);
   });
 
   test("keeps the week as the only raised sheet and the streak as the summary's accent", async ({

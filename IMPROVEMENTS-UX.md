@@ -25,16 +25,9 @@ The review identified five improvements. All of them refine existing interaction
 
 ### IMP-UX-02 — Keep the learning streak visible before today's session
 
-- **Affected journey:** Checking the learning streak on `progress.html`.
-- **Evidence:** `js/pages/progress-page.js:59-70`, `js/pages/progress-page.js:256-262`, `tests/e2e/progress-journal.spec.mjs:302-342`
-- **Current experience:** The streak is counted back from today, so it reads "0 dni" until a session is marked on the current day. In a browser check with sessions on the five previous days, the summary showed "0 dni" and changed to "6 dni" after one session was marked.
-- **Proposed improvement:** While today has no session, show the streak that ended yesterday and state that marking a session today will continue it.
-- **Expected user value:** Returning users see the regularity they have built and the action needed to continue it, instead of an apparent loss of progress.
-- **Implementation scope:** Change the streak calculation and its note in `progress-page.js`. Keep stored data, the 14-day history, weekly totals, and goals unchanged. The existing test expects "0 dni" when only the previous day has a session, so this contract and its test must be changed deliberately. The Polish wording requires owner approval.
-- **Acceptance criteria:**
-  - With sessions on the five previous days and none today, the summary shows "5 dni" and explains that today's session is still to be marked.
-  - Marking a session today shows "6 dni" and removes the explanation; undoing it restores the previous state.
-  - With no session today or yesterday, the summary shows "0 dni".
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** While today has no completed session, the summary shows the streak that ended yesterday and a note that marking today's session continues it. Stored data, goals, and weekly totals are unchanged, and the 14-day history still limits the longest visible streak.
+- **Verification:** One focused Playwright test passed in the desktop Chromium project, covering the acceptance criteria, repeated and undone sessions, reload, reset, stored history, and the note's fit at 320, 768, and 1440px. JavaScript lint and the HTML, content, data, and PWA source validators passed; the four updated existing streak expectations, the mobile project, Firefox, Safari, and screen readers were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 

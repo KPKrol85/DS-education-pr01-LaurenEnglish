@@ -56,17 +56,23 @@ const hasAnyActivity = (checkIns, dateKey) => {
   return Object.values(entry).some(Boolean);
 };
 
+// Until today has a session, the streak that ended yesterday still stands and can be continued.
 const calculateStreak = (checkIns) => {
-  let streak = 0;
   const today = new Date();
-  for (let offset = 0; offset < MAX_STREAK_DAYS; offset += 1) {
+  const isTodayActive = hasAnyActivity(checkIns, toLocalDateKey(today));
+  let days = 0;
+  for (
+    let offset = isTodayActive ? 0 : 1;
+    offset < MAX_STREAK_DAYS;
+    offset += 1
+  ) {
     const date = new Date(today);
     date.setDate(today.getDate() - offset);
     const key = toLocalDateKey(date);
     if (!hasAnyActivity(checkIns, key)) break;
-    streak += 1;
+    days += 1;
   }
-  return streak;
+  return { days, isAwaitingToday: !isTodayActive && days > 0 };
 };
 
 const formatSessionCount = (value) =>
@@ -253,12 +259,12 @@ const renderAreaResult = ({ track, goal, weekCount }) => {
   `;
 };
 
-const renderStats = ({ weeklyTracks, checkIns }) => `
+const renderStats = ({ weeklyTracks, streak }) => `
   <div class="progress-summary__layout">
     <div class="progress-summary__streak">
       <h3 class="progress-summary__streak-title">Seria nauki</h3>
-      <p class="progress-summary__streak-value">${formatStreak(calculateStreak(checkIns))}</p>
-      <p class="progress-summary__streak-note">Kolejne dni z przynajmniej jedną wykonaną sesją.</p>
+      <p class="progress-summary__streak-value">${formatStreak(streak.days)}</p>
+      <p class="progress-summary__streak-note">${streak.isAwaitingToday ? "Zaznacz dzisiejszą sesję, aby kontynuować serię." : "Kolejne dni z przynajmniej jedną wykonaną sesją."}</p>
     </div>
     <ul class="progress-summary__areas" role="list">
       ${weeklyTracks
@@ -320,7 +326,10 @@ export const initProgressPage = () => {
     }));
     const tracksMarkup = renderTracks({ weeklyTracks, checkIns, todayKey });
     const weekMarkup = renderWeekGrid({ checkIns, weekDates, todayKey });
-    const statsMarkup = renderStats({ weeklyTracks, checkIns });
+    const statsMarkup = renderStats({
+      weeklyTracks,
+      streak: calculateStreak(checkIns),
+    });
 
     tracksContainer.innerHTML = tracksMarkup;
     weekContainer.innerHTML = weekMarkup;
