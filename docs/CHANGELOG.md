@@ -25,6 +25,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Changed
 
+- Added result counts to every materials catalogue filter option, showing how many materials it returns with the other two filters unchanged.
 - Gave messages from the project author one visual identity, presenting demonstration notes, the portrait caption, and FAQ introductions as labelled margin notes beside a double rule and the closing contact panels as signed studio letters distinct from the journal data controls, and extended content validation to the approved label and signature.
 - Rebuilt the progress journal's goals as an open list with one row per learning area and its weekly summary around the learning streak, showing goal results and progress meters only in the summary and shortening the two sections by about 41% and 44% at 375px.
 - Rebuilt the progress journal's weekly table as a planner sheet with its date range, solid check marks for completed sessions, and a labelled current day, showing weekdays as rows on narrow screens so the whole week is visible at 375px without horizontal scrolling.
@@ -44,6 +45,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
+- Synchronized the materials catalogue with filter values restored by browser history navigation, so the cards, result count, empty state, and reset control match the selected filters.
 - Restored the mobile navigation drawer's fade on user opening and closing, keeping page load and breakpoint changes instant, by replacing an invalid CSS transition declaration.
 - Prevented the expanded mobile header from covering anchor destinations when navigation is not enhanced by JavaScript, by letting it scroll away with the page.
 - Prevented keyboard focus from being lost when the navigation switches between desktop and mobile layouts, regardless of when the browser drops focus from a hidden control.

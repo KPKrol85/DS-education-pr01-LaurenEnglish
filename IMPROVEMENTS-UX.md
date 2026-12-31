@@ -17,17 +17,9 @@ The review identified five improvements. All of them refine existing interaction
 
 ### IMP-UX-01 — Show how many materials each filter option returns
 
-- **Affected journey:** Filtering the catalogue on `materials.html`.
-- **Evidence:** `js/modules/materialsCatalog.js:106-159`, `js/data/materialFilters.js:1-25`, `materials.html:243-324`, `materials.html:588-591`
-- **Current experience:** The three filters list every option without indicating whether it returns anything. With the current 15 materials, 18 of 36 category and level pairs return no results, as do 53 of 72 combinations that use all three filters. The user learns this only after choosing, from "Znaleziono 0 materiałów" and a general message to change the filters.
-- **Proposed improvement:** Show in each filter option the number of materials it would return with the other two filters unchanged.
-- **Expected user value:** Users can choose a productive combination directly instead of finding empty results by trial and error.
-- **Implementation scope:** Extend the filter logic in `materialsCatalog.js` and derive every count from the existing `filterMaterials` function. Keep the option values, the rule that includes general materials in levels A1–C1, the result count, the reset control, and the static no-JavaScript catalogue unchanged. Keep options with no results selectable.
-- **Acceptance criteria:**
-  - With no filters set, option A1 shows 2, which includes the general material.
-  - With "Egzaminy" selected, B2 and C1 show 1, and A1, A2, B1, and "Ogólny" show 0.
-  - Counts update after every filter change and after a reset, and always match the number of cards displayed when the option is selected.
-  - Keyboard focus and the selected values do not change when counts update.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Every option in the three catalogue filters shows how many materials it returns with the other two filters unchanged, derived from `filterMaterials`. Filter values restored by browser history now also update the cards, counts, empty state, and reset control.
+- **Verification:** One focused Playwright test passed in the desktop and mobile Chromium projects, covering the acceptance criteria, every filter combination, and history restoration. JavaScript lint and the HTML, content, data, and production-build validators passed; Firefox, Safari, and screen readers were not checked.
 - **Impact:** High
 - **Effort:** Medium
 

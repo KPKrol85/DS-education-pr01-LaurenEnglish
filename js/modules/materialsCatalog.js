@@ -127,6 +127,29 @@ const initMaterialsFilters = ({
     level: levelSelect.value,
     access: accessSelect.value,
   };
+  const selects = {
+    category: categorySelect,
+    level: levelSelect,
+    access: accessSelect,
+  };
+  const filterOptions = Object.entries(selects).flatMap(([key, select]) =>
+    Array.from(select.options, (option) => ({
+      key,
+      option,
+      label: option.text,
+    })),
+  );
+
+  // Each count assumes the other filters stay unchanged.
+  const updateOptionCounts = () => {
+    filterOptions.forEach(({ key, option, label }) => {
+      const matching = getFilteredMaterials({
+        ...filters,
+        [key]: option.value,
+      });
+      option.text = `${label} (${matching.length})`;
+    });
+  };
 
   const updateResetState = () => {
     resetButton.disabled = Object.entries(defaultFilters).every(
@@ -142,6 +165,7 @@ const initMaterialsFilters = ({
     const filtered = getFilteredMaterials(filters);
     renderMaterials(filtered, listContainer, emptyState);
     updateCount(filtered.length, countElement);
+    updateOptionCounts();
     updateResetState();
   };
 
@@ -153,6 +177,13 @@ const initMaterialsFilters = ({
     levelSelect.value = defaultFilters.level;
     accessSelect.value = defaultFilters.access;
     applyFilters();
+  });
+  // History navigation can restore select values after initialization without a change event.
+  window.addEventListener("pageshow", () => {
+    const isOutdated = Object.entries(selects).some(
+      ([key, select]) => filters[key] !== select.value,
+    );
+    if (isOutdated) applyFilters();
   });
 
   applyFilters();

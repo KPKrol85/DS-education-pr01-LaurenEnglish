@@ -51,6 +51,156 @@ test("enhances the canonical catalogue and resets combined filters", async ({
   expectCleanDiagnostics(diagnostics);
 });
 
+test("keeps filter option counts synchronized with the displayed materials", async ({
+  page,
+}) => {
+  const diagnostics = collectRuntimeDiagnostics(page);
+  await page.goto("/materials.html", { waitUntil: "domcontentloaded" });
+
+  const category = page.getByLabel("Kategoria");
+  const level = page.getByLabel("Poziom");
+  const access = page.getByLabel("Dostępność");
+  const cards = page.locator("[data-material-id]");
+  const count = page.locator("[data-materials-count]");
+  const emptyState = page.locator("[data-materials-empty]");
+  const reset = page.getByRole("button", { name: "Wyczyść filtry" });
+  const expectOptions = (select, labels) =>
+    expect(select.locator("option")).toHaveText(labels);
+  const defaultCategories = [
+    "Wszystkie kategorie (15)",
+    "Gramatyka (3)",
+    "Słownictwo (3)",
+    "Mówienie (3)",
+    "Pisanie (2)",
+    "Egzaminy (2)",
+    "Biznes (2)",
+  ];
+  const expectDefaults = async () => {
+    for (const select of [category, level, access]) {
+      await expect(select).toHaveValue("all");
+    }
+    await expectOptions(category, defaultCategories);
+    // Levels A1–C1 include the general material.
+    await expectOptions(level, [
+      "Wszystkie poziomy (15)",
+      "A1 (2)",
+      "A2 (4)",
+      "B1 (5)",
+      "B2 (6)",
+      "C1 (2)",
+      "Ogólny (1)",
+    ]);
+    await expectOptions(access, [
+      "Wszystkie materiały (15)",
+      "Bezpłatne (6)",
+      "Dostępne w pakietach (9)",
+    ]);
+    await expect(cards).toHaveCount(15);
+    await expect(count).toHaveText("Znaleziono 15 materiałów");
+    await expect(emptyState).toBeHidden();
+    await expect(reset).toBeDisabled();
+  };
+  const expectEmptyExamSelection = async () => {
+    await expect(category).toHaveValue("exam");
+    await expect(level).toHaveValue("A1");
+    await expect(access).toHaveValue("all");
+    await expectOptions(level, [
+      "Wszystkie poziomy (2)",
+      "A1 (0)",
+      "A2 (0)",
+      "B1 (0)",
+      "B2 (1)",
+      "C1 (1)",
+      "Ogólny (0)",
+    ]);
+    await expect(cards).toHaveCount(0);
+    await expect(count).toHaveText("Znaleziono 0 materiałów");
+    await expect(emptyState).toBeVisible();
+    await expect(reset).toBeEnabled();
+  };
+
+  await expectDefaults();
+
+  // An option without results stays selectable, and updates keep keyboard focus.
+  await category.selectOption("exam");
+  await expect(cards).toHaveCount(2);
+  await expectOptions(category, defaultCategories);
+  await expectOptions(access, [
+    "Wszystkie materiały (2)",
+    "Bezpłatne (0)",
+    "Dostępne w pakietach (2)",
+  ]);
+  await expect(level.locator('option[value="A1"]')).toBeEnabled();
+  await level.focus();
+  await page.keyboard.press("ArrowDown");
+  await expectEmptyExamSelection();
+  await expect(level).toBeFocused();
+
+  // Chromium restores the selected values without a change event.
+  await page.goto("/packages.html", { waitUntil: "load" });
+  await page.goBack({ waitUntil: "load" });
+  await expectEmptyExamSelection();
+
+  await reset.click();
+  await expectDefaults();
+
+  await level.selectOption("A2");
+  await expectOptions(access, [
+    "Wszystkie materiały (4)",
+    "Bezpłatne (2)",
+    "Dostępne w pakietach (2)",
+  ]);
+  await access.selectOption("premium");
+  await expectOptions(category, [
+    "Wszystkie kategorie (2)",
+    "Gramatyka (1)",
+    "Słownictwo (0)",
+    "Mówienie (1)",
+    "Pisanie (0)",
+    "Egzaminy (0)",
+    "Biznes (0)",
+  ]);
+
+  // Every option in every filter combination returns the advertised number of cards.
+  const { checked, mismatches } = await page.evaluate(() => {
+    const selects = [
+      ...document.querySelectorAll("[data-materials-filters] select"),
+    ];
+    const result = { checked: 0, mismatches: [] };
+    const visit = (index) => {
+      if (index === selects.length) return;
+      for (const option of selects[index].options) {
+        const label = option.text;
+        selects[index].value = option.value;
+        selects[index].dispatchEvent(new Event("change", { bubbles: true }));
+        const displayed = document.querySelectorAll(
+          "#materials-list [data-material-id]",
+        ).length;
+        result.checked += 1;
+        if (
+          !/^[^()]+ \(\d+\)$/u.test(label) ||
+          !label.endsWith(` (${displayed})`)
+        ) {
+          result.mismatches.push({
+            label,
+            displayed,
+            values: selects.map(({ value }) => value),
+          });
+        }
+        visit(index + 1);
+      }
+    };
+    visit(0);
+    return result;
+  });
+  expect(mismatches).toEqual([]);
+  expect(checked).toBe(7 + 7 * 7 + 7 * 7 * 3);
+
+  await reset.click();
+  await expectDefaults();
+  expectCleanDiagnostics(diagnostics);
+});
+
 test("presents sample materials consistently in static and filtered cards", async ({
   page,
 }) => {
