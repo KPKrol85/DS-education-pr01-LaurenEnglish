@@ -80,6 +80,32 @@ const readWeek = async (page) => {
   });
 };
 
+// Reads the weekly summary as users get it: the streak, then one result per learning area.
+const readSummary = (page) =>
+  page.locator("[data-progress-stats]").evaluate((summary) => {
+    const text = (root, selector) =>
+      root.querySelector(selector)?.textContent.trim() ?? null;
+
+    return {
+      streak: text(summary, ".progress-summary__streak-value"),
+      areas: [...summary.querySelectorAll(".progress-summary__area")].map(
+        (area) => {
+          const meter = area.querySelector("progress");
+          return {
+            title: text(area, "h3"),
+            detail: text(area, ".progress-summary__detail"),
+            percent: text(area, ".progress-summary__percent"),
+            meter: meter && [
+              meter.getAttribute("aria-label"),
+              meter.value,
+              meter.max,
+            ],
+          };
+        },
+      ),
+    };
+  });
+
 test.beforeEach(async ({ page, frozenTimestamp }) => {
   await freezeDate(page, frozenTimestamp);
   await page.goto("/index.html", { waitUntil: "domcontentloaded" });
@@ -210,21 +236,21 @@ test("retains exactly the latest fourteen valid local dates across reload and ex
   );
   await note.scrollIntoViewIfNeeded();
   await expect(note).toBeVisible();
-  await expect(goals.locator(".progress-card")).toHaveCount(3);
+  await expect(goals.locator(".progress-setup__area")).toHaveCount(3);
 
   const layout = await goals.evaluate((section) => {
     const box = (selector) =>
       section.querySelector(selector).getBoundingClientRect();
 
     return {
-      cardsTop: box(".progress-card").top,
+      areasTop: box(".progress-setup__area").top,
       noteBottom: box(".section__note").bottom,
       noteTop: box(".section__note").top,
       subtitleBottom: box(".section__subtitle").bottom,
     };
   });
   expect(layout.noteTop).toBeGreaterThan(layout.subtitleBottom);
-  expect(layout.cardsTop).toBeGreaterThan(layout.noteBottom);
+  expect(layout.areasTop).toBeGreaterThan(layout.noteBottom);
   await expect(page.locator(".progress-tools__note")).toHaveText(
     "Historia aktywności obejmuje ostatnie 14 dni. Eksport nie wysyła danych do żadnego serwera.",
   );
@@ -284,13 +310,19 @@ test.describe("weekly boundary", () => {
     const diagnostics = collectRuntimeDiagnostics(page);
     await openJournal(page);
 
-    const statistic = (heading) =>
-      page.locator("[data-progress-stats] .progress-stat").filter({
-        has: page.getByRole("heading", { name: heading, exact: true }),
-      });
-    const vocabularyTotal = statistic("Słownictwo").locator(".card__text");
-    const grammarTotal = statistic("Gramatyka").locator(".card__text");
-    const streak = statistic("Seria nauki").locator(".progress-stat__value");
+    const summary = page.locator("[data-progress-stats]");
+    const total = (heading) =>
+      summary
+        .getByRole("listitem")
+        .filter({
+          has: page.getByRole("heading", { name: heading, exact: true }),
+        })
+        .locator(".progress-summary__detail");
+    const vocabularyTotal = total("Słownictwo");
+    const grammarTotal = total("Gramatyka");
+    const streak = summary.locator(
+      'h3:text-is("Seria nauki") + .progress-summary__streak-value',
+    );
 
     await expect(currentWeekDay(page)).toHaveText(["Dzisiaj Pn 27.07"]);
     await expect(vocabularyTotal).toHaveText("1 z 3 sesji");
@@ -566,6 +598,373 @@ test.describe("weekly sheet", () => {
       await openJournal(page);
       await expect(page.locator("[data-progress-week]")).toHaveText(
         "Podsumowanie tygodnia pojawi się, gdy interaktywny dziennik będzie dostępny.",
+      );
+    });
+  });
+});
+
+test.describe("goals and weekly summary", () => {
+  // Thursday of the week from 20 to 26 July 2026.
+  const [SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY] = [
+    "2026-07-19",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+  ];
+  const ALL = { vocab: true, grammar: true, speaking: true };
+  const NO_GOAL = "Brak ustawionego celu";
+
+  const result = (index, completed, goal, percent) => {
+    const title = TRACKS[index].label;
+    if (goal === 0) {
+      return { title, detail: NO_GOAL, percent: null, meter: null };
+    }
+    const detail = `${completed} z ${goal} sesji`;
+    return {
+      title,
+      detail,
+      percent: `${percent}%`,
+      meter: [
+        `Realizacja celu: ${title}: ${detail}`,
+        Math.min(completed, goal),
+        goal,
+      ],
+    };
+  };
+
+  test.use({ frozenTimestamp: new Date(2026, 6, 23, 12).getTime() });
+
+  test.beforeEach(() => {
+    test.skip(test.info().project.name !== "chromium-desktop");
+  });
+
+  for (const { state, goals, checkIns, streak, areas } of [
+    {
+      state: "areas without goals, even with recorded activity",
+      goals: { vocab: 0, grammar: 0, speaking: 0 },
+      checkIns: { [WEDNESDAY]: { vocab: true } },
+      streak: "0 dni",
+      areas: [
+        [1, 0],
+        [0, 0],
+        [0, 0],
+      ],
+    },
+    {
+      state: "goals without activity",
+      goals: { vocab: 3, grammar: 2, speaking: 7 },
+      checkIns: {},
+      streak: "0 dni",
+      areas: [
+        [0, 3, 0],
+        [0, 2, 0],
+        [0, 7, 0],
+      ],
+    },
+    {
+      state: "partly completed goals",
+      goals: { vocab: 3, grammar: 6, speaking: 7 },
+      checkIns: {
+        [TUESDAY]: { vocab: true, speaking: true },
+        [THURSDAY]: ALL,
+      },
+      streak: "1 dzień",
+      areas: [
+        [2, 3, 67],
+        [1, 6, 17],
+        [2, 7, 29],
+      ],
+    },
+    {
+      state: "exactly completed goals",
+      goals: { vocab: 2, grammar: 1, speaking: 2 },
+      checkIns: {
+        [WEDNESDAY]: { vocab: true, speaking: true },
+        [THURSDAY]: ALL,
+      },
+      streak: "2 dni",
+      areas: [
+        [2, 2, 100],
+        [1, 1, 100],
+        [2, 2, 100],
+      ],
+    },
+    {
+      state: "exceeded goals with their actual session counts",
+      goals: { vocab: 3, grammar: 1, speaking: 2 },
+      checkIns: {
+        [SUNDAY]: ALL,
+        [MONDAY]: ALL,
+        [TUESDAY]: ALL,
+        [WEDNESDAY]: ALL,
+        [THURSDAY]: ALL,
+      },
+      streak: "5 dni",
+      areas: [
+        [4, 3, 100],
+        [4, 1, 100],
+        [4, 2, 100],
+      ],
+    },
+    {
+      state: "a different state in every area",
+      goals: { vocab: 3, grammar: 0, speaking: 4 },
+      checkIns: {
+        [MONDAY]: { vocab: true, grammar: true },
+        [TUESDAY]: { vocab: true },
+        [WEDNESDAY]: { vocab: true, speaking: true },
+        [THURSDAY]: { vocab: true },
+      },
+      streak: "4 dni",
+      areas: [
+        [4, 3, 100],
+        [1, 0],
+        [1, 4, 25],
+      ],
+    },
+  ]) {
+    test(`summarizes ${state} once`, async ({ page }) => {
+      await seedProgress(page, { goals, checkIns });
+      await openJournal(page);
+
+      expect(await readSummary(page)).toEqual({
+        streak,
+        areas: areas.map((area, index) => result(index, ...area)),
+      });
+
+      // Results have one home: the setup repeats neither the meters nor the totals.
+      const configured = Object.values(goals).filter(Boolean).length;
+      await expect(page.getByRole("progressbar")).toHaveCount(configured);
+      const setup = page.locator("[data-progress-tracks]");
+      await expect(setup.getByRole("progressbar")).toHaveCount(0);
+      await expect(setup).not.toContainText(/W tym tygodniu|\d z \d|%/u);
+      await expect(setup).not.toContainText(NO_GOAL);
+    });
+  }
+
+  test("offers each area as a goal followed by today's session", async ({
+    page,
+  }) => {
+    await seedProgress(page, {
+      goals: { vocab: 5, grammar: 0, speaking: 1 },
+      checkIns: { [THURSDAY]: { grammar: true } },
+    });
+    await openJournal(page);
+
+    const areas = page.locator("[data-progress-tracks]").getByRole("article");
+    await expect(areas).toHaveCount(TRACKS.length);
+    for (const [index, { id, label, description }] of TRACKS.entries()) {
+      const area = areas.nth(index);
+      const done = id === "grammar";
+      const goal = area.getByRole("combobox", { name: "Cel na ten tydzień" });
+      const toggle = area.getByRole("button", {
+        name: `Dzisiejsza sesja — ${label}: ${done ? "Wykonane" : "Do zrobienia"}`,
+        exact: true,
+        pressed: done,
+      });
+
+      await expect(area.getByRole("heading", { level: 3 })).toHaveText(label);
+      await expect(area).toContainText(description);
+      await expect(goal.getByRole("option")).toHaveText([
+        "Brak celu",
+        "1 sesja",
+        "2 sesje",
+        "3 sesje",
+        "4 sesje",
+        "5 sesji",
+        "6 sesji",
+        "7 sesji",
+      ]);
+      await expect(goal).toHaveValue(["5", "0", "1"][index]);
+      await expect(toggle).toHaveText(done ? /✓\s*Wykonane/u : "Do zrobienia");
+
+      await goal.focus();
+      await page.keyboard.press("Tab");
+      await expect(toggle).toBeFocused();
+    }
+
+    await expect(
+      page
+        .locator("[data-progress-stats]")
+        .locator("a, button, input, select, [tabindex]"),
+    ).toHaveCount(0);
+  });
+
+  test("updates the week and the summary from the setup and back", async ({
+    page,
+  }) => {
+    const history = {
+      [TUESDAY]: { vocab: true },
+      [WEDNESDAY]: { vocab: true, grammar: true },
+    };
+    await seedProgress(page, {
+      goals: { vocab: 2, grammar: 2, speaking: 2 },
+      checkIns: history,
+    });
+    await openJournal(page);
+
+    const readCheckIns = () =>
+      page.evaluate(
+        (key) => JSON.parse(localStorage.getItem(key)).checkIns,
+        STORAGE_KEY,
+      );
+    const today = async () =>
+      (await readWeek(page)).sessions["Dzisiaj Cz 23.07"];
+    const goal = page.getByLabel("Cel na ten tydzień").first();
+    const toggle = page.getByRole("button", {
+      name: /Dzisiejsza sesja — Słownictwo/,
+    });
+    const status = page.getByRole("status");
+    const others = [result(1, 1, 2, 50), result(2, 0, 2, 0)];
+
+    await goal.selectOption("0");
+    await expect(status).toHaveText("Zaktualizowano cel na ten tydzień.");
+    expect((await readSummary(page)).areas).toEqual([
+      result(0, 2, 0),
+      ...others,
+    ]);
+
+    await goal.focus();
+    await goal.selectOption("5");
+    await expect(goal).toBeFocused();
+    expect(await readSummary(page)).toEqual({
+      streak: "0 dni",
+      areas: [result(0, 2, 5, 40), ...others],
+    });
+    expect(await readCheckIns()).toEqual(history);
+
+    await toggle.click();
+    await expect(toggle).toBeFocused();
+    await expect(status).toHaveText("Zaznaczono dzisiejszą sesję.");
+    const completed = {
+      streak: "3 dni",
+      areas: [result(0, 3, 5, 60), ...others],
+    };
+    expect(await readSummary(page)).toEqual(completed);
+    expect((await today()).Słownictwo).toBe("Wykonane");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    expect(await readSummary(page)).toEqual(completed);
+
+    await toggle.click();
+    await expect(toggle).toBeFocused();
+    await expect(status).toHaveText("Cofnięto dzisiejszą sesję.");
+    expect(await readSummary(page)).toEqual({
+      streak: "0 dni",
+      areas: [result(0, 2, 5, 40), ...others],
+    });
+    expect((await today()).Słownictwo).toBe("Brak aktywności");
+    expect(await readCheckIns()).toEqual({
+      ...history,
+      [THURSDAY]: { vocab: false },
+    });
+  });
+
+  test("keeps the week as the only raised sheet and the streak as the summary's accent", async ({
+    page,
+  }) => {
+    await seedProgress(page, {
+      goals: DEFAULT_GOALS,
+      checkIns: { [THURSDAY]: { vocab: true } },
+    });
+
+    for (const viewport of [NARROW_VIEWPORT, WIDE_VIEWPORT]) {
+      await page.setViewportSize(viewport);
+      await openJournal(page);
+      const view = await page.evaluate(() => {
+        const all = (selector) => [...document.querySelectorAll(selector)];
+        const height = (selector) =>
+          document.querySelector(selector).getBoundingClientRect().height;
+        const size = (element) =>
+          Number.parseFloat(getComputedStyle(element).fontSize);
+        const accent = document.querySelector(
+          ".progress-summary__streak-value",
+        );
+
+        return {
+          raised: all("#progress-root .container *")
+            .filter((element) => getComputedStyle(element).boxShadow !== "none")
+            .filter((element) => !element.closest("table"))
+            .map((element) => element.className),
+          accent: size(accent),
+          others: Math.max(
+            ...all("#statystyki :is(h2, h3, p)")
+              .filter((element) => element !== accent)
+              .map(size),
+          ),
+          week: height(".progress-week"),
+          summary: height("[data-progress-stats]"),
+        };
+      });
+
+      expect(view.raised).toEqual(["progress-week"]);
+      expect(view.accent).toBeGreaterThan(view.others * 1.25);
+      expect(view.summary).toBeLessThan(view.week);
+    }
+  });
+
+  test("fits narrow screens, enlarged text, and forced colors", async ({
+    page,
+  }) => {
+    await seedProgress(page, {
+      goals: { vocab: 3, grammar: 0, speaking: 4 },
+      checkIns: { [THURSDAY]: ALL },
+    });
+    await openJournal(page);
+
+    for (const [width, fontSize] of [
+      [320, "100%"],
+      [768, "100%"],
+      [320, "200%"],
+      [1440, "200%"],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const problems = await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+        const parts = "h3, p, label, select, button, progress";
+        return ["[data-progress-tracks]", "[data-progress-stats]"].flatMap(
+          (selector) => {
+            const root = document.querySelector(selector);
+            const edge = root.getBoundingClientRect();
+            return [...root.querySelectorAll(parts)]
+              .filter((element) => {
+                const box = element.getBoundingClientRect();
+                const isControl = element.matches("select, button");
+                return (
+                  box.left < edge.left - 1 ||
+                  box.right > edge.right + 1 ||
+                  (isControl && box.height < 44) ||
+                  (!element.matches("select, progress") &&
+                    element.scrollWidth > element.clientWidth + 1)
+                );
+              })
+              .map((element) => element.outerHTML);
+          },
+        );
+      }, fontSize);
+      expect(problems, `${width}px at ${fontSize}`).toEqual([]);
+    }
+
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(page.getByRole("progressbar").first()).toHaveCSS(
+      "forced-color-adjust",
+      "none",
+    );
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("keeps the fallbacks in place of the goals and the summary", async ({
+      page,
+    }) => {
+      await openJournal(page);
+      await expect(page.locator("[data-progress-tracks]")).toHaveText(
+        "Interaktywny dziennik celów jest obecnie niedostępny. Nadal możesz skorzystać z pozostałych materiałów i informacji na stronie.",
+      );
+      await expect(page.locator("[data-progress-stats]")).toHaveText(
+        "Statystyki pojawią się, gdy interaktywny dziennik będzie dostępny.",
       );
     });
   });

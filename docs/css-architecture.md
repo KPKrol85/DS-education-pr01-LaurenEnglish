@@ -49,7 +49,7 @@
 
 Tokens cover hero and overlay surfaces, the translucent header, text on the primary color, control borders, interactive and disabled surfaces, success status, premium access, and the two-color focus ring. Each of these roles has an explicit light and dark value in `tokens/tokens.css`.
 
-Raw colors outside the token layer are not currently needed. The only remaining local numeric exceptions are values that depend on the geometry of a specific component, including the maximum width of the hero, the mark sizes and layout thresholds of the weekly journal sheet, the drawer width, and the dimensions of small icons.
+Raw colors outside the token layer are not currently needed. The only remaining local numeric exceptions are values that depend on the geometry of a specific component, including the maximum width of the hero, the mark and control sizes and layout thresholds of the progress journal, the drawer width, and the dimensions of small icons.
 
 `!important` is limited to enforcing the `[hidden]` attribute and globally disabling motion under `prefers-reduced-motion`; these cases intentionally override component rules.
 

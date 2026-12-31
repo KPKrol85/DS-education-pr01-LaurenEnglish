@@ -86,33 +86,24 @@ const buildGoalOptions = (selected) =>
     })
     .join("");
 
-const renderProgressMeter = ({ completed, goal, label }) => {
-  if (goal <= 0) {
-    return `<div class="progress-meter is-empty" role="img" aria-label="${label}: Brak ustawionego celu"></div>`;
-  }
+const renderProgressMeter = ({ completed, goal, label }) =>
+  `<progress class="progress-meter" value="${Math.min(completed, goal)}" max="${goal}" aria-label="${label}: ${formatCompletedGoal(completed, goal)}"></progress>`;
 
-  const value = Math.min(completed, goal);
-  return `<progress class="progress-meter" value="${value}" max="${goal}" aria-label="${label}: ${formatCompletedGoal(completed, goal)}"></progress>`;
-};
-
+// The setup only configures goals and records today; results belong to the weekly summary.
 const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
-  weeklyTracks.map(({ track, goal, weekCount }) => {
+  weeklyTracks.map(({ track, goal }) => {
     const todayDone = checkIns[todayKey]?.[track.id] === true;
-    const progressText =
-      goal > 0
-        ? `W tym tygodniu: ${formatCompletedGoal(weekCount, goal)}`
-        : "Brak ustawionego celu";
 
     return `
-      <article class="card progress-card">
-        <div class="progress-card__header">
-          <h3 class="card__title">${track.label}</h3>
-          <p class="card__text">${track.description}</p>
+      <article class="progress-setup__area">
+        <div class="progress-setup__intro">
+          <h3 class="progress-setup__title">${track.label}</h3>
+          <p class="progress-setup__description">${track.description}</p>
         </div>
-        <div class="progress-card__controls">
-          <div class="progress-card__goal">
+        <div class="progress-setup__controls">
+          <div class="progress-setup__control">
             <label class="form__label" for="goal-${track.id}">Cel na ten tydzień</label>
-            <span class="form__select progress-card__select">
+            <span class="form__select">
               <select
                 id="goal-${track.id}"
                 class="form__input"
@@ -124,10 +115,10 @@ const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
               </select>
             </span>
           </div>
-          <div class="progress-card__checkin">
-            <span class="progress-card__label">Dzisiejsza sesja:</span>
+          <div class="progress-setup__control">
+            <span class="form__label">Dzisiejsza sesja:</span>
             <button
-              class="button button--ghost progress-card__toggle"
+              class="button button--ghost progress-setup__toggle"
               type="button"
               aria-label="Dzisiejsza sesja — ${track.label}: ${todayDone ? "Wykonane" : "Do zrobienia"}"
               aria-pressed="${todayDone}"
@@ -135,18 +126,10 @@ const renderTracks = ({ weeklyTracks, checkIns, todayKey }) =>
               data-track-id="${track.id}"
               data-focus-id="checkin-${track.id}"
             >
-              <span class="progress-card__toggle-indicator" aria-hidden="true">${todayDone ? "✓" : ""}</span>
+              <span class="progress-setup__toggle-indicator" aria-hidden="true">${todayDone ? "✓" : ""}</span>
               <span>${todayDone ? "Wykonane" : "Do zrobienia"}</span>
             </button>
           </div>
-        </div>
-        <div class="progress-card__progress">
-          ${renderProgressMeter({
-            completed: weekCount,
-            goal,
-            label: `Postęp tygodniowy: ${track.label}`,
-          })}
-          <p class="progress-card__summary">${progressText}</p>
         </div>
       </article>
     `;
@@ -251,43 +234,46 @@ const renderWeekGrid = ({ checkIns, weekDates, todayKey }) => {
   `;
 };
 
-const renderStats = ({ weeklyTracks, checkIns }) => {
-  const trackCards = weeklyTracks.map(({ track, goal, weekCount }) => {
-    const percent =
-      goal > 0 ? Math.min(Math.round((weekCount / goal) * 100), 100) : null;
-    const detail = formatCompletedGoal(weekCount, goal);
+// Without a goal there is nothing to measure, so the area shows neither a percentage nor a meter.
+const renderAreaResult = ({ track, goal, weekCount }) => {
+  const detail = formatCompletedGoal(weekCount, goal);
+  if (goal <= 0) {
+    return `<p class="progress-summary__detail progress-summary__detail--no-goal">${detail}</p>`;
+  }
 
-    return `
-      <article class="card progress-stat">
-        <h3 class="card__title">${track.label}</h3>
-        ${
-          percent === null
-            ? '<p class="progress-stat__empty">Brak ustawionego celu</p>'
-            : `<p class="progress-stat__value">${percent}%</p>`
-        }
-        <p class="card__text">${detail}</p>
-        ${renderProgressMeter({
-          completed: weekCount,
-          goal,
-          label: `Realizacja celu: ${track.label}`,
-        })}
-      </article>
-    `;
-  }).join("");
-
-  const streak = calculateStreak(checkIns);
-
+  const percent = Math.min(Math.round((weekCount / goal) * 100), 100);
   return `
-    <div class="grid grid--cards">
-      ${trackCards}
-      <article class="card progress-stat">
-        <h3 class="card__title">Seria nauki</h3>
-        <p class="progress-stat__value">${formatStreak(streak)}</p>
-        <p class="card__text">Kolejne dni z przynajmniej jedną wykonaną sesją.</p>
-      </article>
-    </div>
+    <p class="progress-summary__detail">${detail}</p>
+    ${renderProgressMeter({
+      completed: weekCount,
+      goal,
+      label: `Realizacja celu: ${track.label}`,
+    })}
+    <p class="progress-summary__percent">${percent}%</p>
   `;
 };
+
+const renderStats = ({ weeklyTracks, checkIns }) => `
+  <div class="progress-summary__layout">
+    <div class="progress-summary__streak">
+      <h3 class="progress-summary__streak-title">Seria nauki</h3>
+      <p class="progress-summary__streak-value">${formatStreak(calculateStreak(checkIns))}</p>
+      <p class="progress-summary__streak-note">Kolejne dni z przynajmniej jedną wykonaną sesją.</p>
+    </div>
+    <ul class="progress-summary__areas" role="list">
+      ${weeklyTracks
+        .map(
+          (area) => `
+            <li class="progress-summary__area">
+              <h3 class="progress-summary__area-title">${area.track.label}</h3>
+              ${renderAreaResult(area)}
+            </li>
+          `,
+        )
+        .join("")}
+    </ul>
+  </div>
+`;
 
 export const initProgressPage = () => {
   const root = document.querySelector("#progress-root");

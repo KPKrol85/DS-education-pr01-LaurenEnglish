@@ -106,6 +106,7 @@ const pairs = [
   ["focus ring / guard", "color-focus-ring", "color-focus-guard", 3],
   ["focus guard / primary", "color-focus-guard", "color-primary", 3],
   ["control boundary / card", "color-control-border", "color-surface", 3],
+  ["control boundary / page", "color-control-border", "color-bg", 3],
   ["primary boundary / page", "color-primary", "color-bg", 3],
   ["primary boundary / card", "color-primary", "color-surface", 3],
   [
@@ -120,6 +121,8 @@ const pairs = [
     "color-interactive-surface",
     3,
   ],
+  ["meter value / meter track", "color-primary", "color-border", 3],
+  ["success boundary / page", "color-status-success-border", "color-bg", 3],
   [
     "success boundary",
     "color-status-success-border",

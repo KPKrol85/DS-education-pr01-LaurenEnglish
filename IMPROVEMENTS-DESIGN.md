@@ -210,24 +210,14 @@ Priorities express design value and dependency, not defect severity. The proposa
 
 ### IMP-DESIGN-08 — Make the learning week the centre of the progress journal
 
-- **Status:** IN PROGRESS — slice 08A (The Weekly Journal) implemented and verified; slice 08B (goals and weekly summary) is pending.
-- **Slice 08A — The Weekly Journal (completed 2026-12-31):**
-  - **Result:** The weekly table is now a planner sheet with its date range, solid check seals for completed sessions, small open rings for sessions without activity, and a current day marked by an amber "Dzisiaj" label. Weekdays are rows below a sheet width of 40rem and columns from there; both semantic tables come from one week model, and only the fitting one is exposed. Stored data, calculations, controls, and the rest of the page are unchanged.
-  - **Verification:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (130 passed, 24 skipped by project). At 375px the full week needs no horizontal scrolling (previously 672px of content in a 341px area), and each of the seven possible current weekdays was in view within a 453px sheet. The sheet showed no clipping or overlap at 18 widths from 280px to 1920px in both themes, or with text at 200% from 320px; the rest of the page and the other 11 pages were pixel-identical at 375px and 1440px. **Limitations:** with text at 200%, the sheet scrolls horizontally by 28px at 280px; Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
-- **Priority:** P2
-- **Affected area:** Goal cards, week grid, and weekly summary on the Progress page.
-- **Evidence:** Source: `js/pages/progress-page.js` and the journal styles in `css/pages/pages.css`. Runtime: with sample data at 375px, only two full weekdays were visible and the current day, Friday, was off-screen. Visual: goal progress appears in the goal cards and again in the summary cards; completed days are small, pale circles.
-- **Current state:** Goals, week, and summary have equal headings and similar space. The same totals and progress bars appear twice.
-- **Design judgment:** The week grid is the project's most original element, yet it looks like a supporting table. Completing a session brings little visual reward.
-- **Proposed improvement:** Make the week the dominant sheet, with clear marks for completed sessions and an emphasized current day. Treat goals as its setup and the summary as a brief closing line with the learning streak in focus.
-- **Expected value:** A memorable product view, a stronger sense of progress, and a credible source for the motif used across the site.
-- **Implementation scope:** Journal markup templates and styles. Keep section order, stored data, calculations, controls, focus restoration, status messages, table semantics, export, and reset. Possible slices: week grid, then goals and summary.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02.
-- **Acceptance criteria:**
-  - The week is the most prominent journal section at 375px and 1440px in both themes.
-  - The current day is visible on first view at 375px on every weekday.
-  - Completed, open, and current states differ by more than color and keep their text equivalents.
-  - Empty, partly completed, and fully completed weeks all look intentional.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:**
+  - **Slice 08A — The Weekly Journal (2026-12-31):** The weekly table is a planner sheet with its date range, solid check seals for completed sessions, small open rings for sessions without activity, and a current day marked by an amber "Dzisiaj" label. Weekdays are rows below a sheet width of 40rem and columns from there; both semantic tables come from one week model, and only the fitting one is exposed.
+  - **Slice 08B — Goals & Weekly Summary (2026-12-31):** The goals are an open list with one row per learning area, read from the area through its goal to today's session, and the week is the only raised sheet in the journal. The summary leads with the learning streak and shows each area once, with its session count, percentage, and meter; an area without a goal shows only "Brak ustawionego celu". Stored data, calculations, controls, section copy, and section order are unchanged.
+- **Verification:**
+  - **Slice 08A, as recorded at its completion:** The `check:release` components, `test:images`, `check:vite`, `check:pwa:vite`, the offline PWA suite, and the complete Playwright run on one worker passed (130 passed, 24 skipped by project). At 375px the full week needs no horizontal scrolling (previously 672px of content in a 341px area), and each of the seven possible current weekdays was in view within a 453px sheet. The sheet showed no clipping or overlap at 18 widths from 280px to 1920px in both themes, or with text at 200% from 320px.
+  - **Slice 08B and closure:** The same checks and the complete Playwright run on one worker passed (141 passed, 35 skipped by project). With default goals, the goals section fell from 1,408px to 837px at 375px (−40.5%) and from 680px to 565px at 1440px (−16.9%), and the summary section from 984px to 551px (−44.0%) and from 475px to 447px (−5.8%). Both sections showed no clipping or overlap at 23 widths from 280px to 1920px, including with text at 200%; the weekly section, hero, data management, and the other 11 pages were pixel-identical at 375px and 1440px in both themes.
+  - **Limitations:** That the week is the most prominent section is a design judgment based on reviewed screenshots, supported by its size and surface. With text at 200%, the weekly sheet scrolls horizontally by 28px at 280px. Firefox, Safari, screen readers, physical devices, and actual browser zoom were not tested.
 - **Impact:** Medium
 - **Effort:** Medium
 
